@@ -1,7 +1,7 @@
 // Service worker ligero de Azarografía. Caché versionada: cada actualización del sitio cambia VERSION y borra la anterior.
 // Cascarón (HTML, CSS, JS, íconos) precargado; lo demás «stale-while-revalidate»; los .bin grandes van a la red primero
 // y solo se guardan si ya se pidieron (no se precargan). Sin conexión: la página offline.html.
-const VERSION="{{VERSION_SW}}";const BASE="/";            // desplegar.sh pone BASE=/economia/ en producción
+const VERSION="{{VERSION_SW}}";const BASE="/";            // desplegar.sh pone BASE=/ cuando el sitio va en la raíz
 const C_CASCARON="azr-cascaron-"+VERSION, C_DATOS="azr-datos-"+VERSION;
 const CASCARON=["","index.html","estilos.css","app.js","red3d.js","vivo.js","extra.js","textos.js","tarjeta.js","buscador.js","offline.html",
   "iconos/icon-192.png","iconos/favicon.svg"].map(x=>BASE+x);

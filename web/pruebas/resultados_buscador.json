@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-05T23:52:46.044Z",
+ "fecha": "2026-12-05T23:59:14.730Z",
  "consultas": 118,
  "por_tipo": {
   "exacto": {
@@ -84,7 +84,7 @@
   "top5_pct": 98.3,
   "top1_mismo_nombre_pct": 87.3
  },
- "ms_por_consulta": 5.2,
+ "ms_por_consulta": 4.9,
  "sin_resultado": [
   {
    "q": "Zxqwerty Plokmijn",

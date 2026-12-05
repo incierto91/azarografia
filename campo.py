@@ -17,7 +17,7 @@ def fmt(s):
 SITIO=dict(CFG.get("sitio",{}))
 SITIO["subtitulo"]=fmt(SITIO.get("subtitulo",""))
 SITIO["titulo"]=SITIO.get("titulo","{nombre}: {subtitulo}").format(nombre=SITIO.get("nombre",""),subtitulo=SITIO["subtitulo"])
-RUTA="/"+CFG.get("ruta","/"+CAMPO_ID+"/").strip("/")+"/"
+_r=CFG.get("ruta","/"+CAMPO_ID+"/").strip("/");RUTA="/"+_r+"/" if _r else "/"
 import os as _os
 DOMINIO=(_os.environ.get("AZAR_DOMINIO") or CFG.get("dominio") or "https://azarografia.com").rstrip("/")
 URL=CFG.get("url_sitio") or (DOMINIO+RUTA)

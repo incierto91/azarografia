@@ -19,7 +19,7 @@ B="$(cd "$(dirname "$0")/.." && pwd)"; cd "$B"
 REAL=0; [[ "${1:-}" == "--de-verdad" ]] && REAL=1
 if [[ $REAL == 1 && "${CONFIRMO_MAURICIO:-}" != "si" ]]; then echo "Falta CONFIRMO_MAURICIO=si: el despliegue real espera la aprobación de Mauricio."; exit 2; fi
 DOM="${AZAR_DOMINIO:-https://azarografia.com}"; DOM="${DOM%/}"; HOST="${DOM#https://}"
-RUTA="$(python3 -c 'import json;print("/"+json.load(open("config.json")).get("ruta","/economia/").strip("/")+"/")')"
+RUTA="$(python3 -c 'import json;r=json.load(open("config.json")).get("ruta","/").strip("/");print("/"+r+"/" if r else "/")')"
 PROY="${AZAR_PAGES_PROYECTO:-azarografia}"
 PAQ="$B/despliegue/paquete_pages"; GEN="$B/despliegue/generado"
 paso(){ echo; echo "== $*"; }
@@ -44,10 +44,10 @@ import json,sys;p,api,tk=sys.argv[1:];D=json.load(open(p));D["meta"]["api"]=api
 if tk: D["meta"]["turnstile"]=tk
 json.dump(D,open(p,"w"),ensure_ascii=False,separators=(",",":"))
 PY
-cp -a cloudflare/functions/. "$PAQ/functions${RUTA%/}/"; mv "$PAQ/functions${RUTA%/}/_lib" "$PAQ/functions/_lib"
-sed -i 's#"\.\./_lib/#"../../_lib/#' "$PAQ"/functions${RUTA%/}/*/*.js
+cp -a cloudflare/functions/. "$PAQ/functions${RUTA%/}/"
+if [[ "$RUTA" != "/" ]]; then mv "$PAQ/functions${RUTA%/}/_lib" "$PAQ/functions/_lib"; sed -i 's#"\.\./_lib/#"../../_lib/#' "$PAQ"/functions${RUTA%/}/*/*.js; fi
 { sed "s#^/#${RUTA%/}/#" cloudflare/_headers; printf '/sw.js\n  Cache-Control: no-cache\n  Service-Worker-Allowed: /\n/manifest.webmanifest\n  Content-Type: application/manifest+json\n  Cache-Control: public, max-age=3600\n'; } > "$PAQ/raiz/_headers"
-printf '/ %s 302\n' "$RUTA" > "$PAQ/raiz/_redirects"
+if [[ "$RUTA" == "/" ]]; then printf 'https://www.%s/* https://%s/:splat 301\n' "$HOST" "$HOST" > "$PAQ/raiz/_redirects"; else printf '/ %s 302\n' "$RUTA" > "$PAQ/raiz/_redirects"; fi
 for x in llms.txt robots.txt; do cp sitio/$x "$PAQ/raiz/$x"; done   # también en la raíz del dominio, donde los buscan los agentes
 # app instalable (PWA): manifest, service worker e íconos en la raíz (alcance "/"); el SW precarga el cascarón de $RUTA
 cp sitio/manifest.webmanifest "$PAQ/raiz/"; cp -a sitio/iconos "$PAQ/raiz/iconos"; cp sitio/offline.html "$PAQ/raiz${RUTA%/}/offline.html" 2>/dev/null || true
