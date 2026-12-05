@@ -1,0 +1,138 @@
+{
+ "fecha": "2026-12-05T23:52:46.044Z",
+ "consultas": 118,
+ "por_tipo": {
+  "exacto": {
+   "n": 20,
+   "top1": 16,
+   "top5": 20,
+   "top1_mismo_nombre": 20
+  },
+  "sin_acentos_minusculas": {
+   "n": 8,
+   "top1": 7,
+   "top5": 8,
+   "top1_mismo_nombre": 8
+  },
+  "apellidos_coma_nombre": {
+   "n": 8,
+   "top1": 8,
+   "top5": 8,
+   "top1_mismo_nombre": 8
+  },
+  "nombre_y_un_apellido": {
+   "n": 8,
+   "top1": 4,
+   "top5": 7,
+   "top1_mismo_nombre": 4
+  },
+  "error_de_dedo": {
+   "n": 8,
+   "top1": 8,
+   "top5": 8,
+   "top1_mismo_nombre": 8
+  },
+  "inicial_y_apellidos": {
+   "n": 8,
+   "top1": 6,
+   "top5": 8,
+   "top1_mismo_nombre": 6
+  },
+  "orden_invertido_sin_coma": {
+   "n": 8,
+   "top1": 7,
+   "top5": 8,
+   "top1_mismo_nombre": 7
+  },
+  "nombre_mas_institucion": {
+   "n": 8,
+   "top1": 7,
+   "top5": 8,
+   "top1_mismo_nombre": 7
+  },
+  "orcid": {
+   "n": 12,
+   "top1": 12,
+   "top5": 12,
+   "top1_mismo_nombre": 12
+  },
+  "doi": {
+   "n": 10,
+   "top1": 4,
+   "top5": 10,
+   "top1_mismo_nombre": 4
+  },
+  "titulo": {
+   "n": 12,
+   "top1": 11,
+   "top5": 11,
+   "top1_mismo_nombre": 11
+  },
+  "id_openalex": {
+   "n": 8,
+   "top1": 8,
+   "top5": 8,
+   "top1_mismo_nombre": 8
+  }
+ },
+ "total": {
+  "n": 118,
+  "top1": 98,
+  "top5": 116,
+  "top1_mismo_nombre": 103,
+  "top1_pct": 83.1,
+  "top5_pct": 98.3,
+  "top1_mismo_nombre_pct": 87.3
+ },
+ "ms_por_consulta": 5.2,
+ "sin_resultado": [
+  {
+   "q": "Zxqwerty Plokmijn",
+   "resultados": 0,
+   "sugerencias": 0
+  },
+  {
+   "q": "Aurelio Quetzalcóatl Xibalbá",
+   "resultados": 0,
+   "sugerencias": 5
+  },
+  {
+   "q": "Persona Inexistente Total",
+   "resultados": 0,
+   "sugerencias": 5
+  },
+  {
+   "q": "Wolfgang Amadeus Mozart",
+   "resultados": 0,
+   "sugerencias": 5
+  },
+  {
+   "q": "0000-0000-0000-0000",
+   "resultados": 0,
+   "sugerencias": 2
+  },
+  {
+   "q": "10.9999/no.existe.123",
+   "resultados": 0,
+   "sugerencias": 3
+  }
+ ],
+ "fallos": [
+  {
+   "tipo": "dos_apellidos/nombre_y_un_apellido",
+   "q": "Carlos A.",
+   "esperado": "Carlos A. Rodríguez-Maillard",
+   "obtenido": [
+    "Carlos A. Ibarra",
+    "Carlos A. Carrasco",
+    "Carlos A. Rozo"
+   ]
+  },
+  {
+   "tipo": "titulo",
+   "q": "El desarrollo industrial de mexico y el",
+   "esperado": "J Castanares Priego",
+   "obtenido": []
+  }
+ ]
+}

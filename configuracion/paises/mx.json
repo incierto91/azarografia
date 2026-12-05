@@ -1,0 +1,46 @@
+{
+ "_nota": "Perfil de país: código ISO de OpenAlex, nombres y siglas de instituciones.",
+ "codigo": "MX",
+ "nombre": "México",
+ "adj_f": "mexicana",
+ "adj_fpl": "mexicanas",
+ "adj_mpl": "mexicanos",
+ "locale": "es_MX",
+ "siglas_instituciones": {
+  "Universidad Nacional Autónoma de México": "UNAM",
+  "Universidad Autónoma Metropolitana": "UAM",
+  "Tecnológico de Monterrey": "Tec de Monterrey",
+  "Universidad de Guadalajara": "UdeG",
+  "Bank of Mexico": "Banco de México",
+  "Instituto Politécnico Nacional": "IPN",
+  "Instituto Tecnológico Autónomo de México": "ITAM",
+  "El Colegio de México": "COLMEX",
+  "Centro de Investigación y Docencia Económicas": "CIDE",
+  "Universidad Autónoma de Nuevo León": "UANL",
+  "Universidad Autónoma del Estado de México": "UAEMéx",
+  "Instituto de Investigaciones Económicas": "IIEc-UNAM",
+  "Universidad Autónoma del Estado de Hidalgo": "UAEH",
+  "El Colegio de la Frontera Norte": "El Colef",
+  "Colegio de Postgraduados": "COLPOS",
+  "Universidad Michoacana de San Nicolás de Hidalgo": "UMSNH",
+  "Universidad Autónoma de Baja California": "UABC",
+  "Universidad Veracruzana": "UV",
+  "Universidad de Guanajuato": "UG",
+  "Benemérita Universidad Autónoma de Puebla": "BUAP",
+  "Universidad Iberoamericana": "Ibero",
+  "Chapingo Autonomous University": "UACh"
+ },
+ "nombres_es": {
+  "Bank of Mexico": "Banco de México",
+  "National Institute of Statistics and Geography": "INEGI",
+  "Chapingo Autonomous University": "Universidad Autónoma Chapingo",
+  "National Institute of Anthropology and History": "INAH",
+  "National Autonomous University of Mexico": "UNAM"
+ },
+ "nombres_tarjeta": {
+  "Bank of Mexico": "Banco de México",
+  "National Autonomous University of Mexico": "UNAM",
+  "Universidad Nacional Autónoma de México": "UNAM"
+ },
+ "scielo_coleccion": "mex"
+}

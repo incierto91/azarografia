@@ -1,0 +1,7 @@
+three.js 0.187.0 (https://threejs.org), licencia MIT (ver LICENSE). Copia sin modificar de build/three.module.js y build/three.core.js
+del paquete npm three-0.187.0.tgz (integridad sha512-Qiu7R+Cmh8CstZsY1uJOSWnVlfo7ZtNLV7mF8Jltk3LB3AtDu9cRZlcnRKkAk8Y4z6KKw35z7Y7Urd7jWY8etA==).
+Se sirve desde el propio sitio: sin CDN de terceros.
+
+addons/ (5 dic 2026): EffectComposer, RenderPass, ShaderPass, MaskPass, Pass, UnrealBloomPass (postprocessing/) y CopyShader,
+LuminosityHighPassShader (shaders/), copiados sin cambios de examples/jsm del mismo paquete three@0.187.0 (MIT), salvo una línea:
+la importación «from 'three'» se cambió por «from '../../three.module.js'» para no necesitar importmap. Se cargan solo en calidad alta.

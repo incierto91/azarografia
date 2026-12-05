@@ -1,0 +1,34 @@
+{
+ "version": "1.0",
+ "sitio": {
+  "nombre": "Azarografía",
+  "subtitulo": "el azar en las citas de la {corto} de {pais}",
+  "titulo": "{nombre}: {subtitulo}",
+  "nombre_confirmado": true,
+  "_nota": "Nombre tentativo, sin confirmar."
+ },
+ "campo": "economia",
+ "pais": "mx",
+ "dominio": "https://azarografia.com",
+ "ruta": "/economia/",
+ "doi_zenodo": "",
+ "orcid": "0009-0007-3344-6243",
+ "donativos_url": "",
+ "donativos_nota": "Marcador: elegir Ko-fi, Buy Me a Coffee o GitHub Sponsors (incierto91) y pegar aquí el enlace.",
+ "api_perfiles": "",
+ "contacto_privacidad": "montiel.caos@gmail.com",
+ "repo_url": "https://github.com/incierto91/azarografia",
+ "cf_analytics_token": "",
+ "og_max": 5000,
+ "imagenes_compartir": {
+  "base": "https://img.azarografia.com/",
+  "bucket": "azarografia-og",
+  "ext": "jpg",
+  "_nota": "marcador: dominio público del bucket R2 (aún no existe; el despliegue espera aprobación de Mauricio). Vacío = imágenes PNG estáticas en Pages como antes."
+ },
+ "_dominio_nota": "Dominio en compra: primero azarografia.com (quizá .mx después). Se puede cambiar aquí o con la variable de entorno AZAR_DOMINIO (p. ej. AZAR_DOMINIO=https://otro.mx).",
+ "contacto": "montiel.caos@gmail.com",
+ "turnstile_sitekey": "",
+ "icono": "a",
+ "_icono_nota": "Opción del ícono de la app (a: núcleo y haces, b: constelación, c: remolino). Ver iconos_opciones/hoja_de_contacto.png; cambiar y correr analisis/iconos_elegir.py."
+}

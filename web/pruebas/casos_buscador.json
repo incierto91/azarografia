@@ -1,0 +1,710 @@
+[
+ {
+  "tipo": "acento/exacto",
+  "q": "Raúl Arango-Miranda",
+  "esperado": "Raúl Arango-Miranda",
+  "id": "A5033774054"
+ },
+ {
+  "tipo": "enie/exacto",
+  "q": "Gina Sánchez Peña",
+  "esperado": "Gina Sánchez Peña",
+  "id": "A5058515788"
+ },
+ {
+  "tipo": "guion/exacto",
+  "q": "Javier Sánchez‐Reaza",
+  "esperado": "Javier Sánchez‐Reaza",
+  "id": "A5049500636"
+ },
+ {
+  "tipo": "dos_apellidos/exacto",
+  "q": "Roberto J. Santillán‐Salgado",
+  "esperado": "Roberto J. Santillán‐Salgado",
+  "id": "A5070776891"
+ },
+ {
+  "tipo": "acento/sin_acentos_minusculas",
+  "q": "alejandro jose comparan ferrer",
+  "esperado": "Alejandro José Comparán Ferrer",
+  "id": "A5014478176"
+ },
+ {
+  "tipo": "enie/sin_acentos_minusculas",
+  "q": "isalia nava-bolanos",
+  "esperado": "Isalia Nava-Bolaños",
+  "id": "A5073768057"
+ },
+ {
+  "tipo": "guion/sin_acentos_minusculas",
+  "q": "hector gonzalez‐huizar",
+  "esperado": "Héctor González‐Huízar",
+  "id": "A5008188816"
+ },
+ {
+  "tipo": "dos_apellidos/sin_acentos_minusculas",
+  "q": "carlos cruz lara",
+  "esperado": "Carlos Cruz Lara",
+  "id": "A5039009101"
+ },
+ {
+  "tipo": "acento/apellidos_coma_nombre",
+  "q": "Paz Sánchez, Fernando",
+  "esperado": "Fernando Paz Sánchez",
+  "id": "A5028098111"
+ },
+ {
+  "tipo": "enie/apellidos_coma_nombre",
+  "q": "Rosado Muñoz, Yolanda Leonor",
+  "esperado": "Yolanda Leonor Rosado Muñoz",
+  "id": "A5010398424"
+ },
+ {
+  "tipo": "guion/apellidos_coma_nombre",
+  "q": "Franco-García, María-Laura",
+  "esperado": "María-Laura Franco-García",
+  "id": "A5019231454"
+ },
+ {
+  "tipo": "dos_apellidos/apellidos_coma_nombre",
+  "q": "Saldaña Zepeda, Dayna Priscila",
+  "esperado": "Dayna Priscila Saldaña Zepeda",
+  "id": "A5046141908"
+ },
+ {
+  "tipo": "acento/nombre_y_un_apellido",
+  "q": "Diana Hernández",
+  "esperado": "Diana Hernández Gómez",
+  "id": "A5043098298"
+ },
+ {
+  "tipo": "enie/nombre_y_un_apellido",
+  "q": "Ana Pardo",
+  "esperado": "Ana Melisa Pardo Montaño",
+  "id": "A5083591667"
+ },
+ {
+  "tipo": "guion/nombre_y_un_apellido",
+  "q": "Miguel González-Mendoza",
+  "esperado": "Miguel González-Mendoza",
+  "id": "A5033024566"
+ },
+ {
+  "tipo": "dos_apellidos/nombre_y_un_apellido",
+  "q": "Armando Arredondo",
+  "esperado": "Armando Arredondo López",
+  "id": "A5010749075"
+ },
+ {
+  "tipo": "acento/error_de_dedo",
+  "q": "Gerardo M. Beuno Zirión",
+  "esperado": "Gerardo M. Bueno Zirión",
+  "id": "A5016851551"
+ },
+ {
+  "tipo": "enie/error_de_dedo",
+  "q": "Miguel Ángel Magaxa Magaña",
+  "esperado": "Miguel Ángel Magaña Magaña",
+  "id": "A5052271615"
+ },
+ {
+  "tipo": "guion/error_de_dedo",
+  "q": "Constantino Gonzalez‐Salazxr",
+  "esperado": "Constantino González‐Salazar",
+  "id": "A5027238690"
+ },
+ {
+  "tipo": "dos_apellidos/error_de_dedo",
+  "q": "Eréndira Avenxano Ramos",
+  "esperado": "Eréndira Avendaño Ramos",
+  "id": "A5102164471"
+ },
+ {
+  "tipo": "acento/inicial_y_apellidos",
+  "q": "A. Sánchez Peralta",
+  "esperado": "Alejandro Sánchez Peralta",
+  "id": "A5080807857"
+ },
+ {
+  "tipo": "enie/inicial_y_apellidos",
+  "q": "G. Castañeda",
+  "esperado": "Gonzalo Castañeda",
+  "id": "A5080291085"
+ },
+ {
+  "tipo": "guion/inicial_y_apellidos",
+  "q": "V. Sophie Ávila-Foucat",
+  "esperado": "Véronique Sophie Ávila-Foucat",
+  "id": "A5075596922"
+ },
+ {
+  "tipo": "dos_apellidos/inicial_y_apellidos",
+  "q": "B. Isabel Sánchez-Toledano",
+  "esperado": "Blanca Isabel Sánchez-Toledano",
+  "id": "A5075414414"
+ },
+ {
+  "tipo": "acento/orden_invertido_sin_coma",
+  "q": "López González Teresa",
+  "esperado": "Teresa López González",
+  "id": "A5060711764"
+ },
+ {
+  "tipo": "enie/orden_invertido_sin_coma",
+  "q": "Güereña Davíd",
+  "esperado": "Davíd Güereña",
+  "id": "A5083486709"
+ },
+ {
+  "tipo": "guion/orden_invertido_sin_coma",
+  "q": "Luis Bárcenas-Puente José",
+  "esperado": "José Luis Bárcenas-Puente",
+  "id": "A5004798231"
+ },
+ {
+  "tipo": "dos_apellidos/orden_invertido_sin_coma",
+  "q": "Ricardo Lemus Delgado Daniel",
+  "esperado": "Daniel Ricardo Lemus Delgado",
+  "id": "A5049680570"
+ },
+ {
+  "tipo": "acento/nombre_mas_institucion",
+  "q": "Eréndira Vargas ",
+  "esperado": "Eréndira Yareth Vargas López",
+  "id": "A5029055918"
+ },
+ {
+  "tipo": "enie/nombre_mas_institucion",
+  "q": "Dillan Aguirre ",
+  "esperado": "Dillan Aguirre Sedeño",
+  "id": "A5062398576"
+ },
+ {
+  "tipo": "guion/nombre_mas_institucion",
+  "q": "Oliver López-Corona Tec de Monterrey",
+  "esperado": "Oliver López-Corona",
+  "id": "A5061925489"
+ },
+ {
+  "tipo": "dos_apellidos/nombre_mas_institucion",
+  "q": "Luis Ibarra ",
+  "esperado": "Luis Enrique Ibarra Morales",
+  "id": "A5082259705"
+ },
+ {
+  "tipo": "acento/exacto",
+  "q": "Javier Reyes‐Martínez",
+  "esperado": "Javier Reyes‐Martínez",
+  "id": "A5102923699"
+ },
+ {
+  "tipo": "enie/exacto",
+  "q": "Ana I. Mariño",
+  "esperado": "Ana I. Mariño",
+  "id": "A5108129024"
+ },
+ {
+  "tipo": "guion/exacto",
+  "q": "Daniel Oswaldo Flores-Silva",
+  "esperado": "Daniel Oswaldo Flores-Silva",
+  "id": "A5011644590"
+ },
+ {
+  "tipo": "dos_apellidos/exacto",
+  "q": "Edmar Salinas Callejas",
+  "esperado": "Edmar Salinas Callejas",
+  "id": "A5013055847"
+ },
+ {
+  "tipo": "acento/sin_acentos_minusculas",
+  "q": "margarita cantero ramirez",
+  "esperado": "Margarita Cantero Ramírez",
+  "id": "A5005637969"
+ },
+ {
+  "tipo": "enie/sin_acentos_minusculas",
+  "q": "yaneth karina garduno espinoza",
+  "esperado": "Yaneth Karina Garduño Espinoza",
+  "id": "A5022339731"
+ },
+ {
+  "tipo": "guion/sin_acentos_minusculas",
+  "q": "ronny correa‐quezada",
+  "esperado": "Ronny Correa‐Quezada",
+  "id": "A5009246370"
+ },
+ {
+  "tipo": "dos_apellidos/sin_acentos_minusculas",
+  "q": "agustin g. carstens",
+  "esperado": "Agustín G. Carstens",
+  "id": "A5063992517"
+ },
+ {
+  "tipo": "acento/apellidos_coma_nombre",
+  "q": "Guzmán Soria, Eugenio",
+  "esperado": "Eugenio Guzmán Soria",
+  "id": "A5017981156"
+ },
+ {
+  "tipo": "enie/apellidos_coma_nombre",
+  "q": "Karina Pérez-Peña, Anna",
+  "esperado": "Anna Karina Pérez-Peña",
+  "id": "A5094197672"
+ },
+ {
+  "tipo": "guion/apellidos_coma_nombre",
+  "q": "Alfonso Martínez-Echevarría, Miguel",
+  "esperado": "Miguel Alfonso Martínez-Echevarría",
+  "id": "A5045619655"
+ },
+ {
+  "tipo": "dos_apellidos/apellidos_coma_nombre",
+  "q": "Corte López, Alfonso",
+  "esperado": "Alfonso Corte López",
+  "id": "A5040314508"
+ },
+ {
+  "tipo": "acento/nombre_y_un_apellido",
+  "q": "Carlos Curiel",
+  "esperado": "Carlos Curiel Gutiérrez",
+  "id": "A5001475238"
+ },
+ {
+  "tipo": "enie/nombre_y_un_apellido",
+  "q": "Carmen García‐Peña",
+  "esperado": "Carmen García‐Peña",
+  "id": "A5068902450"
+ },
+ {
+  "tipo": "guion/nombre_y_un_apellido",
+  "q": "Luis G.",
+  "esperado": "Luis G. Hernández‐Román",
+  "id": "A5005692584"
+ },
+ {
+  "tipo": "dos_apellidos/nombre_y_un_apellido",
+  "q": "Carlos A.",
+  "esperado": "Carlos A. Rodríguez-Maillard",
+  "id": "A5000873855"
+ },
+ {
+  "tipo": "acento/error_de_dedo",
+  "q": "Graciela Mxrquez Colín",
+  "esperado": "Graciela Márquez Colín",
+  "id": "A5080200999"
+ },
+ {
+  "tipo": "enie/error_de_dedo",
+  "q": "Miguel Ángel Txnoco Zermeño",
+  "esperado": "Miguel Ángel Tinoco Zermeño",
+  "id": "A5018233080"
+ },
+ {
+  "tipo": "guion/error_de_dedo",
+  "q": "Cristina Guteirrez-Delgado",
+  "esperado": "Cristina Gutiérrez-Delgado",
+  "id": "A5085177207"
+ },
+ {
+  "tipo": "dos_apellidos/error_de_dedo",
+  "q": "Daniel Vazquz Cotera",
+  "esperado": "Daniel Vázquez Cotera",
+  "id": "A5020529039"
+ },
+ {
+  "tipo": "acento/inicial_y_apellidos",
+  "q": "J. José Lanero Fernández",
+  "esperado": "Juan José Lanero Fernández",
+  "id": "A5109844541"
+ },
+ {
+  "tipo": "enie/inicial_y_apellidos",
+  "q": "E. Periañez César",
+  "esperado": "Eladio Periañez César",
+  "id": "A5028140709"
+ },
+ {
+  "tipo": "guion/inicial_y_apellidos",
+  "q": "M. Gómez-Saldívar",
+  "esperado": "Manuel Gómez-Saldívar",
+  "id": "A5091889832"
+ },
+ {
+  "tipo": "dos_apellidos/inicial_y_apellidos",
+  "q": "R. Marina Madrid Paredones",
+  "esperado": "Rosa Marina Madrid Paredones",
+  "id": "A5066339097"
+ },
+ {
+  "tipo": "acento/orden_invertido_sin_coma",
+  "q": "Terrones Cordero Aníbal",
+  "esperado": "Aníbal Terrones Cordero",
+  "id": "A5013662961"
+ },
+ {
+  "tipo": "enie/orden_invertido_sin_coma",
+  "q": "Dolores Avendaño Ruíz Belem",
+  "esperado": "Belem Dolores Avendaño Ruíz",
+  "id": "A5087905710"
+ },
+ {
+  "tipo": "guion/orden_invertido_sin_coma",
+  "q": "Rodríguez-Caballero Vladimir",
+  "esperado": "Vladimir Rodríguez-Caballero",
+  "id": "A5126208718"
+ },
+ {
+  "tipo": "dos_apellidos/orden_invertido_sin_coma",
+  "q": "Javier Fonseca Corona Francisco",
+  "esperado": "Francisco Javier Fonseca Corona",
+  "id": "A5101465512"
+ },
+ {
+  "tipo": "acento/nombre_mas_institucion",
+  "q": "Celina Beltrán ",
+  "esperado": "Celina Beltrán Hernández",
+  "id": "A5030946844"
+ },
+ {
+  "tipo": "enie/nombre_mas_institucion",
+  "q": "Hugo Briseño ",
+  "esperado": "Hugo Briseño",
+  "id": "A5089613568"
+ },
+ {
+  "tipo": "guion/nombre_mas_institucion",
+  "q": "Leydi Z. ",
+  "esperado": "Leydi Z. Guzman-Aguilar",
+  "id": "A5053772978"
+ },
+ {
+  "tipo": "dos_apellidos/nombre_mas_institucion",
+  "q": "María Tascón ",
+  "esperado": "María Teresa Tascón Fernández",
+  "id": "A5000499213"
+ },
+ {
+  "tipo": "orcid",
+  "q": "0000-0002-6817-3704",
+  "esperado": "Ricardo Femat",
+  "id": "A5109216376"
+ },
+ {
+  "tipo": "orcid",
+  "q": "0000-0003-4705-966X",
+  "esperado": "Arturo Robles Valencia",
+  "id": "A5009461926"
+ },
+ {
+  "tipo": "orcid",
+  "q": "0000-0001-5594-5376",
+  "esperado": "María Leticia Verdugo Tapia",
+  "id": "A5078365869"
+ },
+ {
+  "tipo": "orcid",
+  "q": "0000-0002-3986-8574",
+  "esperado": "Germán Coloma",
+  "id": "A5052237842"
+ },
+ {
+  "tipo": "orcid",
+  "q": "0000-0001-5347-2085",
+  "esperado": "Enrique de Jesús Castro Martínez",
+  "id": "A5012179319"
+ },
+ {
+  "tipo": "orcid",
+  "q": "0000-0003-0968-5766",
+  "esperado": "Eustacio Díaz Rodríguez",
+  "id": "A5075065288"
+ },
+ {
+  "tipo": "orcid",
+  "q": "0000-0002-0751-611X",
+  "esperado": "Hilda Álvarez Tostado",
+  "id": "A5018106486"
+ },
+ {
+  "tipo": "orcid",
+  "q": "0000-0003-3540-7313",
+  "esperado": "Agustín Ignacio Cabrera Llanos",
+  "id": "A5038667557"
+ },
+ {
+  "tipo": "orcid",
+  "q": "0000-0001-5598-8819",
+  "esperado": "María del Pilar Sierra Fernández",
+  "id": "A5101897063"
+ },
+ {
+  "tipo": "orcid",
+  "q": "0000-0002-0546-2621",
+  "esperado": "Sósima Carrillo",
+  "id": "A5016190135"
+ },
+ {
+  "tipo": "orcid",
+  "q": "0000-0002-2906-0571",
+  "esperado": "Samuel Rebollar Rebollar",
+  "id": "A5031743155"
+ },
+ {
+  "tipo": "orcid",
+  "q": "0000-0002-3591-6356",
+  "esperado": "José Antonio Lozano-Díez",
+  "id": "A5008025284"
+ },
+ {
+  "tipo": "doi",
+  "q": "https://doi.org/10.18002/pec.v0i5.714",
+  "esperado": "Eduardo Ortega Montes",
+  "id": "A5047616582"
+ },
+ {
+  "tipo": "doi",
+  "q": "https://doi.org/10.36791/tcg.v0i14.74",
+  "esperado": "Martha Karina Amezcua Luján",
+  "id": "A5028804418"
+ },
+ {
+  "tipo": "doi",
+  "q": "https://doi.org/10.1371/journal.pone.0301238",
+  "esperado": "M. Mijaíl Martínez-Ramos",
+  "id": "A5095768192"
+ },
+ {
+  "tipo": "doi",
+  "q": "https://doi.org/10.15446/cuad.econ.v40n83.83247",
+  "esperado": "Eduardo Arango Herrera",
+  "id": "A5081565016"
+ },
+ {
+  "tipo": "doi",
+  "q": "https://doi.org/10.3390/telecom5040055",
+  "esperado": "Carolina Del-Valle-Soto",
+  "id": "A5032709348"
+ },
+ {
+  "tipo": "doi",
+  "q": "https://doi.org/10.18356/28503994-es",
+  "esperado": "Norma Maldonado",
+  "id": "A5108135228"
+ },
+ {
+  "tipo": "doi",
+  "q": "https://doi.org/10.18232/alhe.v16i2.417",
+  "esperado": "María Eugenia Romero Sotelo",
+  "id": "A5057866581"
+ },
+ {
+  "tipo": "doi",
+  "q": "https://doi.org/10.32348/1852.4206.v16.n1.44600",
+  "esperado": "Edwin Daniel Félix Benites",
+  "id": "A5053551349"
+ },
+ {
+  "tipo": "doi",
+  "q": "https://doi.org/10.25115/eea.v40i1.5335",
+  "esperado": "Carlos Félix Garrocho Rangel",
+  "id": "A5073322321"
+ },
+ {
+  "tipo": "doi",
+  "q": "https://doi.org/10.1016/j.jenvman.2009.05.009",
+  "esperado": "Jesús Hernández Arce",
+  "id": "A5064287844"
+ },
+ {
+  "tipo": "titulo",
+  "q": "Time of emergence of economic impacts of",
+  "esperado": "Predrag Ignjačević",
+  "id": "A5001489492"
+ },
+ {
+  "tipo": "titulo",
+  "q": "Modelo insumo producto dinámico para una economía",
+  "esperado": "Sárah Eva Martínez Pellégrini",
+  "id": "A5021911308"
+ },
+ {
+  "tipo": "titulo",
+  "q": "Análisis Espacio-Sectorial del Empleo en Sectores Intensivos",
+  "esperado": "Carlos Félix Garrocho Rangel",
+  "id": "A5073322321"
+ },
+ {
+  "tipo": "titulo",
+  "q": "Study of Behavior of Human Capital from",
+  "esperado": "Edna Araceli Romero Flores",
+  "id": "A5086725763"
+ },
+ {
+  "tipo": "titulo",
+  "q": "El desarrollo industrial de mexico y el",
+  "esperado": "J Castanares Priego",
+  "id": "A5052903248"
+ },
+ {
+  "tipo": "titulo",
+  "q": "Hacia una política fiscal de estabilidad: la",
+  "esperado": "Isaac Katz",
+  "id": "A5016576034"
+ },
+ {
+  "tipo": "titulo",
+  "q": "New evidence on the monetary approach of",
+  "esperado": "Eduardo Loría",
+  "id": "A5027309974"
+ },
+ {
+  "tipo": "titulo",
+  "q": "Análisis comparativo de la producción - demanda",
+  "esperado": "Mario Miguel Ojeda Ramírez",
+  "id": "A5000336831"
+ },
+ {
+  "tipo": "titulo",
+  "q": "El comercio exterior de México, 1821-1875",
+  "esperado": "Inés Herrera Canales",
+  "id": "A5052450855"
+ },
+ {
+  "tipo": "titulo",
+  "q": "¿Es Francisco Suárez un defensor de la",
+  "esperado": "Mauricio Lecón",
+  "id": "A5022645404"
+ },
+ {
+  "tipo": "titulo",
+  "q": "The relationship between the key sectors in",
+  "esperado": "Martha Gabriela Alatriste-Contreras",
+  "id": "A5084597530"
+ },
+ {
+  "tipo": "titulo",
+  "q": "Rasgos y Cambios de la Actividad Económica",
+  "esperado": "Rodolfo Aguilera Villanueva",
+  "id": "A5086900086"
+ },
+ {
+  "tipo": "homonimo/exacto",
+  "q": "Héctor Jasso Fuentes",
+  "esperado": "Héctor Jasso Fuentes",
+  "id": "A5008036688"
+ },
+ {
+  "tipo": "homonimo/exacto",
+  "q": "Lizette Rivera Lima",
+  "esperado": "Lizette Rivera Lima",
+  "id": "A5004631213"
+ },
+ {
+  "tipo": "homonimo/exacto",
+  "q": "John Saxe Fernández",
+  "esperado": "John Saxe Fernández",
+  "id": "A5076774234"
+ },
+ {
+  "tipo": "homonimo/exacto",
+  "q": "Carlos Arturo Soto-Campos",
+  "esperado": "Carlos Arturo Soto-Campos",
+  "id": "A5058435050"
+ },
+ {
+  "tipo": "homonimo/exacto",
+  "q": "J. Ruiz de Chávez",
+  "esperado": "J. Ruiz de Chávez",
+  "id": "A5022364481"
+ },
+ {
+  "tipo": "homonimo/exacto",
+  "q": "María Elena Cardero García",
+  "esperado": "María Elena Cardero García",
+  "id": "A5030323281"
+ },
+ {
+  "tipo": "homonimo/exacto",
+  "q": "Eduardo Rodriguez",
+  "esperado": "Eduardo Rodriguez",
+  "id": "A5010580315"
+ },
+ {
+  "tipo": "homonimo/exacto",
+  "q": "Leopoldo Sánchez Cantú",
+  "esperado": "Leopoldo Sánchez Cantú",
+  "id": "A5090174850"
+ },
+ {
+  "tipo": "homonimo/exacto",
+  "q": "Carlos Rodríguez",
+  "esperado": "Carlos Rodríguez",
+  "id": "A5054308022"
+ },
+ {
+  "tipo": "homonimo/exacto",
+  "q": "Miguel Ángel Martínez‐García",
+  "esperado": "Miguel Ángel Martínez‐García",
+  "id": "A5016043840"
+ },
+ {
+  "tipo": "homonimo/exacto",
+  "q": "Isalia Nava Bolaños",
+  "esperado": "Isalia Nava Bolaños",
+  "id": "A5054269998"
+ },
+ {
+  "tipo": "homonimo/exacto",
+  "q": "Edit Antal",
+  "esperado": "Edit Antal",
+  "id": "A5064718791"
+ },
+ {
+  "tipo": "id_openalex",
+  "q": "A5007713439",
+  "esperado": "Uziel Flores Ilhuicatzi",
+  "id": "A5007713439"
+ },
+ {
+  "tipo": "id_openalex",
+  "q": "A5042205516",
+  "esperado": "Sandra Galván Vargas",
+  "id": "A5042205516"
+ },
+ {
+  "tipo": "id_openalex",
+  "q": "A5119201020",
+  "esperado": "Jonathan Klip",
+  "id": "A5119201020"
+ },
+ {
+  "tipo": "id_openalex",
+  "q": "A5087621769",
+  "esperado": "Odette Virginia Delfín Ortega",
+  "id": "A5087621769"
+ },
+ {
+  "tipo": "id_openalex",
+  "q": "A5036002685",
+  "esperado": "Sieglinde S. Snapp",
+  "id": "A5036002685"
+ },
+ {
+  "tipo": "id_openalex",
+  "q": "A5010297751",
+  "esperado": "Adrián Jiménez Gómez",
+  "id": "A5010297751"
+ },
+ {
+  "tipo": "id_openalex",
+  "q": "A5042599266",
+  "esperado": "Myriam Cisneros",
+  "id": "A5042599266"
+ },
+ {
+  "tipo": "id_openalex",
+  "q": "A5037363456",
+  "esperado": "G Petricioli",
+  "id": "A5037363456"
+ }
+]

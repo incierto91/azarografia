@@ -1,0 +1,44 @@
+{
+ "personas": 22181,
+ "textos": 66543,
+ "fuera_de_limite": 0,
+ "max_len": 280,
+ "por_tipo_de_dato": {
+  "1": 3962,
+  "2": 6283,
+  "3": 4399,
+  "4": 7537
+ },
+ "ejemplos": [
+  [
+   "Mi artículo «Inflation, financial markets…» está entre el 1% de trabajos más citados del mundo en economía (general), 1999. Lo visible al publicar explica apenas un tercio de las citas (en escala log); el resto, el azar y lo imprevisible al publicar: https://azarografia.com/economia/a/A5052122967/",
+   "Me busqué en el mapa de la economía hecha en México. Mi artículo «Inflation, financial markets and long-run real activity» está entre el 1% de trabajos más citados del mundo en economía (general), 1999. El azar pesa más de lo que creemos: https://azarografia.com/economia/a/A5052122967/",
+   "¿Mérito o suerte? Mi artículo «Inflation, financial markets and long-run real activity» está entre el 1% de trabajos más citados del mundo en economía (general), 1999. Entre artículos gemelos, uno puede tener casi 10 veces las citas del otro: https://azarografia.com/economia/a/A5052122967/"
+  ],
+  [
+   "Mis trabajos suman 4 citas: más que el 54% de las personas con obra de economía en este mapa. Lo visible al publicar explica apenas un tercio de las citas (en escala log); el resto, el azar y lo imprevisible al publicar: https://azarografia.com/economia/a/A5163294265/",
+   "Me busqué en el mapa de la economía hecha en México. Mis trabajos suman 4 citas: más que el 54% de las personas con obra de economía en este mapa. El azar pesa más de lo que creemos: https://azarografia.com/economia/a/A5163294265/",
+   "¿Mérito o suerte? Mis trabajos suman 4 citas: más que el 54% de las personas con obra de economía en este mapa. Entre artículos gemelos, uno puede tener casi 10 veces las citas del otro: https://azarografia.com/economia/a/A5163294265/"
+  ],
+  [
+   "Tengo 1 trabajo de economía desde 2012 en esta red. Lo visible al publicar explica apenas un tercio de las citas (en escala log); el resto, el azar y lo imprevisible al publicar: https://azarografia.com/economia/a/A5019697259/",
+   "Me busqué en el mapa de la economía hecha en México. Tengo 1 trabajo de economía desde 2012 en esta red. El azar pesa más de lo que creemos: https://azarografia.com/economia/a/A5019697259/",
+   "¿Mérito o suerte? Tengo 1 trabajo de economía desde 2012 en esta red. Entre artículos gemelos, uno puede tener casi 10 veces las citas del otro: https://azarografia.com/economia/a/A5019697259/"
+  ],
+  [
+   "Mi trabajo me conecta con 7 coautores en la red de la economía hecha en México. Lo visible al publicar explica apenas un tercio de las citas (en escala log); el resto, el azar y lo imprevisible al publicar: https://azarografia.com/economia/a/A5061560461/",
+   "Me busqué en el mapa de la economía hecha en México. Mi trabajo me conecta con 7 coautores en la red de la economía hecha en México. El azar pesa más de lo que creemos: https://azarografia.com/economia/a/A5061560461/",
+   "¿Mérito o suerte? Mi trabajo me conecta con 7 coautores en la red de la economía hecha en México. Entre artículos gemelos, uno puede tener casi 10 veces las citas del otro: https://azarografia.com/economia/a/A5061560461/"
+  ],
+  [
+   "Mi artículo «Barreras a la innovación: una…» está entre el 10% de trabajos más citados del mundo en economía y econometría, 2023. Lo visible al publicar explica apenas un tercio de las citas (en escala log); el resto, el azar y lo imprevisible al publicar: https://azarografia.com/economia/a/A5034387538/",
+   "Me busqué en el mapa de la economía hecha en México. Mi artículo «Barreras a la innovación: una revisión sistemática de la literatura» está entre el 10% de trabajos más citados del mundo en economía y econometría, 2023. El azar pesa más de lo que creemos: https://azarografia.com/economia/a/A5034387538/",
+   "¿Mérito o suerte? Mi artículo «Barreras a la innovación: una revisión sistemática de la li…» está entre el 10% de trabajos más citados del mundo en economía y econometría, 2023. Entre artículos gemelos, uno puede tener casi 10 veces las citas del otro: https://azarografia.com/economia/a/A5034387538/"
+  ],
+  [
+   "Tengo 1 trabajo de economía desde 2024 en esta red. Lo visible al publicar explica apenas un tercio de las citas (en escala log); el resto, el azar y lo imprevisible al publicar: https://azarografia.com/economia/a/A5055953561/",
+   "Me busqué en el mapa de la economía hecha en México. Tengo 1 trabajo de economía desde 2024 en esta red. El azar pesa más de lo que creemos: https://azarografia.com/economia/a/A5055953561/",
+   "¿Mérito o suerte? Tengo 1 trabajo de economía desde 2024 en esta red. Entre artículos gemelos, uno puede tener casi 10 veces las citas del otro: https://azarografia.com/economia/a/A5055953561/"
+  ]
+ ]
+}

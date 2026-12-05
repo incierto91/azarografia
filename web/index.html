@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{{TITULO}}</title>
+<meta name="description" content="Dos artículos iguales en lo que se ve al publicar pueden tener destinos muy distintos. En {{CAMPO_DE_PAIS}}, lo visible al publicar explica apenas un tercio de las citas (en escala logarítmica); el resto lo deciden el azar y lo que nadie puede anticipar al publicar. Encuéntrate en el mapa.">
+<meta name="author" content="Mauricio Montiel">
+<meta property="og:title" content="{{TITULO}}">
+<meta property="og:description" content="Busca tu nombre en el mapa de 21,763 trabajos de economía sobre México y mira cuánto de sus citas quedó en manos del azar y de lo que nadie puede anticipar al publicar.">
+<meta property="og:image" content="{{URL}}og/portada.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:alt" content="La red de citas de la economía hecha en México en 3D: miles de trabajos como puntos de luz dorada y turquesa alrededor de un núcleo brillante.">
+<meta property="og:type" content="website"><meta property="og:locale" content="{{LOCALE}}"><meta property="og:site_name" content="{{SITIO}}"><meta property="og:url" content="{{URL}}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{TITULO}}">
+<meta name="twitter:description" content="Busca tu nombre en el mapa de 21,763 trabajos de economía sobre México y mira cuánto de sus citas quedó en manos del azar y de lo que nadie puede anticipar al publicar.">
+<meta name="twitter:image" content="{{URL}}og/portada.jpg">
+<meta name="twitter:image:alt" content="La red de citas de la economía hecha en México en 3D: miles de trabajos como puntos de luz dorada y turquesa alrededor de un núcleo brillante.">
+<meta name="theme-color" content="#0a1120">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="iconos/favicon.svg" type="image/svg+xml"><link rel="icon" href="iconos/favicon-32.png" sizes="32x32" type="image/png"><link rel="icon" href="iconos/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="iconos/apple-touch-icon-180.png" sizes="180x180">
+<link rel="stylesheet" href="estilos.css">
+</head><body>
+<header class="col">
+ <div class="kick">{{CAMPO_CORTO}} · azar y citas · datos abiertos</div>
+ <h1>{{TITULO}}</h1>
+ <p class="hbl">Un mapa abierto de {{RED}} · <a href="metodos/">Métodos</a></p>
+</header>
+<figure id="fig1" class="wide dark">
+ <div class="frame" id="frame1">
+  <div id="stage"><canvas id="gl"></canvas><canvas id="ov"></canvas><div id="hud"><div id="year"></div><div id="yearsub"></div></div><div id="tip"></div><div id="load">Cargando la red…</div></div>
+  <div id="srch"><label for="q">Encuéntrate en la red</label><input id="q" type="search" placeholder="Escribe tu nombre" autocomplete="off"><div id="res"></div></div>
+ </div>
+ <figcaption id="fc1"><b>Figura 1.</b> <span id="cap1"></span></figcaption>
+ <button class="fcMas" id="fcMas" aria-expanded="false" aria-controls="fc1" onclick="const f=document.getElementById('fc1'),o=f.classList.toggle('abierta');this.setAttribute('aria-expanded',o);this.textContent=o?'Ocultar la nota':'Nota completa de la figura'">Nota completa de la figura</button>
+</figure>
+<article class="col">
+ <section id="yo" hidden></section>
+ <section id="bienvenida"></section>
+ <section id="cuerpo"></section>
+</article>
+<footer class="col" id="pie"></footer>
+<div id="cardM" hidden>
+ <div class="cbox">
+  <div class="crow"><b>Tu resumen gráfico</b><span class="sp"></span><button class="chip on" data-f="0">1200×630</button><button class="chip" data-f="1">1080×1350</button><button class="chip" data-f="2">1080×1920</button><button class="chip" id="cX">Cerrar</button></div>
+  <canvas id="cardC"></canvas>
+  <div class="crow c2"><button class="big" id="cDl">Descargar imagen</button></div>
+  <div id="shareTxt"></div>
+  <p class="cnote">La imagen se genera en tu navegador. Nada se publica ni se envía a nadie.</p>
+ </div>
+</div>
+<script src="qr.js"></script>
+<script src="buscador.js"></script>
+<script src="textos.js"></script>
+<script src="app.js"></script>
+<script src="tarjeta.js"></script>
+<script src="reclamar.js"></script>
+<script src="extra.js"></script>
+<script src="vivo.js"></script>
+<script type="module" src="red3d.js"></script>
+<div id="repM" class="modal" hidden><div class="mbox" id="repB"></div></div>
+<div id="ficha" aria-hidden="true"></div>
+</body></html>

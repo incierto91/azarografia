@@ -1,0 +1,33 @@
+# Worker de Azarografía (perfiles reclamados con ORCID, suscripciones, buzón). NO desplegado: el despliegue espera la aprobación de Mauricio.
+# Se despliega con despliegue/desplegar.sh, que fija SITE_ORIGIN y REDIRECT_URI a partir de AZAR_DOMINIO (por omisión azarografia.com).
+name = "azarografia-api"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+# Ruta: el Worker atiende azarografia.com/api/* (el sitio estático vive en Cloudflare Pages en el mismo dominio).
+# desplegar.sh la pasa con --route; se deja aquí comentada para no amarrar el dominio:
+# routes = [{ pattern = "azarografia.com/api/*", zone_name = "azarografia.com" }]
+
+[vars]
+ORCID_BASE = "https://orcid.org"          # https://sandbox.orcid.org para pruebas
+SITE_ORIGIN = "https://azarografia.com"    # origen del sitio (CORS y regreso); desplegar.sh lo toma de AZAR_DOMINIO
+REDIRECT_URI = "https://azarografia.com/api/callback"
+MOCK = "0"                                 # "1" solo en local
+AVISO_VERSION = "2026-12-05"
+ENVIO = "prueba"                           # MODO PRUEBA: los correos van a la tabla correos_salida. "cloudflare" solo con aprobación de Mauricio.
+# REMITENTE = "avisos@azarografia.com"      # pendiente de aprobación (dominio dado de alta en Cloudflare Email Service)
+TURNSTILE_SITEKEY = "1x00000000000000000000AA"   # clave de PRUEBA (siempre pasa); desplegar.sh usa AZAR_TURNSTILE_SITEKEY si existe
+
+[[d1_databases]]
+binding = "DB"
+database_name = "azarografia"
+database_id = "PENDIENTE-crear-con-wrangler-d1-create"   # desplegar.sh la crea y escribe el id en una copia generada
+
+# Envío de correos (Cloudflare Email Service). Desactivado hasta la aprobación de Mauricio:
+# [[send_email]]
+# name = "EMAIL"
+# allowed_sender_addresses = ["avisos@azarografia.com"]
+
+# Secretos: NUNCA en este archivo. desplegar.sh los toma de variables de entorno y los pasa con «wrangler secret put»:
+#   ORCID_CLIENT_ID, ORCID_CLIENT_SECRET, TURNSTILE_SECRET, SAL, ADMIN_TOKEN
+# Para desarrollo local: copia .dev.vars.example a .dev.vars (ignorado por git) y pon valores de prueba.

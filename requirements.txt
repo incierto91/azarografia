@@ -1,0 +1,8 @@
+# Versiones fijas con las que se calcularon las cifras publicadas (Python 3.13.5).
+# playwright solo hace falta para capturas, imágenes 3D para compartir, /metodos prerenderizado y medir la portada.
+numpy==2.5.5
+scipy==1.18.1
+matplotlib==3.11.2
+pillow==13.0.0
+playwright==1.64.1
+# Disposición ForceAtlas2 (entorno aparte, ver MANTENIMIENTO.md): fa2_modified==0.4

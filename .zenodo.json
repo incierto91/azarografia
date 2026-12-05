@@ -1,0 +1,16 @@
+{
+ "title": "Azarografía: el azar en las citas de la economía de México",
+ "upload_type": "software",
+ "description": "Mapa abierto de los 21,763 trabajos de economía con al menos un autor con afiliación en México (OpenAlex). Lo que se ve al publicar explica apenas un tercio de cuántas citas llega a tener un trabajo (R² = 0.35 en escala log(1 + citas)); el resto lo deciden el azar y lo que nadie puede anticipar al publicar. Incluye el código para reproducir todas las cifras desde la descarga de OpenAlex, el preregistro de la prueba del resumen y la auditoría adversaria.",
+ "creators": [{"name": "Montiel, Mauricio", "orcid": "0009-0007-3344-6243"}],
+ "license": "MIT",
+ "language": "spa",
+ "version": "1.1",
+ "publication_date": "2026-12-05",
+ "keywords": ["cienciometría", "citas", "azar", "economía", "México", "OpenAlex"],
+ "related_identifiers": [
+  {"identifier": "https://azarografia.com/economia/", "relation": "isSupplementTo", "resource_type": "dataset"},
+  {"identifier": "https://openalex.org", "relation": "references", "resource_type": "dataset"}
+ ],
+ "notes": "Código: MIT. Datos derivados y textos: CC BY 4.0. Datos de origen: OpenAlex (CC0)."
+}

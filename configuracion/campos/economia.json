@@ -1,0 +1,86 @@
+{
+ "_nota": "Perfil de un campo científico. Para otra ciencia, copia este archivo con otro id y cambia 'campo' en config.json.",
+ "id": "economia",
+ "filtro_openalex": "primary_topic.field.id:20",
+ "nivel": "field",
+ "nombre": "Economía, Econometría y Finanzas",
+ "corto": "economía",
+ "revistas_nacionales": "revistas_mx.json",
+ "subcampos": {
+  "2000": [
+   "Economía, Econometría y Finanzas (general)",
+   "economía (general)"
+  ],
+  "2002": [
+   "Economía y Econometría",
+   "economía y econometría"
+  ],
+  "2003": [
+   "Finanzas",
+   "finanzas"
+  ]
+ },
+ "campo_completo": [
+  "Economía, Econometría y Finanzas (campo completo)",
+  "economía"
+ ],
+ "grupos_tematicos": [
+  [
+   "Macro y política monetaria",
+   "monetary|inflation|crisis|fiscal polic|economic theory and policy|economic, financial, and policy|central bank|business cycle"
+  ],
+  [
+   "Finanzas y mercados",
+   "financial markets|investment|volatility|stochastic|capital|corporate|merger|equity|credit risk|financial risk|market dynamics|asset"
+  ],
+  [
+   "Banca e inclusión financiera",
+   "bank|microfinance|financial literacy|pension|insurance|financial inclusion"
+  ],
+  [
+   "Trabajo, educación y migración",
+   "labor|labour|education|employment|wage|migration|gender|unemployment"
+  ],
+  [
+   "Comercio y globalización",
+   "trade|global|fdi|international|sanction|belt and road|globaliz"
+  ],
+  [
+   "Crecimiento y desarrollo",
+   "growth|productivity|development|institutions|natural resources|poverty|income|inequality"
+  ],
+  [
+   "Agro y alimentación",
+   "agricultur|farm|food|rural"
+  ],
+  [
+   "Ciudades y regiones",
+   "urban|agglomeration|regional|housing|spatial|tourism"
+  ],
+  [
+   "Ambiente y energía",
+   "climate|energy|environment|valuation|water|sustainab"
+  ],
+  [
+   "Impuestos y sector público",
+   "tax|public|fiscal|government|corruption|political"
+  ],
+  [
+   "Innovación, empresas y tecnología",
+   "innovation|ict|technolog|firm|entrepreneur|competition|industrial"
+  ],
+  [
+   "Econometría y métodos",
+   "time series|complex systems|panel|econometric|forecast|statistical|game theory"
+  ],
+  [
+   "Salud y sociedad",
+   "health|covid|pharma|demograph|mortality"
+  ]
+ ],
+ "textos": {
+  "red": "la economía hecha en {pais}",
+  "campo_pais": "la economía {adj_f}",
+  "campo_de_pais": "la economía de {pais}"
+ }
+}

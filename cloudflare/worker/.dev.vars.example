@@ -1,0 +1,9 @@
+# Copia este archivo a .dev.vars para desarrollo local (wrangler dev). .dev.vars está en .gitignore: nunca lo subas.
+# En producción estos valores van como secretos del Worker (desplegar.sh los toma de variables de entorno).
+ORCID_CLIENT_ID=APP-XXXXXXXXXXXXXXXX
+ORCID_CLIENT_SECRET=pon-aqui-el-secreto-de-prueba
+TURNSTILE_SECRET=1x0000000000000000000000000000000AA
+SAL=cadena-aleatoria-larga-para-hash-de-ip
+ADMIN_TOKEN=token-largo-para-/admin
+MOCK=1
+ENVIO=prueba

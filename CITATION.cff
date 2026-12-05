@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "Si usas estos datos o este código, cítalo así."
+title: "Azarografía: el azar en las citas de la economía de México"
+type: software
+authors:
+  - family-names: Montiel
+    given-names: Mauricio
+    orcid: "https://orcid.org/0009-0007-3344-6243"
+    email: montiel.caos@gmail.com
+version: "1.1"
+date-released: "2026-12-05"
+url: "https://azarografia.com/economia/"
+repository-code: "https://github.com/incierto91/azarografia"
+license: MIT
+keywords: [cienciometría, citas, azar, economía, México, OpenAlex, gemelos, colas gruesas]
+abstract: >-
+  Mapa abierto de los 21,763 trabajos de economía con al menos un autor con afiliación en México según OpenAlex.
+  Lo que se ve al publicar un trabajo explica apenas un tercio de cuántas citas llega a tener (R² = 0.35 en escala
+  log(1 + citas)); el resto lo deciden el azar y lo que nadie puede anticipar al publicar. Código MIT; datos
+  derivados y textos CC BY 4.0; datos de origen OpenAlex (CC0).
+references:
+  - type: database
+    title: OpenAlex
+    url: "https://openalex.org"
+    license: CC0-1.0

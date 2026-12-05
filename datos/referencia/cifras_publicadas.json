@@ -1,0 +1,23 @@
+{
+ "fecha": "2026-12-05",
+ "cifras": {
+  "top1": 0.2723278205774771,
+  "gini": 0.819239977417687,
+  "gemelos_R2": 0.3516005343122873,
+  "alpha": 2.611796880832746,
+  "xmin": 66,
+  "beta_re": 0.2294117380183881,
+  "beta_pooled": 1.1416406250000009,
+  "kappa_pendiente": 1.512239635297266,
+  "beta_nulo": 0.20291107607539757,
+  "beta_robustez": 0.22886581420898436,
+  "gemelos_p90_p10": 9.8,
+  "beta_exceso": 0.025954738133586785,
+  "veredicto_cobertura": 0.8000350201365786,
+  "veredicto_cobertura_personas": 0.7987111448066717,
+  "R2_resumen_delta": 0.005524923263933057,
+  "impacto_se_cumple": true,
+  "impacto_n": 204,
+  "impacto_KS_p": 0.15144237724492537
+ }
+}
