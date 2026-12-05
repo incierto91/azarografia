@@ -3,8 +3,8 @@
 **Fecha y hora del preregistro:** 5 de diciembre de 2026, 15:50 (hora de Ciudad de México, UTC-6), antes de descargar los
 resúmenes y de ver cualquier resultado.
 
-**Hash de commit.** Este repositorio git se creó después, el mismo día a las 17:4x. Por eso el preregistro no tiene un commit
-anterior a los datos: el primer commit que lo contiene es `(se completa al hacer el primer commit)` (ver `git log PRERREGISTRO.md`). La evidencia de la
+**Hash de commit.** Este repositorio git se creó después, el mismo día a las 17:52. Por eso el preregistro no tiene un commit
+anterior a los datos: el primer commit que lo contiene es `000be2b1401d6f10a02fb233bcc47e586afadec5` (ver `git log PRERREGISTRO.md`). La evidencia de la
 secuencia es la hora de los archivos en la máquina de trabajo, que se declara tal cual: `descarga/resumenes.py` 15:50:25,
 `analisis/resumen_r2.py` 15:53:46, `datos/resumen_r2.json` (resultado) 15:58:18. Desde ahora, todo preregistro nuevo se
 hará con un commit antes de descargar datos.
