@@ -113,7 +113,7 @@ usadas=set(re.findall(r'AM\("([a-z]+)"\)',aj));R["anclas_metodos"]=sorted(usadas
 falt=[k for k in usadas if not re.search(r'id=\\?"'+k+r'\\?"',aj)]
 ok(not falt,f"anclas de /metodos usadas pero inexistentes: {falt}")
 # textos: el azar siempre junto a «lo que nadie puede anticipar al publicar»; gemelos con UNA definición
-PROHIBIDO=[r"el resto es azar",r"pura suerte",r"puro azar",r"s[oó]lo azar",r"casi id[eé]ntic",r"casi iguales al",r"se ve[ií]an casi iguales",r"al tuyo el azar le dio",r"referencias parecidas:"]
+PROHIBIDO=[r"lo deciden el azar",r"el resto es azar",r"pura suerte",r"puro azar",r"s[oó]lo azar",r"casi id[eé]ntic",r"casi iguales al",r"se ve[ií]an casi iguales",r"al tuyo el azar le dio",r"referencias parecidas:"]
 mal_txt=[]
 for fn in ["index.html","app.js","red3d.js","textos.js","tarjeta.js","extra.js",os.path.join("og","sitio.json")]:
     fp=os.path.join(S,fn)

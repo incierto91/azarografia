@@ -58,3 +58,6 @@ CREATE TABLE IF NOT EXISTS buzon(
 CREATE INDEX IF NOT EXISTS buz_ip ON buzon(ip_hash,creado);
 -- Bandeja de salida en MODO PRUEBA: los correos se guardan aquí en vez de enviarse.
 CREATE TABLE IF NOT EXISTS correos_salida(id INTEGER PRIMARY KEY AUTOINCREMENT, para TEXT NOT NULL, asunto TEXT NOT NULL, html TEXT NOT NULL, tipo TEXT, creado TEXT NOT NULL);
+
+-- Visitas por origen: solo totales diarios (sin IP, sin cookies, sin identificadores). ruta = tipo de página, nunca el id.
+CREATE TABLE IF NOT EXISTS visitas(dia TEXT NOT NULL, origen TEXT NOT NULL, ruta TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(dia,origen,ruta));

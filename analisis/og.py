@@ -126,12 +126,12 @@ def portada(W,H):
     dr.text((L,y),SN,font=F("Literata",72,700),fill=(20,20,24));y+=88
     for ln in textwrap.wrap(CP.SITIO["subtitulo"][:1].upper()+CP.SITIO["subtitulo"][1:],26)[:3]: dr.text((L,y),ln,font=F("Literata",44,600),fill=(163,18,42));y+=54
     y+=16
-    for ln in ["Lo que se ve al publicar explica apenas","un tercio de las citas (escala log); el resto,","el azar y lo que nadie puede anticipar","al publicar. Mapa de %s trabajos."%fmt(len(nodes))]: dr.text((L,y),ln,font=F("Literata",32,420),fill=(60,60,66));y+=42
+    for ln in ["Lo que se ve al publicar explica apenas","un tercio de las citas (escala log); el resto","queda sin explicar: mezcla azar con","lo que no se ve al publicar. Mapa de %s trabajos."%fmt(len(nodes))]: dr.text((L,y),ln,font=F("Literata",32,420),fill=(60,60,66));y+=42
     fu=F("Inter",22,600);us=BASE.replace("https://","").rstrip("/");dr.text((W-mw-80-dr.textlength(us,font=fu),H-50),us,font=fu,fill=(31,95,168))
     return im
 def main():
     os.makedirs(os.path.join(OUT,"og","x"),exist_ok=True)
-    json.dump({"img_base":"","img_base_r2":IMGB,"img_ext":IMGX,"img_v":VER,"titulo":TIT,"sitio":SN,"descripcion":f"Su lugar en el mapa abierto de {RED}, donde lo que se ve al publicar explica apenas un tercio de las citas (en escala logarítmica); el resto lo deciden el azar y lo que nadie puede anticipar al publicar.","locale":CP.PAIS.get("locale","es")},open(os.path.join(OUT,"og","sitio.json"),"w"),ensure_ascii=False)
+    json.dump({"img_base":"","img_base_r2":IMGB,"img_ext":IMGX,"img_v":VER,"titulo":TIT,"sitio":SN,"descripcion":f"Su lugar en el mapa abierto de {RED}, donde lo que se ve al publicar explica apenas un tercio de las citas (en escala logarítmica); el resto queda sin explicar: mezcla azar con lo que no se ve al publicar.","locale":CP.PAIS.get("locale","es")},open(os.path.join(OUT,"og","sitio.json"),"w"),ensure_ascii=False)
     portada(1200,630).save(os.path.join(OUT,"og","portada.png"),optimize=True);portada(1200,675).save(os.path.join(OUT,"og","x","portada.png"),optimize=True)
     tot=[sum(nodes[n][4] for n in w) for w in pw]
     cand=[k for k in range(len(P)) if len(pw[k])>=3 or hd[k][0]==1]

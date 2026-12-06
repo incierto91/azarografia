@@ -61,6 +61,11 @@ N=$(find "$PAQ/raiz" -type f | wc -l); echo "archivos en Pages: $N (límite 20 0
 
 paso "2. Turnstile (azarografia.com y www)"
 if [[ $REAL == 1 ]]; then eval "$(python3 despliegue/cf_turnstile.py)"; echo "sitekey: ${AZAR_TURNSTILE_SITEKEY}"; else echo "[simulación] cf_turnstile.py crea el widget y exporta sitekey y secreto (sin mostrarlos)"; fi
+python3 - "$SJ" "${AZAR_TURNSTILE_SITEKEY:-}" <<'PY'   # la clave pública del widget se escribe tras crearlo
+import json,sys;p,tk=sys.argv[1:];D=json.load(open(p))
+if tk: D["meta"]["turnstile"]=tk
+json.dump(D,open(p,"w"),ensure_ascii=False,separators=(",",":"))
+PY
 : "${SAL:=$(head -c 24 /dev/urandom | od -An -tx1 | tr -d ' \n')}"; : "${ADMIN_TOKEN:=$(head -c 24 /dev/urandom | od -An -tx1 | tr -d ' \n')}"
 
 paso "3. D1: base y esquema (CREATE TABLE IF NOT EXISTS: se puede repetir sin borrar nada)"

@@ -188,9 +188,9 @@ Variantes:
 
 ## 12. Tesis robusta (5 dic 2026) y regla del impacto aleatorio
 
-**Tesis publicada (aprobada por Mauricio):** «Dos artículos iguales en lo que se ve al publicar pueden tener destinos muy distintos. En la economía de México, lo que se ve al publicar explica apenas un tercio de cuántas citas llega a tener un trabajo; el resto lo deciden el azar y lo que nadie puede anticipar al publicar.» Pilares: gemelos p90/p10 ≈ 9.8; R² = 0.35 (65% sin explicar, igual con Semantic Scholar); 1% más citado = 27%. El apego preferencial ya no es la tesis: es la prueba de la Sección 5 (existe, pero modesto: exceso β ≈ 0.03 sobre el nulo).
+**Tesis publicada (aprobada por Mauricio):** «Dos artículos iguales en lo que se ve al publicar pueden tener destinos muy distintos. En la economía de México, lo que se ve al publicar explica apenas un tercio de cuántas citas llega a tener un trabajo; el resto queda sin explicar: mezcla azar con lo que no se ve al publicar.» Pilares: gemelos p90/p10 ≈ 9.8; R² = 0.35 (65% sin explicar, igual con Semantic Scholar); 1% más citado = 27%. El apego preferencial ya no es la tesis: es la prueba de la Sección 5 (existe, pero modesto: exceso β ≈ 0.03 sobre el nulo).
 
-**Orden del artículo:** 1 La idea · 2 Gemelos · 3 Extremistán y Mediocristán · 4 Ley de potencias · 5 Prueba del apego · 6 Ventaja temprana · 7 ¿Resiste? (con la regla del impacto aleatorio, Figura 7 y Tabla 7) · 8–13 sin cambios. El parche que reordenó está en `notas/parche_tesis_robusta.py` (y `_2.py`); la versión anterior de `web/app.js`, en `notas/app_antes_tesis_robusta.js`.
+**Orden del artículo:** 1 La idea · 2 Gemelos · 3 Extremistán y Mediocristán · 4 Cola pesada (ajuste tipo Pareto) · 5 Prueba del apego · 6 Ventaja temprana · 7 ¿Resiste? (con la regla del impacto aleatorio, Figura 7 y Tabla 7) · 8–13 sin cambios. El parche que reordenó está en `notas/parche_tesis_robusta.py` (y `_2.py`); la versión anterior de `web/app.js`, en `notas/app_antes_tesis_robusta.js`.
 
 **Textos fijos que dependen de cifras.** «apenas un tercio» (portada, meta, ficha, X, og.py) y «casi 10 veces» (X) están escritos en el texto. `validar.py` falla si R² de gemelos sale de [0.28, 0.40] o p90/p10 de [9.0, 10.5]; si pasa, reescribe esos textos. Nueva plantilla `{{CAMPO_DE_PAIS}}` (configuracion/campos/<campo>.json → textos.campo_de_pais).
 
@@ -363,3 +363,9 @@ en ventanas; seguir, avisos y veredicto solo en las fichas, plegados. `analisis/
   los empaqueta en `releases/` como artefactos (no se suben solos).
 - La rutina semanal (además de la mensual): `resumir_buzon.py` y revisar `/api/admin/buzon`; los issues del repositorio
   cuando exista.
+
+## 25. Visitas por origen (sin cookies, sin IP)
+- `web/visita.js` manda una vez por carga a `POST /api/visita` el parámetro `?ref=` (o el dominio del Referer: t.co/x.com/twitter.com cuentan como `x`; vacío = `directo`; el propio sitio = `interno`) y el tipo de página. No se guarda IP, cookie ni id; respeta «No rastrear»; ignora bots.
+- D1 tabla `visitas(dia, origen, ruta, n)`, un contador por día de México. `ruta` ∈ inicio, metodos, pulso, persona, trabajo, otra.
+- Leer: `CLOUDFLARE_API_TOKEN="$CLOUDFLARE_API_TOKEN_AZAR" python3 despliegue/visitas.py --dias 7 [--json]` (solo lectura) o `GET /api/admin/visitas?desde=YYYY-MM-DD&hasta=…` con `Authorization: Bearer $ADMIN_TOKEN`.
+- Enlaces para X: `https://azarografia.com/?ref=x` (en hilos), `?ref=newsletter` (correos).

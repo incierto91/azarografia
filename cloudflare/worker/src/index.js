@@ -29,6 +29,12 @@ function correoConfirmar(env,url,c,listas){const base=env.API_ORIGIN||new URL(ur
    html:'<!doctype html><meta charset="utf-8"><div style="font:16px/1.5 Georgia,serif;max-width:520px;margin:24px auto;color:#1c1d21"><p style="font:600 11px system-ui;letter-spacing:.12em;color:#b0302a">AZAROGRAFÍA</p><p>Alguien (esperamos que tú) pidió recibir '+escH(L)+' en este correo.</p><p><a href="'+u+'" style="display:inline-block;background:#1c1d21;color:#fff;padding:10px 18px;border-radius:6px;text-decoration:none;font:600 14px system-ui">Confirmar</a></p><p style="font:13px system-ui;color:#666">Si no fuiste tú, ignora este mensaje: sin confirmar no te escribiremos más. Aviso de privacidad: '+escH((env.SITE_ORIGIN||"")+"/metodos/#privacidad")+' · <a href="'+b+'">Darme de baja</a></p></div>',
    texto:"Confirma tu suscripción a Azarografía: "+u+"\nSi no fuiste tú, ignora este mensaje. Baja: "+b,headers:{"List-Unsubscribe":"<"+b+">","List-Unsubscribe-Post":"List-Unsubscribe=One-Click"}}}
 const pagina=(t,m)=>new Response('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>'+escH(t)+'</title><body style="font:17px/1.5 Georgia,serif;max-width:480px;margin:70px auto;padding:0 18px;color:#1c1d21"><p style="font:600 11px system-ui;letter-spacing:.12em;color:#b0302a">AZAROGRAFÍA</p><h1 style="font-size:26px">'+escH(t)+'</h1><p>'+m+'</p></body>',{headers:{"content-type":"text/html; charset=utf-8"}});
+const RUTAS=[[/^\/?$/,"inicio"],[/^\/metodos\/?/,"metodos"],[/^\/pulso\/?/,"pulso"],[/^\/a\//,"persona"],[/^\/t\//,"trabajo"]];
+const origenDe=(env,ref,host)=>{ref=String(ref||"").toLowerCase().replace(/[^a-z0-9_.-]/g,"").slice(0,24);if(ref)return ref;
+  host=String(host||"").toLowerCase().replace(/^www\./,"").replace(/[^a-z0-9.-]/g,"").slice(0,40);if(!host)return "directo";
+  let mine="";try{mine=new URL(env.SITE_ORIGIN).hostname.replace(/^www\./,"")}catch(e){}
+  if(host===mine)return "interno";if(host==="t.co"||host==="x.com"||host.endsWith(".x.com")||host==="twitter.com"||host.endsWith(".twitter.com"))return "x";
+  if(/^google\./.test(host)||/\.google\./.test(host))return "google";if(/(^|\.)bing\.com$/.test(host))return "bing";if(/(^|\.)duckduckgo\.com$/.test(host))return "duckduckgo";return host};
 export default {async fetch(req,env){
   const url=new URL(req.url);const p=url.pathname.replace(/^\/api/,"");const H=cors(env,req);
   if(req.method==="OPTIONS")return new Response(null,{status:204,headers:H});
@@ -115,6 +121,16 @@ export default {async fetch(req,env){
     await env.DB.prepare("INSERT INTO buzon(tipo,texto,correo,pagina,ip_hash,creado) VALUES(?,?,?,?,?,?)").bind(row.tipo,row.texto,row.correo,row.pagina,row.ip_hash,row.creado).run();
     if(env.LOCAL_SINK)await env.LOCAL_SINK("buzon",row);
     return J({ok:true},200,H)}
+  if(p==="/visita"&&req.method==="POST"){   // conteo anónimo: ni IP, ni cookies, ni ids; solo +1 en (día, origen, tipo de página)
+    if(/bot|crawl|spider|slurp|preview|headless/i.test(req.headers.get("user-agent")||""))return new Response(null,{status:204,headers:H});
+    let b={};try{b=JSON.parse((await req.text()).slice(0,600))}catch(e){return new Response(null,{status:204,headers:H})}
+    const ruta=(RUTAS.find(([re])=>re.test(String(b.ruta||"")))||[0,"otra"])[1],o=origenDe(env,b.ref,b.host),dia=new Date(Date.now()-6*3600e3).toISOString().slice(0,10);   // día en hora de México
+    await env.DB.prepare("INSERT INTO visitas(dia,origen,ruta,n) VALUES(?,?,?,1) ON CONFLICT(dia,origen,ruta) DO UPDATE SET n=n+1").bind(dia,o,ruta).run();
+    return new Response(null,{status:204,headers:H})}
+  if(p==="/admin/visitas"){if(!env.ADMIN_TOKEN||req.headers.get("authorization")!=="Bearer "+env.ADMIN_TOKEN)return J({error:"no autorizado"},401);
+    const d=url.searchParams.get("desde")||"0000-00-00",h=url.searchParams.get("hasta")||"9999-99-99";
+    const r=await env.DB.prepare("SELECT dia,origen,ruta,n FROM visitas WHERE dia>=? AND dia<=? ORDER BY dia DESC,n DESC").bind(d,h).all();
+    const por={};for(const x of r.results)por[x.origen]=(por[x.origen]||0)+x.n;return J({por_origen:por,filas:r.results})}
   if(p==="/admin/buzon"||p==="/admin/suscripciones"){if(!env.ADMIN_TOKEN||req.headers.get("authorization")!=="Bearer "+env.ADMIN_TOKEN)return J({error:"no autorizado"},401);
     if(p==="/admin/buzon")return J((await env.DB.prepare("SELECT id,tipo,texto,correo,pagina,creado,estado FROM buzon ORDER BY id").all()).results);
     return J((await env.DB.prepare("SELECT correo,listas,orcid,sigue,confirmado FROM suscripciones WHERE estado='activa' ORDER BY id").all()).results)}
