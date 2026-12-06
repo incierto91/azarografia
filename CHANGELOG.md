@@ -39,6 +39,16 @@ OpenAlex clasificaba en otros campos (p. ej., ciencias sociales en general o neg
 - Subir el artículo v1.2 y la versión del código y los datos a Zenodo, y actualizar las líneas del DOI.
 - Re-renderizar las imágenes 3D y Open Graph por persona y subirlas al almacenamiento (requiere navegador y Cloudflare).
 
+## [1.3.2] - 2026-12-06
+
+Parche de analítica: el conteo propio de visitas ahora separa personas de bots y de nuestras propias visitas. No cambia ninguna cifra publicada, ningún veredicto ni la calibración.
+
+### Cambiado
+- El conteo de visitas excluye bots (agente de usuario, señales de Cloudflare y centros de datos) y visitas de quienes mantienen el sitio (cookie de «no contar» e IP del equipo comparada por código, sin guardarla).
+- Registra por día: visitantes distintos (código irreversible que cambia a diario y se borra al día siguiente; nunca la IP), páginas vistas, páginas más vistas, origen (X, Google, directo, otros), país y ciudad. Todo en conteos; nada identifica a nadie.
+- Ruta de estadísticas solo de agregados, protegida con un secreto (`/api/admin/estadisticas`).
+- El aviso de privacidad de Métodos describe este conteo.
+
 ## [1.3.1] - 2026-12-05
 
 Parche: se completa casi toda la cobertura de «otras obras» y se agrega la sección a las páginas estáticas. No cambia ninguna cifra publicada, ningún veredicto ni la calibración.

@@ -384,3 +384,8 @@ Cada perfil muestra, aparte, las obras que OpenAlex le atribuye y que **no** est
 - Presupuesto: sin clave, OpenAlex da 1,000 créditos al día por IP (una consulta de lista = 1 crédito). **Cómo seguir:** `python3 analisis/otras_obras.py bajar --presupuesto 800 --reserva 60`; reanuda donde se quedó (personas con afiliación MX primero, de más a menos trabajos en el mapa). `python3 analisis/otras_obras.py estado` dice cuántas faltan. Luego `python3 analisis/armar_sitio.py`, validar y desplegar. Con la clave gratuita de OpenAlex (variable `OPENALEX_API_KEY` o archivo `~/.secrets/openalex_api_key`, que el script lee sin imprimirla; nunca va al repositorio) se termina en una tanda: `bajar --presupuesto 1900 --reserva 300`. Estado al 5 dic 2026: 20,717 de 22,181 personas; faltan 1,464 (coautores de fuera). Las páginas estáticas `/a/` se actualizan solas al correr `estaticos.py`.
 - Perfiles partidos: no se reúnen por nombre. Solo con ORCID que confirme que son la misma persona (los perfiles partidos de Orraca no traen ORCID, así que no se reúnen).
 - `sembrar-muestra` reaprovecha, sin créditos, 600 personas que ya había bajado el estudio de `cobertura/` (solo lectura).
+
+
+## Estadísticas de visitas (v1.3.2)
+
+Conteo propio sin bots ni visitas propias: `cloudflare/worker/src/index.js` (`/api/visita`, `/api/admin/estadisticas`, `/api/nc/<secreto>`), tablas `est_conteo` y `est_visitantes` en `schema.sql`. Secretos del Worker: `STATS_TOKEN`, `NC_SECRET`, `OWN_SALT`, `OWN_IPS_H` (nunca en el repositorio). La tarjeta de PhoneBox está en `despliegue/phonebox/push_azarografia.py`. Plan y reversión: `despliegue/PLAN_v1.3.2.md`.

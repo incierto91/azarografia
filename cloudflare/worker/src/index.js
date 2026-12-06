@@ -35,6 +35,24 @@ const origenDe=(env,ref,host)=>{ref=String(ref||"").toLowerCase().replace(/[^a-z
   let mine="";try{mine=new URL(env.SITE_ORIGIN).hostname.replace(/^www\./,"")}catch(e){}
   if(host===mine)return "interno";if(host==="t.co"||host==="x.com"||host.endsWith(".x.com")||host==="twitter.com"||host.endsWith(".twitter.com"))return "x";
   if(/^google\./.test(host)||/\.google\./.test(host))return "google";if(/(^|\.)bing\.com$/.test(host))return "bing";if(/(^|\.)duckduckgo\.com$/.test(host))return "duckduckgo";return host};
+const sha=async t=>[...new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t)))].map(x=>x.toString(16).padStart(2,"0")).join("");
+const diaMx=()=>new Date(Date.now()-6*3600e3).toISOString().slice(0,10);   // día en hora de México
+const igual=(a,b)=>{a=String(a);b=String(b);let d=a.length^b.length;for(let i=0;i<Math.max(a.length,b.length);i++)d|=(a.charCodeAt(i)||0)^(b.charCodeAt(i)||0);return d===0};
+async function sumar(env,dia,dim,clave,k){await env.DB.prepare("INSERT INTO est_conteo(dia,dim,clave,n) VALUES(?,?,?,?) ON CONFLICT(dia,dim,clave) DO UPDATE SET n=n+excluded.n").bind(dia,dim,String(clave).slice(0,80),k).run()}
+const paginaDe=r=>{r=String(r||"/").split(/[?#]/)[0].replace(/index\.html$/,"").replace(/[^A-Za-z0-9\/_.-]/g,"").slice(0,60);return r||"/"};
+const BOT_UA=/bot\b|bot[\/ _-]|crawl|spider|slurp|preview|headless|python-requests|python-urllib|aiohttp|curl\/|wget|httpclient|okhttp|go-http|java\/|libwww|node-fetch|undici|axios|scrapy|lighthouse|pagespeed|playwright|puppeteer|phantom|selenium|facebookexternalhit|uptime|pingdom|archive\.org|checker|validator|gptbot|claude|perplexity|bytespider|ahrefs|semrush|mj12|dataforseo/i;
+const CENTRO_DATOS=/amazon|aws|google llc|google cloud|microsoft|azure|digitalocean|ovh|hetzner|alibaba|tencent|oracle|linode|akamai|vultr|choopa|m247|leaseweb|contabo|scaleway|cloudflare|datacamp|rackspace|ionos|hostinger|colocrossing|psychz|quadranet|zenlayer|ucloud|huawei cloud|netcup|hostroyale|packethub|latitude\.sh|fastly/i;
+// Devuelve "propia", "bot" o "" (cuenta). La IP del equipo se compara por código (sal secreta + IP) y nunca se guarda.
+async function esNuestro(env,req){
+  if(cookie(req,"nc")==="1")return "propia";
+  const ip=req.headers.get("cf-connecting-ip")||"";
+  if(ip&&env.OWN_SALT&&env.OWN_IPS_H&&env.OWN_IPS_H.split(",").includes(await sha(env.OWN_SALT+"|"+ip)))return "propia";
+  const ua=req.headers.get("user-agent")||"",cf=req.cf||{},bm=cf.botManagement||{};
+  if(!ua||BOT_UA.test(ua))return "bot";
+  if(cf.verifiedBotCategory||bm.verifiedBot===true||(typeof bm.score==="number"&&bm.score<30))return "bot";
+  if(env.MOCK!=="1"){if(!req.headers.get("accept-language"))return "bot";const sf=req.headers.get("sec-fetch-site");if(sf&&sf!=="same-origin")return "bot";
+    if(CENTRO_DATOS.test(String(cf.asOrganization||"")))return "bot";if(String(cf.country||req.headers.get("cf-ipcountry")||"")==="T1")return "bot"}
+  return ""}
 export default {async fetch(req,env){
   const url=new URL(req.url);const p=url.pathname.replace(/^\/api/,"");const H=cors(env,req);
   if(req.method==="OPTIONS")return new Response(null,{status:204,headers:H});
@@ -121,12 +139,38 @@ export default {async fetch(req,env){
     await env.DB.prepare("INSERT INTO buzon(tipo,texto,correo,pagina,ip_hash,creado) VALUES(?,?,?,?,?,?)").bind(row.tipo,row.texto,row.correo,row.pagina,row.ip_hash,row.creado).run();
     if(env.LOCAL_SINK)await env.LOCAL_SINK("buzon",row);
     return J({ok:true},200,H)}
-  if(p==="/visita"&&req.method==="POST"){   // conteo anónimo: ni IP, ni cookies, ni ids; solo +1 en (día, origen, tipo de página)
-    if(/bot|crawl|spider|slurp|preview|headless/i.test(req.headers.get("user-agent")||""))return new Response(null,{status:204,headers:H});
-    let b={};try{b=JSON.parse((await req.text()).slice(0,600))}catch(e){return new Response(null,{status:204,headers:H})}
-    const ruta=(RUTAS.find(([re])=>re.test(String(b.ruta||"")))||[0,"otra"])[1],o=origenDe(env,b.ref,b.host),dia=new Date(Date.now()-6*3600e3).toISOString().slice(0,10);   // día en hora de México
-    await env.DB.prepare("INSERT INTO visitas(dia,origen,ruta,n) VALUES(?,?,?,1) ON CONFLICT(dia,origen,ruta) DO UPDATE SET n=n+1").bind(dia,o,ruta).run();
-    return new Response(null,{status:204,headers:H})}
+  if(p==="/visita"&&req.method==="POST"){   // conteo anónimo: sin IP guardada ni identificadores; visitantes distintos por día con un código irreversible que cambia a diario
+    const NO=new Response(null,{status:204,headers:H});
+    let b={};try{b=JSON.parse((await req.text()).slice(0,600))}catch(e){return NO}
+    const dia=diaMx();
+    const ex=await esNuestro(env,req);   // «propia» (cookie de no contar o IP del equipo) o «bot» (agente, señales de Cloudflare, centro de datos)
+    if(ex){await sumar(env,dia,"excl",ex,1);return NO}
+    const ruta=(RUTAS.find(([re])=>re.test(String(b.ruta||"")))||[0,"otra"])[1],o=origenDe(env,b.ref,b.host);
+    await env.DB.prepare("INSERT INTO visitas(dia,origen,ruta,n) VALUES(?,?,?,1) ON CONFLICT(dia,origen,ruta) DO UPDATE SET n=n+1").bind(dia,o,ruta).run();   // tabla de la v1.3.1, ahora sin bots ni visitas propias
+    await sumar(env,dia,"vistas","",1);await sumar(env,dia,"origen",o,1);await sumar(env,dia,"pagina",paginaDe(b.ruta),1);
+    const ip=req.headers.get("cf-connecting-ip")||"local",ua=req.headers.get("user-agent")||"";
+    const h=(await sha((env.SAL||"sal")+"|"+dia+"|"+ip+"|"+ua)).slice(0,24);
+    const r=await env.DB.prepare("INSERT INTO est_visitantes(dia,h) VALUES(?,?) ON CONFLICT(dia,h) DO NOTHING").bind(dia,h).run();
+    if(r&&r.meta&&r.meta.changes>0){   // visitante nuevo hoy: se cuenta una vez y se suma su país y ciudad
+      const cf=req.cf||{},pais=String(cf.country||req.headers.get("cf-ipcountry")||"??").toUpperCase().replace(/[^A-Z0-9?]/g,"").slice(0,2)||"??";
+      const ciudad=clean(cf.city||"",40).replace(/[^\p{L}\p{N} .'-]/gu,"");
+      await sumar(env,dia,"visitantes","",1);await sumar(env,dia,"pais",pais,1);if(ciudad)await sumar(env,dia,"ciudad",ciudad+", "+pais,1);
+      await env.DB.prepare("DELETE FROM est_visitantes WHERE dia<?").bind(dia).run()}   // los códigos de días anteriores no se guardan
+    return NO}
+  if(p.startsWith("/nc/")){   // ruta secreta: pone en este navegador la cookie «no contar» (una vez por dispositivo)
+    const sec=p.slice(4);if(!env.NC_SECRET||!igual(sec,env.NC_SECRET))return J({error:"no encontrado"},404);
+    const off=url.searchParams.get("off")==="1";
+    return new Response("<!doctype html><meta charset=utf-8><meta name=viewport content='width=device-width'><title>Azarografía</title><body style='font:18px system-ui;margin:3em auto;max-width:28em'>"+(off?"Listo: este dispositivo vuelve a contar visitas.":"Listo: este dispositivo ya no cuenta en las estadísticas de Azarografía.")+"</body>",{status:200,headers:{"content-type":"text/html; charset=utf-8","cache-control":"no-store","x-robots-tag":"noindex","set-cookie":"nc="+(off?"; Max-Age=0":"1; Max-Age=34560000")+"; Path=/; Secure; HttpOnly; SameSite=Lax"}})}
+  if(p==="/admin/estadisticas"){   // solo agregados (sin IP, sin códigos); protegida con el secreto STATS_TOKEN
+    if(!env.STATS_TOKEN||!igual(req.headers.get("authorization")||"","Bearer "+env.STATS_TOKEN))return J({error:"no autorizado"},401,{"cache-control":"no-store"});
+    const n=Math.min(60,Math.max(1,parseInt(url.searchParams.get("dias")||"7",10)||7)),hoy=diaMx(),desde=new Date(Date.now()-6*3600e3-(n-1)*864e5).toISOString().slice(0,10);
+    const rows=(await env.DB.prepare("SELECT dia,dim,clave,n FROM est_conteo WHERE dia>=? AND dia<=?").bind(desde,hoy).all()).results;
+    const dias={};for(let i=n-1;i>=0;i--){const d=new Date(Date.now()-6*3600e3-i*864e5).toISOString().slice(0,10);dias[d]={dia:d,visitantes:0,vistas:0,excluidas:{bot:0,propia:0}}}
+    const agg=(f)=>{const m={};for(const r of rows)if(f(r))m[r.clave]=(m[r.clave]||0)+r.n;return Object.entries(m).sort((a,b)=>b[1]-a[1]||(a[0]<b[0]?-1:1)).slice(0,10).map(([clave,n])=>({clave,n}))};
+    for(const r of rows){const d=dias[r.dia];if(!d)continue;if(r.dim==="visitantes")d.visitantes+=r.n;else if(r.dim==="vistas")d.vistas+=r.n;else if(r.dim==="excl")d.excluidas[r.clave]=(d.excluidas[r.clave]||0)+r.n}
+    const det=(f)=>({top_paginas:agg(r=>r.dim==="pagina"&&f(r)),origenes:agg(r=>r.dim==="origen"&&f(r)),paises:agg(r=>r.dim==="pais"&&f(r)),ciudades:agg(r=>r.dim==="ciudad"&&f(r))});
+    const lista=Object.values(dias),suma=k=>lista.reduce((a,d)=>a+d[k],0);
+    return J({zona:"America/Mexico_City",hoy,dias:lista,hoy_detalle:det(r=>r.dia===hoy),periodo:{dias:n,visitantes_dia:suma("visitantes"),vistas:suma("vistas"),nota:"visitantes_dia suma los visitantes distintos de cada día; quien vuelve otro día cuenta otra vez",...det(()=>true)}},200,{"cache-control":"no-store"})}
   if(p==="/admin/visitas"){if(!env.ADMIN_TOKEN||req.headers.get("authorization")!=="Bearer "+env.ADMIN_TOKEN)return J({error:"no autorizado"},401);
     const d=url.searchParams.get("desde")||"0000-00-00",h=url.searchParams.get("hasta")||"9999-99-99";
     const r=await env.DB.prepare("SELECT dia,origen,ruta,n FROM visitas WHERE dia>=? AND dia<=? ORDER BY dia DESC,n DESC").bind(d,h).all();
