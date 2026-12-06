@@ -31,7 +31,7 @@ async function cargar(){const b=await (await fetch("datos/red3d.bin")).arrayBuff
   for(let e=0;e<Wf.length;e++){const a=Ef[2*e],b2=Ef[2*e+1],w=Wf[e]/10;adjJ[fill[a]]=b2;adjW[fill[a]++]=w;adjJ[fill[b2]]=a;adjW[fill[b2]++]=w}
   centro=(D.red3d&&D.red3d.centro)||0}
 const V=i=>new THREE.Vector3(P[3*i],P[3*i+1],P[3*i+2]);
-R3.uI={value:RM?1:0};R3.intro0=null;R3.reintro=()=>{R3.intro0=null;R3.uI.value=RM?1:0};
+R3.uI={value:RM?1:0};R3.intro0=null;R3.reintro=()=>{R3.intro0=null;R3.volo=false;R3.uI.value=RM?1:0};
 function demora(){const d=new Float32Array(NN);let mx=1;for(let i=0;i<NN;i++){d[i]=Math.hypot(P[3*i],P[3*i+1],P[3*i+2]);mx=Math.max(mx,d[i])}
   for(let i=0;i<NN;i++){const h=((i*2654435761)>>>0)/4294967296;d[i]=0.85*Math.pow(d[i]/mx,0.8)+0.15*h}return d}
 function colores(){base=new Float32Array(NN*3);const c=new THREE.Color();for(let i=0;i<NN;i++){c.setHex(PAL[(D.ct[i]||0)%PAL.length]);base[3*i]=c.r*0.95;base[3*i+1]=c.g*0.95;base[3*i+2]=c.b*0.95}cur=base.slice()}
@@ -190,7 +190,8 @@ function viajar(s){const {ruta,t,via}=rutaHacia(s);R3.ultimaRuta={ruta:ruta.map(
   const g=new THREE.BufferGeometry().setFromPoints(ruta.map(V));pathLine=new THREE.Line(g,new THREE.LineBasicMaterial({color:0xffe3b8,transparent:true,opacity:0.85,depthWrite:false}));scene.add(pathLine);
   const tp=V(t),fin={yaw:yawBien(orbit.yaw+0.5),pitch:0.28,dist:Math.max(620,rad[t]*30),t:tp.clone()};
   const step=Math.max(1,Math.ceil(ruta.length/6)),ctrl=[camera.position.clone()];
-  for(let k=0;k<ruta.length-1;k+=step){const p=V(ruta[k]),out=p.clone().normalize();ctrl.push(p.add(out.multiplyScalar(260)).add(new THREE.Vector3(0,140,0)))}  // a un lado del camino: se ve la red, no se atraviesan esferasctrl.push(orbitPos(fin));
+  for(let k=0;k<ruta.length-1;k+=step){const p=V(ruta[k]),out=p.clone().normalize();ctrl.push(p.add(out.multiplyScalar(260)).add(new THREE.Vector3(0,140,0)))}  // a un lado del camino: se ve la red, no se atraviesan esferas
+  ctrl.push(orbitPos(fin));
   const curva=new THREE.CatmullRomCurve3(ctrl,false,"centripetal");const L=curva.getLength();
   flight={curva,t0:now(),dur:RM?0:Math.min(5.5,Math.max(4.5,4.5+L/6000)),fin,mira:tp,ruta};salirFoco(true);$("r3skip").hidden=RM;
   if(RM)terminarViaje()}
@@ -260,7 +261,7 @@ function timeline(full){const el=$("r3tl");if(!hist){el.hidden=true;return}el.hi
 function leyenda(){const c=$("r3leg");if(!c)return;const d=Math.min(devicePixelRatio||1,2),W=c.clientWidth,H=c.clientHeight;if(c.width!==W*d||c.height!==H*d){c.width=W*d;c.height=H*d}
   const g=c.getContext("2d");g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,W,H);g.fillStyle="rgba(0,0,0,0.004)";g.fillRect(0,0,1,1);
   const dist=camera.position.distanceTo(flight?flight.mira:orbit.t),f=c.closest(".frame").clientHeight/2/Math.tan(camera.fov*Math.PI/360),s=f/dist;
-  g.font="10.5px Inter,system-ui";g.textBaseline="top";g.textAlign="left";g.fillStyle="#9aa4c0";g.fillText("ÁREA ∝ CITAS · ESCALA FIJA",0,0);
+  g.font="10.5px system-ui,-apple-system,sans-serif";g.textBaseline="top";g.textAlign="left";g.fillStyle="#9aa4c0";g.fillText("ÁREA ∝ CITAS · ESCALA FIJA",0,0);
   g.fillStyle="#7d88a8";g.fillText("a la distancia del centro de la vista",0,14);
   [10,100,1000].forEach((v,k)=>{const r=K_RADIO*Math.sqrt(v)*s,rr=Math.min(17,Math.max(0.8,r)),cx=36+k*78,cy=57;
     g.beginPath();g.arc(cx,cy,rr,0,7);g.strokeStyle="#c9d3ee";g.lineWidth=1;g.setLineDash(r>17?[3,3]:[]);g.stroke();g.setLineDash([]);
@@ -271,7 +272,7 @@ function marcas(){const c=$("r3ov");if(!c)return;const d=Math.min(devicePixelRat
   {const f=H/2/Math.tan(camera.fov*Math.PI/360),v=new THREE.Vector3(),ring=(i,col,w,extra)=>{proyectar(i,v);if(v.z>1)return null;const x=(v.x+1)/2*W,y=(1-v.y)/2*H,rp=rad[i]*f/camera.position.distanceTo(V(i));
       g.strokeStyle=col;g.lineWidth=w;g.beginPath();g.arc(x,y,rp+extra,0,7);g.stroke();return [x,y,rp]};
     if(hovI>=0&&!ptrDown)ring(hovI,"rgba(255,255,255,.75)",1,4);
-    g.font="400 11.5px Inter,system-ui";g.textBaseline="middle";g.shadowColor="#000";const wr=wrap.getBoundingClientRect(),usados=[];for(const id of ["r3fi","r3tour","srch","r3leg","r3tl","r3temas"]){const el=$(id);if(!el||el.hidden||!el.offsetParent)continue;const q=el.getBoundingClientRect();usados.push([q.left-wr.left-6,q.top-wr.top+(q.height)/2,q.width+12,q.height/2+8])}
+    g.font="400 11.5px system-ui,-apple-system,sans-serif";g.textBaseline="middle";g.shadowColor="#000";const wr=wrap.getBoundingClientRect(),usados=[];for(const id of ["r3fi","r3tour","srch","r3leg","r3tl","r3temas"]){const el=$(id);if(!el||el.hidden||!el.offsetParent)continue;const q=el.getBoundingClientRect();usados.push([q.left-wr.left-6,q.top-wr.top+(q.height)/2,q.width+12,q.height/2+8])}
     {const q=document.querySelector(".r3bar");if(q&&q.offsetParent){const b=q.getBoundingClientRect();usados.push([b.left-wr.left,b.top-wr.top+b.height/2,b.width,b.height/2+6])}}
     const choca=(x,y,w)=>usados.some(u=>Math.abs(u[1]-y)<(u[3]||7.5)+7.5&&x<u[0]+u[2]&&x+w>u[0]);
     for(const e of etiq){const r=ring(e.i,e.col,0.9,5);if(!r||!e.txt)continue;const der=r[0]>W*0.62,w=g.measureText(e.txt).width,x0=der?r[0]-r[2]-12-w:r[0]+r[2]+12;let y=r[1];
@@ -282,7 +283,7 @@ function marcas(){const c=$("r3ov");if(!c)return;const d=Math.min(devicePixelRat
   g.strokeStyle="#ffc98a";g.lineWidth=1.2;
   for(const i of sel.works){proyectar(i,v);if(v.z>1)continue;const x=(v.x+1)/2*W,y=(1-v.y)/2*H,rp=rad[i]*f/camera.position.distanceTo(V(i));g.globalAlpha=i===tgt?1:0.6;g.beginPath();g.arc(x,y,rp+(i===tgt?6:3.5),0,7);g.stroke()}
   g.globalAlpha=1;if(tgt>=0){proyectar(tgt,v);if(v.z<=1){const x=(v.x+1)/2*W,y=(1-v.y)/2*H,rp=rad[tgt]*f/camera.position.distanceTo(V(tgt));
-    g.font="400 12px Inter,system-ui";g.fillStyle="#ffe2c2";g.textAlign="left";g.textBaseline="middle";g.shadowColor="#000";g.shadowBlur=6;
+    g.font="400 12px system-ui,-apple-system,sans-serif";g.fillStyle="#ffe2c2";g.textAlign="left";g.textBaseline="middle";g.shadowColor="#000";g.shadowBlur=6;
     {const t="Tu trabajo más citado · "+fmt(tm)+" citas",w=g.measureText(t).width;let xx=x+rp+12;if(xx+w>W-8)xx=x-rp-12-w;if(xx<8)xx=Math.max(8,W-8-w);g.fillText(t,xx,y)}g.shadowBlur=0}}}
 // ---------- foco en un trabajo: viaje, resaltado (sus autores, quién lo cita) y ficha con ganchos ----------
 const corto=(s,n=46)=>s.length>n?s.slice(0,n-1)+"…":s;
@@ -293,6 +294,13 @@ function colorFoco(){if(!foco)return;const i=foco.i;cur=base.slice();const DIM=n
   for(let k=0;k<NN;k++){cur[3*k]=base[3*k]*0.06+DIM.r*0.42;cur[3*k+1]=base[3*k+1]*0.06+DIM.g*0.42;cur[3*k+2]=base[3*k+2]*0.06+DIM.b*0.42}
   const put=(k,c,f=1)=>{cur[3*k]=c.r*f;cur[3*k+1]=c.g*f;cur[3*k+2]=c.b*f};
   for(const k of foco.ci)put(k,C_CI,0.95);for(const k of foco.co)put(k,C_CO,1.0);if(foco.gem>=0)put(foco.gem,C_GE,1.7);put(i,C_YO,1.9);pintar();if(edges)edges.material.uniforms.base.value=0.04}
+const FIL={t:-1,y:9999};let AN0=0,AN1=9999;
+const filtroOn=()=>FIL.t>=0||FIL.y<AN1;
+function fcol(){cur=base.slice();if(!filtroOn())return;for(let k=0;k<NN;k++){if((FIL.t>=0&&(D.ct[k]||0)!==FIL.t)||(FIL.y<AN1&&D.nodes[k][1]>FIL.y)){cur[3*k]*=0.07;cur[3*k+1]*=0.07;cur[3*k+2]*=0.07}}}
+function filtrar(){if(foco||sel||tour){if(tour)cerrarRecorrido();salirFoco(true);sel=null;etiq=[];marcarHaces(null);if(haces)haces.material.uniforms.uDim.value=0;for(const id of ["r3fi","r3tl"]){const el=$(id);if(el)el.hidden=true}}
+  fcol();pintar();if(edges)edges.material.uniforms.base.value=R3.calidad==="alta"?0.095:0.085;
+  const on=filtroOn();$("r3ay").textContent=FIL.y;$("r3lim").hidden=!on;$("r3tem").classList.toggle("on",on);
+  document.querySelectorAll("#r3temas .r3t").forEach(x=>x.setAttribute("aria-pressed",String(+x.dataset.k===FIL.t)))}
 function limpiarRastro(){if(pathLine)pathLine.visible=false;if(citeLines)citeLines.visible=false;if(R3.cola)R3.cola.visible=false;if(pulse)pulse.visible=false}
 function enfocar(i,o={}){if(!R3.listo||i==null||i<0)return;if(!R3.activo)R3.tresD();limpiarRastro();
   hist=null;if(pulse)pulse.visible=false;if(R3.cola)R3.cola.visible=false;if(citeLines)citeLines.visible=false;$("r3tl").hidden=true;
@@ -302,7 +310,7 @@ function enfocar(i,o={}){if(!R3.listo||i==null||i<0)return;if(!R3.activo)R3.tres
   if(foco.gem>=0)etiq.push({i:foco.gem,txt:"su gemelo · "+fmt(D.nodes[foco.gem][4])+" citas",col:"#bfe0ff"});
   const fin=foco.gem>=0?(()=>{const A=V(i),B=V(foco.gem),m=A.clone().lerp(B,0.5);const d=new THREE.Vector3().subVectors(B,A);return {yaw:yawBien(Math.atan2(d.x,d.z)+Math.PI/2),pitch:0.42,dist:Math.max(520,A.distanceTo(B)*1.25),t:m}})():orbitaHacia(i);
   volarA(fin,fin.t,()=>{});fichaTrabajo(i);R3.foco=D.nodes[i][9]}
-function salirFoco(silencioso){if(!foco&&!etiq.length)return;foco=null;etiq=[];marcarHaces(null);if(!silencioso){cur=base.slice();pintar();if(edges)edges.material.uniforms.base.value=R3.calidad==="alta"?0.095:0.085}
+function salirFoco(silencioso){if(!foco&&!etiq.length)return;foco=null;etiq=[];marcarHaces(null);if(!silencioso){fcol();pintar();if(edges)edges.material.uniforms.base.value=R3.calidad==="alta"?0.095:0.085}
   if(!sel&&$("r3fi"))$("r3fi").hidden=true}
 const NIVEL=["misma revista, mismo año, mismo número de autores (1, 2, 3 o 4+) y mismo rango de referencias (0, 1–9, 10–24, 25–49 o 50+)","misma revista, mismo bienio y mismo tipo de documento","revistas del mismo cuartil de impacto, mismo año, mismo tema, mismo número de autores, mismo idioma y mismo tipo de documento","revistas del mismo cuartil de impacto, mismo bienio, mismo subcampo, mismo idioma, mismo tipo de documento y mismo rango de referencias","revistas del mismo cuartil de impacto, mismo trienio, mismo subcampo y mismo tipo de documento"];
 function botonesHTML(tipo){return '<div class="r3gan">'+
@@ -410,16 +418,16 @@ R3.tarjeta=(W,H,opc={})=>{let s=sel||(typeof S!=="undefined"&&S.sel);const tI=op
   const gr=g.createLinearGradient(0,0,W*0.62,0);gr.addColorStop(0,"rgba(4,5,10,.94)");gr.addColorStop(0.62,"rgba(4,5,10,.72)");gr.addColorStop(1,"rgba(4,5,10,0)");g.fillStyle=gr;g.fillRect(0,0,W,H);
   const M=64,TW=W*0.47;g.textBaseline="alphabetic";g.textAlign="left";
   g.fillStyle="#ffb35c";[[0,0],[13,-7],[22,5]].forEach(([dx,dy],k)=>{g.beginPath();g.arc(M+4+dx,M+6+dy,k?3:4.5,0,7);g.fill()});g.strokeStyle="rgba(255,179,92,.5)";g.lineWidth=1.2;g.beginPath();g.moveTo(M+4,M+6);g.lineTo(M+17,M-1);g.lineTo(M+26,M+11);g.stroke();
-  g.font="500 21px Inter";g.fillStyle="#e9dcb8";if("letterSpacing" in g)g.letterSpacing="4px";g.fillText("AZAROGRAFÍA",M+44,M+14);if("letterSpacing" in g)g.letterSpacing="0px";
-  const nd=tI>=0?D.nodes[tI]:null,nombre=nd?nd[0]:D.P[p0][0];let fs=nd?46:66;const fmin=nd?30:44,lmax=nd?3:2;g.font="500 "+fs+"px Literata";while(g.measureText(nombre).width>TW*(lmax-0.1)&&fs>fmin){fs-=2;g.font="500 "+fs+"px Literata"}
+  g.font="500 21px system-ui,-apple-system,sans-serif";g.fillStyle="#e9dcb8";if("letterSpacing" in g)g.letterSpacing="4px";g.fillText("AZAROGRAFÍA",M+44,M+14);if("letterSpacing" in g)g.letterSpacing="0px";
+  const nd=tI>=0?D.nodes[tI]:null,nombre=nd?nd[0]:D.P[p0][0];let fs=nd?46:66;const fmin=nd?30:44,lmax=nd?3:2;g.font="500 "+fs+"px system-ui,-apple-system,sans-serif";while(g.measureText(nombre).width>TW*(lmax-0.1)&&fs>fmin){fs-=2;g.font="500 "+fs+"px system-ui,-apple-system,sans-serif"}
   g.fillStyle="#ffffff";const nl=envolver(g,nombre,M,M+(nd?104:118),TW,fs*1.08,lmax);let yy=M+(nd?104:118)+(nl-1)*fs*1.08;
-  const tot=ws.reduce((x,n)=>x+D.nodes[n][4],0);g.font="400 21px Inter";g.fillStyle="#9aa4bd";yy+=40;
+  const tot=ws.reduce((x,n)=>x+D.nodes[n][4],0);g.font="400 21px system-ui,-apple-system,sans-serif";g.fillStyle="#9aa4bd";yy+=40;
   if(nd){let sub=nd[1]+(nd[2]?" · "+nd[2]:"");while(g.measureText(sub+" · "+fmt(nd[4])+" citas").width>TW&&sub.length>8)sub=sub.slice(0,-2);g.fillText((sub!==nd[1]+(nd[2]?" · "+nd[2]:"")?sub.replace(/\s+$/,"")+"…":sub)+" · "+fmt(nd[4])+" citas",M,yy)}
   else g.fillText(fmt(ws.length)+(ws.length===1?" trabajo":" trabajos")+" · "+fmt(tot)+" citas",M,yy);
-  const dato=opc.dato||(nd?"":(typeof hdText==="function"?hdText(p0,"su",64):""));g.font="400 29px Inter";g.fillStyle="#f3e6c4";yy+=58;if(dato)yy+=(envolver(g,dato,M,yy,TW,39,(nl>1?4:5)+(H>650?1:0))-1)*39;
+  const dato=opc.dato||(nd?"":(typeof hdText==="function"?hdText(p0,"su",64):""));g.font="400 29px system-ui,-apple-system,sans-serif";g.fillStyle="#f3e6c4";yy+=58;if(dato)yy+=(envolver(g,dato,M,yy,TW,39,(nl>1?4:5)+(H>650?1:0))-1)*39;
   const url=(siteURL?siteURL():location.origin+"/").replace(/^https?:\/\//,"").replace(/\/$/,"")+(nd?"/t/"+nd[9]:"/a/"+D.auth[D.P[p0][1][0]][0]);
-  g.font="500 22px Inter";g.fillStyle="#c8d0e4";g.fillText(url,M,H-M+8);if(opc.fuente){g.font="400 15px Inter";g.fillStyle="#8d97ae";envolver(g,opc.fuente,M,H-M-40,TW,19,2)}
-  g.font="400 15px Inter";g.textAlign="right";const lx=W-40;let ly=H-40;
+  g.font="500 22px system-ui,-apple-system,sans-serif";g.fillStyle="#c8d0e4";g.fillText(url,M,H-M+8);if(opc.fuente){g.font="400 15px system-ui,-apple-system,sans-serif";g.fillStyle="#8d97ae";envolver(g,opc.fuente,M,H-M-40,TW,19,2)}
+  g.font="400 15px system-ui,-apple-system,sans-serif";g.textAlign="right";const lx=W-40;let ly=H-40;
   (nd?[["quién lo cita","#e9dcb8"],["otros de sus autores","#7fd8c6"],["este trabajo","#ffb35c"]]:[["quién lo cita","#e9dcb8"],["coautores","#7fd8c6"],["sus trabajos","#ffb35c"]]).forEach(([tx,col])=>{g.fillStyle="#aab3c8";g.fillText(tx,lx,ly);const w=g.measureText(tx).width;g.fillStyle=col;g.beginPath();g.arc(lx-w-12,ly-5,5,0,7);g.fill();ly-=24});
   g.fillStyle="#7d879f";g.fillText("área ∝ citas · escala fija",lx,ly-2);
   return out};
@@ -430,11 +438,13 @@ R3.resaltar=(ns,txt)=>{if(!R3.listo||!ns||!ns.length)return;if(!R3.activo)R3.tre
   etiq=ns.slice(0,3).map(i=>({i,txt:corto(D.nodes[i][0],48)+(txt?" · "+txt:""),col:"#ffd2a1"}));
   const c=new THREE.Vector3();ns.forEach(i=>c.add(V(i)));c.multiplyScalar(1/ns.length);const r=Math.max(260,...ns.map(i=>V(i).distanceTo(c)));
   autoRot=false;volarA({yaw:yawBien(orbit.yaw+0.3),pitch:0.3,dist:Math.min(3000,r*2.3),t:c},c,()=>{})};
-R3.tarjetaPNG=async(W,H,mime,q)=>{await document.fonts.load("500 60px Literata");await document.fonts.load("400 30px Inter");await document.fonts.load("500 22px Inter");const c=R3.tarjeta(W||1200,H||630);return c?c.toDataURL(mime||"image/png",q||0.9):null};
+R3.tarjetaPNG=async(W,H,mime,q)=>{await document.fonts.load("500 60px system-ui,-apple-system,sans-serif");await document.fonts.load("400 30px system-ui,-apple-system,sans-serif");await document.fonts.load("500 22px system-ui,-apple-system,sans-serif");const c=R3.tarjeta(W||1200,H||630);return c?c.toDataURL(mime||"image/png",q||0.9):null};
 // ---------- bucle ----------
 let rotV=0;function tick(){const t=now(),dt=Math.min(0.05,Math.max(0,t-(lastT||t)));lastT=t;
   if(R3.intro0==null)R3.intro0=t;if(!RM){const u=Math.min(1,(t-R3.intro0)/2.6);R3.uI.value=u;if(u<1&&!flight&&!ptrDown&&!sel&&!foco){const e=1-Math.pow(1-u,3);orbit.dist=zoomT*(1.28-0.28*e)}}
-  if(flight){const u=Math.min(1,(t-flight.t0)/flight.dur),e=ease(u);camera.position.copy(flight.curva.getPointAt(e));
+  if(!RM&&!R3.volo&&R3.uI.value>=1&&t-R3.intro0>3.4){R3.volo=true;if(!flight&&!ptrDown&&!sel&&!foco&&!tour&&!filtroOn()&&idleUntil<=now()){
+    let m=0;for(let i=1;i<NN;i++)if(D.nodes[i][4]>D.nodes[m][4])m=i;const fin=orbitaHacia(m,1250);etiq=[{i:m,txt:"el más citado · "+fmt(D.nodes[m][4])+" citas",col:"#f3e6c4"}];volarA(fin,fin.t,()=>{})}}
+  if(flight){const u=Math.max(0,Math.min(1,(t-flight.t0)/flight.dur)),e=ease(u);camera.position.copy(flight.curva.getPointAt(e));
     const ahead=flight.curva.getPointAt(Math.min(1,e+0.06)),w=Math.min(1,Math.max(0,(u-0.45)/0.5)),lk=ahead.lerp(flight.mira,w*w*(3-2*w));camera.lookAt(lk);
     R3.uDof.fz.value=camera.position.distanceTo(flight.mira);R3.uDof.dof.value=RM?0:0.85*Math.sin(Math.PI*u);
     if(u>=1)terminarViaje()}
@@ -454,35 +464,40 @@ function cambiarCalidad(q){R3.calidad=q;const s=sel;renderer.dispose();scene.cle
 // ---------- interfaz ----------
 function ui(){const f=$("frame1");wrap=$("stage");
   cv=document.createElement("canvas");cv.id="g3";cv.setAttribute("role","img");cv.setAttribute("aria-label","Red 3D de "+fmt(NN)+" trabajos: cada esfera es un trabajo y su área es proporcional a sus citas. La vista plana muestra los mismos datos.");wrap.appendChild(cv);
-  const b=document.createElement("div");b.className="r3bar";b.innerHTML='<button class="dchip r3home" id="r3home" title="Volver a la vista general (H o Inicio)" aria-label="Inicio: volver a la vista general"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M2 7.5 8 2.5l6 5M3.8 6.3V13.5h3V10h2.4v3.5h3V6.3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/></svg>INICIO</button><button class="dchip" id="r3tour0">RECORRIDO GUIADO</button><button class="dchip" id="r3az">SORPRÉNDEME</button><button class="dchip" id="r3tem" aria-expanded="false">TEMAS</button><button class="dchip" id="r3exac" aria-pressed="false" title="Muestra cada cita como recta, sin agrupar">LÍNEAS EXACTAS</button><button class="dchip" id="r3plana" aria-pressed="false">VISTA PLANA</button><button class="dchip" id="r3giro" aria-pressed="'+(!autoRot)+'">'+(autoRot?"PAUSAR GIRO":"GIRAR")+'</button><span class="r3q" id="r3q"'+(R3.calidad==="ligera"?"":" hidden")+'>versión ligera</span>';f.appendChild(b);
+  const b=document.createElement("div");b.className="r3bar";b.innerHTML='<button class="dchip r3home" id="r3home" title="Volver a la vista general (H)" aria-label="Inicio: volver a la vista general"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M2 7.5 8 2.5l6 5M3.8 6.3V13.5h3V10h2.4v3.5h3V6.3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/></svg>Inicio</button><button class="dchip" id="r3tour0">Recorrido</button><button class="dchip" id="r3tem" aria-expanded="false">Filtrar</button><button class="dchip" id="r3mas" aria-expanded="false" aria-label="Más opciones">Más</button><span class="r3extra"><button class="dchip" id="r3az">Sorpréndeme</button><button class="dchip" id="r3exac" aria-pressed="false" title="Cada cita como recta, sin agrupar">Líneas exactas</button><button class="dchip" id="r3plana" aria-pressed="false">Vista plana</button><button class="dchip" id="r3giro" aria-pressed="'+(!autoRot)+'">'+(autoRot?"Pausar giro":"Girar")+'</button></span><span class="r3q" id="r3q"'+(R3.calidad==="ligera"?"":" hidden")+'>versión ligera</span>';f.appendChild(b);
   const ov=document.createElement("canvas");ov.id="r3ov";ov.setAttribute("aria-hidden","true");wrap.appendChild(ov);
   const lg=document.createElement("canvas");lg.id="r3leg";lg.setAttribute("aria-hidden","true");f.appendChild(lg);
-  const sk=document.createElement("button");sk.id="r3skip";sk.className="dchip";sk.hidden=true;sk.textContent="SALTAR VIAJE (ESC)";sk.onclick=saltar;f.appendChild(sk);
+  const ky=document.createElement("p");ky.id="r3key";ky.innerHTML="Cada punto es un trabajo · tamaño = citas · color = tema · cerca = se citan entre sí";f.appendChild(ky);
+  const sk=document.createElement("button");sk.id="r3skip";sk.className="dchip";sk.hidden=true;sk.textContent="Saltar (Esc)";sk.onclick=saltar;f.appendChild(sk);
   const tl=document.createElement("div");tl.id="r3tl";tl.hidden=true;tl.innerHTML='<div class="r3tlh"><button id="r3tlp" class="dchip" aria-label="Reproducir o pausar la historia">❚❚</button><span id="r3tly"></span></div><canvas id="r3tlc" aria-label="Citas por año"></canvas><div id="r3tlk"></div>';f.appendChild(tl);
   $("r3tlp").onclick=()=>{if(!hist)return;if(!hist.play&&hist.pos>=hist.Y1-hist.y0+1)hist.pos=0;hist.play=!hist.play;$("r3tlp").textContent=hist.play?"❚❚":"▶"};
   $("r3tlc").onclick=e=>{if(!hist)return;const r=e.target.getBoundingClientRect();hist.pos=(e.clientX-r.left)/r.width*(hist.Y1-hist.y0+1);hist.play=false;$("r3tlp").textContent="▶";pasoHistoria(0)};
   const fi=document.createElement("div");fi.id="r3fi";fi.className="r3panel";fi.hidden=true;fi.setAttribute("aria-live","polite");f.appendChild(fi);
   const to=document.createElement("div");to.id="r3tour";to.className="r3panel";to.hidden=true;to.setAttribute("aria-live","polite");f.appendChild(to);
   const tm=document.createElement("div");tm.id="r3temas";tm.className="r3panel";tm.hidden=true;
-  tm.innerHTML='<div class="r3cle">COLOR = TEMA</div>'+(D.clT&&D.clT[0]||[]).map((n,k)=>'<span><i style="background:#'+new THREE.Color(PAL[k%PAL.length]).multiplyScalar(0.85).getHexString()+'"></i>'+esc(n)+'</span>').join("");f.appendChild(tm);
+  const ys=[];for(let i=0;i<NN;i++){const y=D.nodes[i][1];if(y>=1900)ys.push(y)}AN0=Math.min(...ys);AN1=Math.min(Math.max(...ys),+String((D.meta&&D.meta.fecha)||'2026').slice(0,4)||2026);FIL.y=AN1;
+  tm.innerHTML='<label class="r3an"><span class="r3cle">Hasta el año <b id="r3ay">'+AN1+'</b></span><input type="range" id="r3an" min="'+AN0+'" max="'+AN1+'" step="1" value="'+AN1+'" aria-label="Mostrar trabajos publicados hasta el año"></label><div class="r3cle">Tema</div><div class="r3tm">'+(D.clT&&D.clT[0]||[]).map((n,k)=>'<button type="button" class="r3t" data-k="'+k+'" aria-pressed="false"><i style="background:#'+new THREE.Color(PAL[k%PAL.length]).multiplyScalar(0.85).getHexString()+'"></i>'+esc(n)+'</button>').join("")+'</div><button type="button" class="dchip" id="r3lim" hidden>Quitar filtros</button>';f.appendChild(tm);
+  tm.querySelectorAll(".r3t").forEach(x=>x.onclick=()=>{const k=+x.dataset.k;FIL.t=FIL.t===k?-1:k;filtrar()});
+  $("r3an").oninput=e=>{FIL.y=+e.target.value;filtrar()};$("r3lim").onclick=()=>{FIL.t=-1;FIL.y=AN1;$("r3an").value=AN1;filtrar()};
+  $("r3mas").onclick=()=>{const o=b.classList.toggle("abre");$("r3mas").setAttribute("aria-expanded",String(o))};
   $("r3tem").onclick=()=>{tm.hidden=!tm.hidden;$("r3tem").setAttribute("aria-expanded",String(!tm.hidden))};
   $("r3tour0").onclick=()=>{if(tour)cerrarRecorrido();else recorrido(0)};$("r3az").onclick=()=>gancho("az","t",false);
-  $("r3exac").onclick=()=>{exactas=!exactas;if(haces)haces.material.uniforms.uExact.value=exactas?1:0;$("r3exac").setAttribute("aria-pressed",String(exactas));$("r3exac").textContent=exactas?"LÍNEAS AGRUPADAS":"LÍNEAS EXACTAS"};
-  $("r3home").onclick=()=>R3.inicio();$("r3plana").onclick=()=>R3.plana();$("r3giro").onclick=()=>{autoRot=!autoRot;idleUntil=0;$("r3giro").textContent=autoRot?"PAUSAR GIRO":"GIRAR";$("r3giro").setAttribute("aria-pressed",String(!autoRot))};
-  const pb=document.createElement("button");pb.id="r3vol";pb.className="dchip";pb.hidden=true;pb.textContent="VISTA 3D";pb.onclick=()=>R3.tresD();f.appendChild(pb);
-  const cap=$("cap1");if(cap)cap.insertAdjacentHTML("afterend",' <span id="cap3d">Vista 3D (principal): las mismas posiciones del mapa plano en x e y, con la profundidad por tema; líneas: todas las citas entre trabajos del mapa, con agrupamiento de aristas por fuerzas en 3D ('+(typeof ref==="function"?ref("holten"):"Holten y van Wijk, 2009")+'): el agrupamiento solo cambia la trayectoria visual de cada línea, no los datos (qué trabajo cita a cuál ni cuántas citas hay). De lejos se ven haces entre temas, más luminosos cuantas más citas llevan; al acercarte se deshilan hacia sus rectas; «Líneas exactas» las muestra sin agrupar. Radio = '+K_RADIO+'·√citas en unidades del mundo (área ∝ citas; mínimo '+R_MIN+' para que se vean los trabajos sin citas); la escala no cambia de un mes a otro. Al buscarte, la cámara recorre el camino más corto real desde el centro del campo, pasando por el trabajo de un coautor; después, cada pulso es una cita recibida en su año. Arrastra para girar (con clic derecho o Mayús, para desplazarte), rueda o pellizco para acercarte; clic en un trabajo para viajar a él. El brillo suave (bloom), el halo y el desenfoque durante los viajes son estéticos y no cambian el disco, que es lo que mide las citas. «Vista plana» muestra el mapa 2D, equivalente para leer los datos.</span>')}
+  $("r3exac").onclick=()=>{exactas=!exactas;if(haces)haces.material.uniforms.uExact.value=exactas?1:0;$("r3exac").setAttribute("aria-pressed",String(exactas));$("r3exac").textContent=exactas?"Líneas agrupadas":"Líneas exactas"};
+  $("r3home").onclick=()=>R3.inicio();$("r3plana").onclick=()=>R3.plana();$("r3giro").onclick=()=>{autoRot=!autoRot;idleUntil=0;$("r3giro").textContent=autoRot?"Pausar giro":"Girar";$("r3giro").setAttribute("aria-pressed",String(!autoRot))};
+  const pb=document.createElement("button");pb.id="r3vol";pb.className="dchip";pb.hidden=true;pb.textContent="Vista 3D";pb.onclick=()=>R3.tresD();f.appendChild(pb);
+  const cap=$("cap1");if(cap)cap.insertAdjacentHTML("afterend",' <span id="cap3d" class="cap-d">Vista 3D: mismas posiciones x e y del mapa plano; la profundidad separa temas. Líneas: todas las citas entre trabajos del mapa, agrupadas por fuerzas ('+(typeof ref==="function"?ref("holten"):"Holten y van Wijk, 2009")+'); el agrupamiento solo cambia el trazo, no los datos. Radio = '+K_RADIO+'·√citas (área ∝ citas; mínimo '+R_MIN+' para que se vean los trabajos sin citas). Al buscarte, la cámara sigue el camino más corto real desde el centro; después cada pulso es una cita recibida en su año. El brillo y el desenfoque son estéticos y no cambian el disco, que es lo que mide las citas.</span>')}
 // «Inicio»: vuelve a la vista general con un vuelo de 1.5 a 2 s (corte sin animación con movimiento reducido), cierra ficha y
 // recorrido, limpia resaltado, pulsos y búsqueda, reanuda el giro y deja la URL en la raíz (sin perfil en el hash ni en la ruta)
 R3.inicio=()=>{if(!R3.listo)return;
   if(tour)cerrarRecorrido();salirFoco(true);sel=null;etiq=[];foco=null;marcarHaces(null);
-  if(haces)haces.material.uniforms.uDim.value=0;cur=base.slice();pintar();if(edges)edges.material.uniforms.base.value=R3.calidad==="alta"?0.095:0.085;
+  if(haces)haces.material.uniforms.uDim.value=0;FIL.t=-1;FIL.y=AN1;if($("r3an")){$("r3an").value=AN1;$("r3ay").textContent=AN1;$("r3lim").hidden=true;$("r3tem").classList.remove("on");document.querySelectorAll("#r3temas .r3t").forEach(x=>x.setAttribute("aria-pressed","false"))}cur=base.slice();pintar();if(edges)edges.material.uniforms.base.value=R3.calidad==="alta"?0.095:0.085;
   hist=null;if(pulse)pulse.visible=false;if(R3.cola)R3.cola.visible=false;limpiarRastro();
   for(const id of ["r3fi","r3tour","r3tl","r3temas"]){const el=$(id);if(el)el.hidden=true}if($("r3tem"))$("r3tem").setAttribute("aria-expanded","false");
   const q=$("q");if(q){q.value="";q.blur()}const rs=$("res");if(rs)rs.innerHTML="";const mn=$("mini");if(mn)mn.hidden=true;$("tip").style.display="none";
   const u=new URL(location.href);const habia=!!(u.hash||u.searchParams.has("autor")||u.searchParams.has("a")||/\/(a|orcid)\/[^/]+\/?$/.test(u.pathname));
   if(habia){u.hash="";u.searchParams.delete("autor");u.searchParams.delete("a");u.pathname=u.pathname.replace(/\/(a|orcid)\/[^/]+\/?$/,"/");history.pushState(null,"",u.pathname+u.search);if(typeof route==="function")route()}
   if(typeof S!=="undefined"&&S.sel){S.sel=null;if($("yo"))$("yo").hidden=true}
-  autoRot=!RM;idleUntil=0;const gb=$("r3giro");if(gb){gb.textContent=autoRot?"PAUSAR GIRO":"GIRAR";gb.setAttribute("aria-pressed",String(!autoRot))}
+  autoRot=!RM;idleUntil=0;const gb=$("r3giro");if(gb){gb.textContent=autoRot?"Pausar giro":"Girar";gb.setAttribute("aria-pressed",String(!autoRot))}
   volarA(vistaInicial(),null,()=>{idleUntil=0});if(flight&&!RM)flight.dur=Math.min(2,Math.max(1.5,flight.dur));
   for(const id_ of ["r3ov","ov"]){const ov=$(id_);if(ov){const w_=ov.width;ov.width=0;ov.width=w_}}marcas();$("r3skip").hidden=true;R3.ultimoInicio={dur:flight?flight.dur:0,reducido:RM}};
 R3.plana=()=>{R3.activo=false;$("frame1").classList.remove("v3d");$("r3vol").hidden=false;$("tip").style.display="none"};

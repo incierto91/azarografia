@@ -1,8 +1,8 @@
 // Funciones del perfil: dato positivo (D.hd), percentil justo (D.pj), reportes, quién me cita, ficha imprimible y X.
 const PV=n=>D.pj?D.pj[n]:D.nodes[n][7];
 function pjInfo(n){if(!D.pj||D.pj[n]<0)return null;const g=D.pjG[D.pjg[n]];return {p:D.pj[n],sub:g[0],y:g[1],tipo:g[2],n:g[3],campo:g[4]===1}}
-function pjText(n){const q=pjInfo(n);if(!q)return "Sin percentil justo (grupo mundial sin datos suficientes).";
-  return "Percentil justo: "+Math.round(100*q.p)+" (frente a "+fmt(q.n)+" "+q.tipo+" de "+q.sub+" publicados en "+q.y+" en el mundo)"+(q.campo?". Subimos al campo completo porque en el subcampo ese año hay menos de 500 trabajos de este tipo":"")+"."}
+function pjText(n){const q=pjInfo(n);if(!q)return "Sin percentil justo (grupo mundial insuficiente).";
+  return "Percentil justo "+Math.round(100*q.p)+" (n = "+fmt(q.n)+"; "+q.sub+", "+q.y+", mundo)"+(q.campo?"; campo completo, el subcampo tenía menos de 500":"")+"."}
 function personWorks(p){return PW[p]}
 const SUBC=new Proxy({},{get:(t,k)=>(((D.meta||{}).campo||{}).subcampos_cortos||{})[k]});
 // forma: "tu" (perfil), "su" (tarjeta/OG), "mi" (texto para X)
@@ -92,9 +92,9 @@ async function citanInit(ps){const box=$("citan");if(!box)return;const C=await l
   const DN=(()=>{try{return new Intl.DisplayNames(["es"],{type:"region"})}catch(e){return null}})();const pais=x=>{try{return DN?DN.of(x):x}catch(e){return x}};
   const bars=(L,names,k)=>{const mx=L.length?L[0][1]:1;return L.slice(0,k).map(([x,v])=>'<div class="cb"><span class="cl">'+esc(names(x))+'</span><span class="cbar"><i style="width:'+(100*v/mx).toFixed(1)+'%"></i></span><span class="cv">'+fmt(v)+"</span></div>").join("")};
   box.innerHTML='<h3>Quién te cita</h3><div class="chips"><button class="chip'+(sin?" on":"")+'" data-v="sin">Sin autocitas</button><button class="chip'+(!sin?" on":"")+'" data-v="con">Con autocitas</button></div>'+
-   '<p><b>'+fmt(nn)+'</b> trabajos citantes '+(sin?"de otras personas":"en total")+' desde <b>'+(agg.np||Cc.length)+((agg.np||Cc.length)===1?" país":" países")+'</b> y '+fmt(agg.ni||I.length)+' instituciones. '+(agg.auto?fmt(agg.auto)+" de "+fmt(agg.n)+" son autocitas (comparten al menos un autor contigo).":"No hay autocitas.")+'</p>'+
+   '<p><b>'+fmt(nn)+'</b> trabajos citantes '+(sin?"de otras personas":"en total")+' desde <b>'+(agg.np||Cc.length)+((agg.np||Cc.length)===1?" país":" países")+'</b> y '+fmt(agg.ni||I.length)+' instituciones. '+(agg.auto?fmt(agg.auto)+" de "+fmt(agg.n)+" son autocitas.":"Sin autocitas.")+'</p>'+
    '<div class="cgrid"><div><h4>Países</h4>'+bars(Cc,pais,10)+'</div><div><h4>Instituciones</h4>'+bars(I,x=>C.inst[x]||x,8)+'</div><div><h4>Temas que te citan</h4>'+bars(T,x=>C.temas[x]||x,6)+'</div></div>'+
-   '<p class="mth">Fuente: trabajos que citan tus trabajos según OpenAlex (descarga completa de citantes, opción B), con sus afiliaciones y tema principal. Un trabajo citante cuenta una vez por país e institución aunque tenga varios autores de ahí. Metadatos disponibles para el '+pc(C.cobertura)+' de los '+fmt(C.n_citantes)+' trabajos citantes del mapa. Se listan los 10 países, 8 instituciones y 6 temas principales.</p>';
+   '<details class="nt"><summary>Nota</summary><p>Fuente: OpenAlex, trabajos citantes con afiliación y tema principal; cada trabajo cuenta una vez por país e institución. Metadatos para el '+pc(C.cobertura)+' de los '+fmt(C.n_citantes)+' trabajos citantes. Se listan 10 países, 8 instituciones y 6 temas.</p></details>';
   box.querySelectorAll(".chip[data-v]").forEach(b=>b.onclick=()=>{box.dataset.v=b.dataset.v;citanInit(ps)});
   S.sel.citan={nn,paises:agg.np||Cc.length,top:Cc.slice(0,5).map(x=>pais(x[0])),inst:I.slice(0,3).map(x=>C.inst[x[0]]||x[0]),auto:agg.auto,n:agg.n}}
 // ---------- Ficha imprimible ----------
@@ -133,9 +133,9 @@ function egoNet(el,ps){const [c,w,h]=canvas2d(el);c.fillStyle="#fff";c.fillRect(
   const R=cc=>Math.max(2,diam(cc)*0.12/2*1.0);
   c.strokeStyle="rgba(90,90,100,.28)";for(const [a,b,s] of ed){const p=P(nodes[a]),q=P(nodes[b]);c.lineWidth=Math.min(4,0.6+0.6*s);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke()}
   const ord=nodes.map((n,i)=>i).sort((a,b)=>nodes[b].c-nodes[a].c);
-  for(const i of [...ord].reverse()){const n=nodes[i],[x,y]=P(n);c.beginPath();c.arc(x,y,R(n.c),0,7);c.fillStyle=n.ego?"#a3122a":"#1f5fa8";c.globalAlpha=n.ego?0.95:0.7;c.fill();c.globalAlpha=1;c.strokeStyle="#fff";c.lineWidth=1;c.stroke()}
-  c.font="11px Inter,system-ui";c.textAlign="center";c.textBaseline="top";
-  const lab=[0].concat(ord.filter(i=>i).slice(0,10));const boxes=[];for(const i of lab){const n=nodes[i],[x,y]=P(n);const nm=D.P[n.p][0].split(/\s+/);const s=i===0?D.P[n.p][0]:(nm.length>2?nm[nm.length-2]:nm[nm.length-1]);const tw=c.measureText(s).width,bx=[x-tw/2-2,y+R(n.c)+1,x+tw/2+2,y+R(n.c)+15];if(boxes.some(b=>!(bx[2]<b[0]||bx[0]>b[2]||bx[3]<b[1]||bx[1]>b[3])))continue;boxes.push(bx);c.lineWidth=3;c.strokeStyle="#fff";c.strokeText(s,x,y+R(n.c)+2);c.fillStyle=i===0?"#a3122a":"#333";c.fillText(s,x,y+R(n.c)+2)}
+  for(const i of [...ord].reverse()){const n=nodes[i],[x,y]=P(n);c.beginPath();c.arc(x,y,R(n.c),0,7);c.fillStyle=n.ego?"#0066cc":"#1f5fa8";c.globalAlpha=n.ego?0.95:0.7;c.fill();c.globalAlpha=1;c.strokeStyle="#fff";c.lineWidth=1;c.stroke()}
+  c.font="11px system-ui,-apple-system,sans-serif";c.textAlign="center";c.textBaseline="top";
+  const lab=[0].concat(ord.filter(i=>i).slice(0,10));const boxes=[];for(const i of lab){const n=nodes[i],[x,y]=P(n);const nm=D.P[n.p][0].split(/\s+/);const s=i===0?D.P[n.p][0]:(nm.length>2?nm[nm.length-2]:nm[nm.length-1]);const tw=c.measureText(s).width,bx=[x-tw/2-2,y+R(n.c)+1,x+tw/2+2,y+R(n.c)+15];if(boxes.some(b=>!(bx[2]<b[0]||bx[0]>b[2]||bx[3]<b[1]||bx[1]>b[3])))continue;boxes.push(bx);c.lineWidth=3;c.strokeStyle="#fff";c.strokeText(s,x,y+R(n.c)+2);c.fillStyle=i===0?"#0066cc":"#333";c.fillText(s,x,y+R(n.c)+2)}
   c.textAlign="left";c.fillStyle="#666";c.fillText(extra>0?"+"+extra+" coautores más":"",8,h-16);
   return {n:top.length,extra,aristas:ed.length}}
 // ---------- Tira de carrera: palitos por artículo y mediana de sus gemelos ----------
@@ -143,14 +143,14 @@ function carrera(el,works,log){const [c,w,h]=canvas2d(el);const L=46,Bm=26,Tp=12
   const ys=works.map(n=>D.nodes[n][1]),y0=Math.min(...ys)-0.5,y1=Math.max(...ys)+0.5;
   const mxv=Math.max(1,...works.map(n=>Math.max(D.nodes[n][4],D.g.l[n]>=0?D.g.p50[n]:0)));
   const Y=v=>log?Tp+ph-Math.log10(1+v)/Math.log10(1+mxv)*ph:Tp+ph-v/mxv*ph,X=y=>L+(y-y0)/(y1-y0)*pw;
-  c.font="11px Inter";c.fillStyle="#555";c.strokeStyle="#ece9e0";c.textAlign="right";c.textBaseline="middle";
+  c.font="11px system-ui,-apple-system,sans-serif";c.fillStyle="#555";c.strokeStyle="#ece9e0";c.textAlign="right";c.textBaseline="middle";
   const ticks=log?[0,1,10,100,1000,10000].filter(v=>v<=mxv*1.01):(()=>{const st=niceStep(mxv),a=[];for(let v=0;v<=mxv;v+=st)a.push(v);return a})();
   for(const v of ticks){const y=Y(v);c.beginPath();c.moveTo(L,y);c.lineTo(L+pw,y);c.stroke();c.fillText(fmt(v),L-5,y)}
   c.textAlign="center";c.textBaseline="top";const st=Math.max(1,Math.round((y1-y0)/7));for(let y=Math.ceil(y0);y<=y1;y+=st)c.fillText(y,X(y),Tp+ph+5);
   // desplaza palitos del mismo año
   const cnt={},k={};for(const n of works){const y=D.nodes[n][1];cnt[y]=(cnt[y]||0)+1}
   for(const n of works){const yy=D.nodes[n][1];k[yy]=(k[yy]||0)+1;const off=(k[yy]-(cnt[yy]+1)/2)*Math.min(6,pw/(y1-y0)/Math.max(1,cnt[yy]));const x=X(yy)+off,v=D.nodes[n][4];
-    c.strokeStyle="#a3122a";c.lineWidth=1.4;c.beginPath();c.moveTo(x,Y(0));c.lineTo(x,Y(v));c.stroke();c.fillStyle="#a3122a";c.beginPath();c.arc(x,Y(v),3.2,0,7);c.fill();
+    c.strokeStyle="#0066cc";c.lineWidth=1.4;c.beginPath();c.moveTo(x,Y(0));c.lineTo(x,Y(v));c.stroke();c.fillStyle="#0066cc";c.beginPath();c.arc(x,Y(v),3.2,0,7);c.fill();
     if(D.g.l[n]>=0){c.strokeStyle="#777";c.lineWidth=2;c.beginPath();c.moveTo(x-5,Y(D.g.p50[n]));c.lineTo(x+5,Y(D.g.p50[n]));c.stroke()}}
   return {n:works.length,conGemelos:works.filter(n=>D.g.l[n]>=0).length}}
 

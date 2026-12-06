@@ -2,16 +2,16 @@
 <html lang="es-MX"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{{TITULO}}</title>
-<meta name="description" content="Cuando sale un artículo de economía en México ya sabes el tema, la revista y quién lo firma. Con eso se atina a un tercio de sus citas; el resto llega sin avisar. Búscate en el mapa.">
+<meta name="description" content="Con lo visible al publicar se atina a un tercio de las citas de un artículo de economía en México. El resto llega sin avisar. Búscate en el mapa.">
 <meta name="author" content="Mauricio Montiel">
 <meta property="og:title" content="{{TITULO}}">
-<meta property="og:description" content="24,791 trabajos de economía hecha en México. Búscate y mira qué parte de tus citas nadie vio venir. Tampoco tú.">
+<meta property="og:description" content="24,791 trabajos de economía hecha en México. Búscate y mira qué parte de tus citas nadie vio venir.">
 <meta property="og:image" content="{{URL}}og/portada.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:alt" content="La red de citas de la economía hecha en México en 3D: miles de trabajos como puntos de luz dorada y turquesa alrededor de un núcleo brillante.">
 <meta property="og:type" content="website"><meta property="og:locale" content="{{LOCALE}}"><meta property="og:site_name" content="{{SITIO}}"><meta property="og:url" content="{{URL}}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{{TITULO}}">
-<meta name="twitter:description" content="24,791 trabajos de economía hecha en México. Búscate y mira qué parte de tus citas nadie vio venir. Tampoco tú.">
+<meta name="twitter:description" content="24,791 trabajos de economía hecha en México. Búscate y mira qué parte de tus citas nadie vio venir.">
 <meta name="twitter:image" content="{{URL}}og/portada.jpg">
 <meta name="twitter:image:alt" content="La red de citas de la economía hecha en México en 3D: miles de trabajos como puntos de luz dorada y turquesa alrededor de un núcleo brillante.">
 <meta name="theme-color" content="#ffffff">
@@ -21,17 +21,17 @@
 <link rel="stylesheet" href="estilos.css">
 </head><body>
 <header class="col">
- <div class="kick">{{CAMPO_CORTO}} · azar y citas · datos abiertos</div>
+ <div class="kick">{{CAMPO_CORTO}} · {{PAIS}} · datos abiertos</div>
  <h1>{{TITULO}}</h1>
- <p class="hbl">Un mapa abierto de {{RED}} · <a href="metodos/">Métodos</a></p>
+ <p class="hbl">Mapa abierto de {{RED}} · <a href="metodos/">Métodos</a></p>
 </header>
 <figure id="fig1" class="wide dark">
  <div class="frame" id="frame1">
-  <div id="stage"><canvas id="gl"></canvas><canvas id="ov"></canvas><div id="hud"><div id="year"></div><div id="yearsub"></div></div><div id="tip"></div><div id="load">Cargando la red…</div></div>
-  <div id="srch"><label for="q">Encuéntrate en la red</label><input id="q" type="search" placeholder="Escribe tu nombre" autocomplete="off"><div id="res"></div></div>
+  <div id="stage"><canvas id="gl"></canvas><canvas id="ov"></canvas><div id="hud"><div id="year"></div><div id="yearsub"></div></div><div id="tip"></div><div id="load">Cargando…</div></div>
+  <div id="srch"><label for="q" class="vh">Buscar autor o trabajo</label><input id="q" type="search" placeholder="Busca tu nombre" autocomplete="off"><div id="res"></div></div>
  </div>
  <figcaption id="fc1"><b>Figura 1.</b> <span id="cap1"></span></figcaption>
- <button class="fcMas" id="fcMas" aria-expanded="false" aria-controls="fc1" onclick="const f=document.getElementById('fc1'),o=f.classList.toggle('abierta');this.setAttribute('aria-expanded',o);this.textContent=o?'Ocultar la nota':'Nota completa de la figura'">Nota completa de la figura</button>
+ <button class="fcMas" id="fcMas" aria-expanded="false" aria-controls="fc1" onclick="const f=document.getElementById('fc1'),o=f.classList.toggle('abierta');this.setAttribute('aria-expanded',o);this.textContent=o?'Ocultar nota':'Nota'">Nota</button>
 </figure>
 <article class="col">
  <section id="yo" hidden></section>
@@ -41,11 +41,11 @@
 <footer class="col" id="pie"></footer>
 <div id="cardM" hidden>
  <div class="cbox">
-  <div class="crow"><b>Tu resumen gráfico</b><span class="sp"></span><button class="chip on" data-f="0">1200×630</button><button class="chip" data-f="1">1080×1350</button><button class="chip" data-f="2">1080×1920</button><button class="chip" id="cX">Cerrar</button></div>
+  <div class="crow"><b>Tu tarjeta</b><span class="sp"></span><button class="chip on" data-f="0">1200×630</button><button class="chip" data-f="1">1080×1350</button><button class="chip" data-f="2">1080×1920</button><button class="chip" id="cX">Cerrar</button></div>
   <canvas id="cardC"></canvas>
   <div class="crow c2"><button class="big" id="cDl">Descargar imagen</button></div>
   <div id="shareTxt"></div>
-  <p class="cnote">La imagen se genera en tu navegador. Nada se publica ni se envía a nadie.</p>
+  <p class="cnote">La imagen se genera en tu navegador. Nada se publica.</p>
  </div>
 </div>
 <script defer src="qr.js"></script>

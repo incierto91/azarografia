@@ -2,27 +2,27 @@
 // {g10},{g90}: rango de gemelos; {c}: citas del artículo. Se elige variante de forma estable por artículo.
 const TEXTOS={
  debajo:[
-  "Sus gemelos salieron con lo mismo y llegaron más lejos: entre {g10} y {g90} citas; el tuyo tiene {c}. Lo visible al publicar no anticipaba esa diferencia. Las citas cuentan atención, no calidad.",
-  "Entre sus gemelos (iguales en lo que se ve al publicar: revista o su cuartil, año, tema, autores, idioma, tipo y referencias), la mayoría tiene entre {g10} y {g90} citas; el tuyo, {c}. La atención que no llegó no es una opinión sobre el trabajo. Es solo atención que no llegó.",
-  "Tu artículo tiene {c} citas; sus gemelos, iguales en lo que se ve al publicar, tienen entre {g10} y {g90}. A muchos buenos trabajos la primera atención nunca les llega. Nadie lo vio venir; después alguien dirá que era obvio.",
-  "Los artículos como el tuyo suelen tener entre {g10} y {g90} citas; el tuyo tiene {c}, por ahora. Un trabajo también vale por lo que enseña, por quien lo usa sin citarlo y por las preguntas que abre. Eso no lo cuenta nadie."
+  "Sus gemelos llegaron más lejos: {g10}–{g90} citas; el tuyo, {c}. Lo visible al publicar no lo anticipaba. Las citas miden atención, no calidad.",
+  "La mayoría de sus gemelos tiene {g10}–{g90} citas; el tuyo, {c}. La atención que no llegó no es una opinión sobre el trabajo.",
+  "{c} citas frente a {g10}–{g90} de sus gemelos. A muchos buenos trabajos la primera atención nunca les llega.",
+  "Los artículos como el tuyo tienen {g10}–{g90} citas; el tuyo, {c}, por ahora. Un trabajo también vale por lo que enseña y por quien lo usa sin citarlo."
  ],
  cerca:[
-  "Artículos como el tuyo tienen entre {g10} y {g90} citas; el tuyo tiene {c}, justo en medio. Ahí vive casi toda la ciencia, aunque las historias que se cuentan sean siempre de la excepción.",
-  "Tu artículo ({c} citas) está en el rango típico de sus gemelos: de {g10} a {g90}. En otra historia podría estar un poco arriba o un poco abajo. Lo que aportó no cambia.",
-  "Con {c} citas, tu artículo está donde suelen estar sus gemelos (entre {g10} y {g90}). La distancia hasta los gigantes no se explica por lo visible al nacer: mezcla calidad que no se ve, visibilidad y azar."
+  "{c} citas, en medio de sus gemelos ({g10}–{g90}). Ahí vive casi toda la ciencia; las historias que se cuentan son de la excepción.",
+  "{c} citas: el rango típico de sus gemelos ({g10}–{g90}). En otra historia estaría un poco arriba o abajo. Lo que aportó no cambia.",
+  "{c} citas, donde suelen estar sus gemelos ({g10}–{g90}). Lo visible al nacer no explica la distancia a los gigantes: se mezclan calidad invisible, visibilidad y azar."
  ],
  arriba:[
-  "Tu artículo despegó: {c} citas, cuando sus gemelos suelen tener entre {g10} y {g90}. Una parte se veía venir y otra no. Desconfía de quien te explique después, con mucha seguridad, cuál fue cuál.",
-  "Sus gemelos, iguales en lo que se ve al publicar, tienen entre {g10} y {g90} citas; el tuyo, {c}. Lo visible al publicar no anticipaba esa distancia. Muchos de sus gemelos también son buenos trabajos; nadie escribe sus historias.",
-  "Con {c} citas, tu artículo superó a casi todos sus gemelos ({g10}–{g90}). Tu trabajo cuenta, y también una atención temprana que nadie anticipó. Las dos cosas a la vez, en proporciones que nadie conoce.",
-  "Llegó más lejos de lo que se veía venir: {c} citas frente a {g10}–{g90} de artículos iguales en lo que se ve al publicar. Sus gemelos muestran qué tan distinta pudo ser la historia."
+  "{c} citas; sus gemelos suelen tener {g10}–{g90}. Una parte se veía venir y otra no. Desconfía de quien dice cuál fue cuál.",
+  "Sus gemelos tienen {g10}–{g90} citas; el tuyo, {c}. Lo visible al publicar no anticipaba esa distancia. Muchos de ellos también son buenos trabajos; nadie cuenta sus historias.",
+  "{c} citas, por encima de casi todos sus gemelos ({g10}–{g90}). Cuenta tu trabajo y una atención temprana que nadie anticipó, en proporciones que nadie conoce.",
+  "{c} citas frente a {g10}–{g90} de sus gemelos. Llegó más lejos de lo que se veía venir; ellos muestran qué tan distinta pudo ser la historia."
  ],
  cierre:[
   "Nadie ve venir del todo hacia dónde crece la red. Después todos tienen una explicación.",
   "Lo visible al publicar anticipa una parte. El resto llega sin avisar.",
-  "Las citas miden atención, no valor. La red la hacemos entre todos.",
-  "Las citas no se reparten parejo. Desconfía de cualquier historia que lo haga ver ordenado."
+  "Las citas miden atención, no valor.",
+  "Las citas no se reparten parejo. Desconfía de quien lo haga ver ordenado."
  ]
 };
 if(typeof module!=="undefined")module.exports=TEXTOS;

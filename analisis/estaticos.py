@@ -16,15 +16,15 @@ F=lambda n:f"{int(round(n)):,}"
 pc=lambda x,d=0:(f"{100*x:.{d}f}".replace(".",".")+"%")
 N=len(D["nodes"]);NP=len(D["P"]);ORCID_AUT="0009-0007-3344-6243";REPO=M.get("repo") or "https://github.com/incierto91/azarografia"
 R2=G["R2"];R2i=G["R2_IC95"];NE=G["no_explicada"];NES2=pc(json.load(open(os.path.join(B,"datos","fuentes_alternativas.json")))["robustez_gemelos"]["s2"]["frac_no_explicada"]);p9=G["razon_p90_p10_mediana"];p9i=G["razon_p90_p10_mediana_IC95"];T1=CM["valor"]["top1"];T1i=CM["IC95"]["top1"]
-TESIS="Cuando sale un artículo de economía en México ya sabes el tema, la revista y quién lo firma. Con eso cualquiera se siente capaz de adivinar cuánto lo van a citar. No puede: atina a un tercio. Los otros dos tercios llegan sin avisar."
-CIFRAS=[f"{p9:.1f}×: entre gemelos (trabajos iguales en lo que se ve al publicar), el del percentil 90 tiene {p9:.1f} veces las citas del percentil 10 (mediana; IC95 {p9i[0]:.1f}–{p9i[1]:.1f}; n = {F(G['n'])} artículos con 10 años o más; OpenAlex).",
- f"{pc(R2)} explicado / {pc(NE)} sin explicar: varianza de log(1 + citas) explicada por la media de los gemelos (IC95 {pc(R2i[0])}–{pc(R2i[1])}; n = {F(G["n"])}; cada trabajo comparado sin incluirse; OpenAlex; con Semantic Scholar sin explicar = {NES2}).",
- f"{pc(T1)}: parte de todas las citas que recibe el 1% de trabajos más citados (IC95 {pc(T1i[0])}–{pc(T1i[1])}; n = {F(CM['n'])} trabajos; OpenAlex)."]
-LIMITES=["Cobertura: OpenAlex no indexa todo (menos revistas en español, libros y capítulos); el mapa es el más completo con datos abiertos, no un censo.",
- "Sin causalidad: el sitio describe cuánto de las citas se puede anticipar al publicar; no explica por qué un trabajo es citado. Las explicaciones a posteriori las dejamos a otros.",
- "No todo es azar: un tercio sí se anticipa; el resto no se ve venir al publicar y mezcla azar con todo lo que nadie ve (calidad no medible, redes, difusión, tiempo).",
- "Las citas no miden calidad ni mérito; el sitio nunca juzga quién debería tener más o menos citas.",
- "Desambiguación de autores imperfecta (OpenAlex); las correcciones se aplican cada mes."]
+TESIS="Cuando sale un artículo de economía en México ya sabes el tema, la revista y quién lo firma. Con eso atinas a un tercio de sus citas. El resto llega sin avisar."
+CIFRAS=[f"{p9:.1f}×: entre casi gemelos, el 10% de arriba tiene {p9:.1f} veces las citas del 10% de abajo (p90/p10, mediana entre gemelos; IC95 {p9i[0]:.1f}–{p9i[1]:.1f}; n = {F(G['n'])} artículos con 10 años o más; OpenAlex).",
+ f"{pc(NE)} sin explicar: lo visible al publicar explica {pc(R2)} (R² de log(1 + citas) con la media de los gemelos; IC95 {pc(R2i[0])}–{pc(R2i[1])}; n = {F(G["n"])}; sin incluir el propio trabajo; OpenAlex; con Semantic Scholar: {NES2} sin explicar).",
+ f"{pc(T1)}: parte de las citas que recibe el 1% más citado (IC95 {pc(T1i[0])}–{pc(T1i[1])}; n = {F(CM['n'])} trabajos; OpenAlex)."]
+LIMITES=["Cobertura: OpenAlex no lo indexa todo (menos revistas en español, libros y capítulos). No es un censo.",
+ "Sin causalidad: describe cuánto se anticipa al publicar, no por qué se cita un trabajo.",
+ "Un tercio se anticipa. El resto no se veía al publicar y mezcla todo lo que nadie ve.",
+ "Las citas no miden calidad ni mérito.",
+ "La desambiguación de autores es imperfecta (OpenAlex). Las correcciones se aplican cada mes."]
 CITA=f"Montiel, M. ({M.get('anio',2026)}). Azarografía: el azar en las citas de la economía de México (versión {M.get('version','1.0')}) [sitio web y conjunto de datos]. {('https://doi.org/'+M['doi']) if M.get('doi') else URL}"
 FUENTE="OpenAlex (CC0), datos al "+HOY
 LIC_DATOS="https://creativecommons.org/licenses/by/4.0/";CONTACTO=CP.CFG.get("contacto") or "montiel.caos@gmail.com"
@@ -57,7 +57,7 @@ def cabeza(s,canon,desc=None):
     return s.replace("</head>",add+SR+"</head>",1)
 # ---------- portada ----------
 def portada_estatica():
-    return ('<section class="portada"><p class="tesisG">Cuando sale un artículo de economía en México ya sabes el tema, la revista y quién lo firma. Con eso cualquiera se siente capaz de adivinar cuánto lo van a citar. No puede: atina a un tercio. Los otros dos tercios llegan sin avisar.</p><ul class="cifras">'
+    return ('<section class="portada"><p class="tesisG">Cuando sale un artículo de economía en México ya sabes el tema, la revista y quién lo firma. Con eso atinas a un tercio de sus citas. El resto llega sin avisar.</p><ul class="cifras">'
      f'<li><b>{p9:.1f}×</b><span class="l">Mismo tema, misma revista, mismo año, autores parecidos. A los de arriba les va {round(p9)} veces mejor que a los de abajo. Misma receta, otro planeta.</span><span class="f">el 10% de arriba contra el 10% de abajo entre casi gemelos · {p9:.1f}× (rango probable {p9i[0]:.1f} a {p9i[1]:.1f}) · {F(G["n"])} artículos · OpenAlex</span></li>'
      f'<li><b>{pc(NE)}</b><span class="l">El {pc(NE)} de lo que le pasa a un artículo no estaba escrito en ningún lado el día que salió. Después siempre aparece alguien que lo explica.</span><span class="f">lo visible al publicar explica {pc(R2)} (rango {pc(R2i[0])} a {pc(R2i[1])}) · {F(G["n"])} artículos · OpenAlex · con datos de Semantic Scholar sale casi igual ({NES2})</span></li>'
      f'<li><b>{pc(T1)}</b><span class="l">1 de cada 100 trabajos se lleva más de la cuarta parte de todas las citas. Aquí el promedio no describe a nadie.</span><span class="f">{100*T1:.1f}% · {F(CM["n"])} trabajos · OpenAlex</span></li></ul>'
@@ -295,7 +295,7 @@ llms=f"""# Azarografía
 
 > {TESIS}
 
-Azarografía es un mapa abierto de la economía hecha en México ({F(N)} trabajos y {F(NP)} personas, datos de OpenAlex al {HOY}). Mide cuánto de las citas de un trabajo se podía anticipar al publicarlo y cuánto no.
+Mapa abierto de la economía hecha en México: {F(N)} trabajos y {F(NP)} personas (OpenAlex, {HOY}). Mide cuánto de las citas se anticipa al publicar.
 
 ## Cifras principales
 """+"".join(f"- {c}\n" for c in CIFRAS)+"""
@@ -307,15 +307,15 @@ Azarografía es un mapa abierto de la economía hecha en México ({F(N)} trabajo
 Contacto: {CONTACTO} (también para ejercer derechos ARCO). Datos derivados y textos: CC BY 4.0. Código: MIT. Fuente: OpenAlex (CC0).
 
 ## Documentación
-- [Métodos, pruebas y objeciones]({URL}metodos/): gemelos, R², auditoría adversaria, medidas robustas y calibración del veredicto ([Markdown]({URL}metodos.md))
-- [Resumen en JSON]({URL}datos/resumen.json): tesis, cifras con n, IC, método y fuente
+- [Métodos]({URL}metodos/): gemelos, R², pruebas y calibración ([Markdown({URL}metodos.md))
+- [Resumen en JSON]({URL}datos/resumen.json): cifras con n, IC, método y fuente
 - [Diccionario de variables]({URL}datos/diccionario.md)
 
 ## Datos
-- [Trabajos (CSV)]({URL}datos/trabajos.csv): citas, gemelos, intervalo del 80 % y veredicto por trabajo
-- [Autores (CSV)]({URL}datos/autores.csv): trabajos, citas y veredicto por persona
-- [Cambios y versiones]({URL}cambios/): historial de versiones (vigente: {VERSION})
-- [Pulso del mes]({URL}pulso/): actividad descriptiva mes por mes ([JSON]({URL}datos/pulso.json))
+- [Trabajos (CSV)]({URL}datos/trabajos.csv): citas, gemelos, intervalo del 80 % y veredicto
+- [Autores (CSV)]({URL}datos/autores.csv): trabajos, citas y veredicto
+- [Cambios]({URL}cambios/): versiones (vigente: {VERSION})
+- [Pulso]({URL}pulso/): actividad mes por mes ([JSON]({URL}datos/pulso.json))
 
 ## Páginas por persona y trabajo
 - Persona: {URL}a/{{ID de autor de OpenAlex}}/ (ejemplo: {URL}a/A5012948694/)
@@ -327,7 +327,7 @@ Contacto: {CONTACTO} (también para ejercer derechos ARCO). Datos derivados y te
 """
 open(os.path.join(OUT,"llms.txt"),"w").write(llms)
 # ---------- /metodos.md e /index.md (metodos.md se rehace con el texto prerenderizado si prerender.py corrió) ----------
-idx_md=f"# Azarografía: el azar en las citas de la economía de México\n\n{TESIS}\n\n"+"".join(f"- {c}\n" for c in CIFRAS)+f"\nEl mapa más completo con datos abiertos de la economía de México: {F(N)} trabajos y {F(NP)} personas.\n\nMétodos: {URL}metodos/ · Pulso: {URL}pulso/ · Datos: {URL}datos/resumen.json\n"
+idx_md=f"# Azarografía: el azar en las citas de la economía de México\n\n{TESIS}\n\n"+"".join(f"- {c}\n" for c in CIFRAS)+f"\n{F(N)} trabajos y {F(NP)} personas de la economía de México.\n\nMétodos: {URL}metodos/ · Pulso: {URL}pulso/ · Datos: {URL}datos/resumen.json\n"
 open(os.path.join(OUT,"index.md"),"w").write(idx_md)
 mt=os.path.join(OUT,"metodos.md")
 if not os.path.exists(mt): open(mt,"w").write("# Métodos · Azarografía\n\n"+TESIS+"\n\n"+"".join(f"- {c}\n" for c in CIFRAS)+"\n## Limitaciones\n\n"+"".join(f"- {l}\n" for l in LIMITES)+"\n(Texto completo: se genera con analisis/prerender.py.)\n")
