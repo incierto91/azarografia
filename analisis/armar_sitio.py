@@ -17,13 +17,15 @@ fa=J("fuentes_alternativas.json")
 if fa: D["fuentes_alt"]=fa.get("tabla_sitio")
 meta=J("meta.json") or {}
 meta.setdefault("version",CFG.get("version","1.0")); meta.setdefault("fecha",datetime.date.today().isoformat()); meta["anio"]=int(meta["fecha"][:4])
-meta["url"]=CP.URL;meta["campo"]={"id":CP.CAMPO_ID,"nombre":CP.CAMPO["nombre"],"corto":CP.CAMPO["corto"],"subcampos_cortos":{v[0]:v[1] for v in CP.CAMPO.get("subcampos",{}).values()}|{CP.CAMPO["campo_completo"][0]:CP.CAMPO["campo_completo"][1]},"pais":CP.PAIS["codigo"],"nombres_es":CP.PAIS.get("nombres_es",{}),"sitio":CP.SITIO.get("nombre",""),"titulo":CP.SITIO["titulo"],"nombre_confirmado":bool(CP.SITIO.get("nombre_confirmado"))}; meta["doi"]=CFG.get("doi_zenodo",""); meta["doi_articulo"]=CFG.get("doi_articulo","")
+meta["url"]=CP.URL;meta["campo"]={"id":CP.CAMPO_ID,"nombre":CP.CAMPO["nombre"],"corto":CP.CAMPO["corto"],"subcampos_cortos":{v[0]:v[1] for v in CP.CAMPO.get("subcampos",{}).values()}|{CP.CAMPO["campo_completo"][0]:CP.CAMPO["campo_completo"][1]},"pais":CP.PAIS["codigo"],"nombres_es":CP.PAIS.get("nombres_es",{}),"sitio":CP.SITIO.get("nombre",""),"titulo":CP.SITIO["titulo"],"nombre_confirmado":bool(CP.SITIO.get("nombre_confirmado"))}; meta["doi"]=CFG.get("doi_zenodo",""); meta["doi_articulo"]=CFG.get("doi_articulo","");meta["doi_articulo2"]=CFG.get("doi_articulo_2","")
 meta["donativos"]=CFG.get("donativos_url","")
 meta["api"]=os.environ.get("EXT_API",CFG.get("api_perfiles",""))  # vacío = reclamar perfil oculto
 meta["privacidad"]=CFG.get("contacto_privacidad","")
 meta["repo"]=CFG.get("repo_url",""); meta["analitica"]=bool(CFG.get("cf_analytics_token",""))
 cp=os.path.join(B,"cambios.json"); meta["cambios"]=json.load(open(cp)) if os.path.exists(cp) else []
 D["meta"]=meta
+_vnp=os.path.join(DAT,"vn","a.json")
+if os.path.exists(_vnp): D["vnmeta"]=json.load(open(_vnp))["meta"]
 rb=J("robustez.json")
 if rb: D["robustez"]={k:v for k,v in rb.items() if k not in ("definicion",)}
 ka=J("kernel_acumulado.json")
@@ -125,6 +127,10 @@ cj=os.path.join(DAT,"citan.json")
 if os.path.exists(cj): shutil.copy2(cj,os.path.join(OUT,"datos","citan.json"))
 for k in ("pj_meta",):
     pass
+# veredictos nuevos (v1.4.0, recalibrados; analisis/veredictos_nuevos.py): datos/vn/ -> sitio/datos/vn/
+_vn=os.path.join(os.path.dirname(os.path.abspath(__file__)),"..","datos","vn")
+if os.path.exists(os.path.join(_vn,"a.json")):
+    import shutil;shutil.rmtree(os.path.join(OUT,"datos","vn"),ignore_errors=True);shutil.copytree(_vn,os.path.join(OUT,"datos","vn"))
 # otras obras de cada persona (fuera del mapa): archivos estáticos datos/otras/NNN.json (analisis/otras_obras.py; no cambia ninguna cifra)
 if glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)),"..","datos","otras_obras","lotes","lote_*.json.gz")):
     sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));import otras_obras;otras_obras.armar(OUT)

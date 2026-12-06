@@ -339,6 +339,13 @@ _aj=open(os.path.join(S,"app.js")).read();_ix=open(os.path.join(S,"index.html"))
 _sj=json.load(open(os.path.join(S,"datos","sitio.json")))["meta"]
 ok(_sj.get("doi")=="10.5281/zenodo.24880516" and _sj.get("doi_articulo")=="10.5281/zenodo.24880514","meta.doi y meta.doi_articulo no son los de Zenodo")
 ok("doi_articulo" in _aj,"app.js no enlaza el DOI del artículo")
+# v1.4.0: veredictos nuevos (recalibrados) y artículo v2.0
+_vnf=os.path.join(S,"datos","vn","a.json")
+ok(os.path.exists(_vnf) and len(glob.glob(os.path.join(S,"datos","vn","o","*.json")))==64,"faltan los datos de los veredictos nuevos (datos/vn)")
+if os.path.exists(_vnf):
+    _vm=json.load(open(_vnf))["meta"];ok(all(v["pasa"] for v in _vm["cal"].values()),"un veredicto nuevo no pasa la calibración: no se puede mostrar")
+ok("recalibrado" in open(os.path.join(S,"vivo.js")).read().lower(),"los veredictos nuevos no dicen que van recalibrados")
+ok("zenodo.24900946" in open(os.path.join(S,"llms.txt")).read() and _sj.get("doi_articulo2")=="10.5281/zenodo.24900946","falta el DOI del artículo v2.0 (llms.txt o meta)")
 ok("zenodo.24880514" in _ix and "zenodo.24880514" in open(os.path.join(S,"metodos","index.html")).read(),"el JSON-LD de portada y /metodos no cita el DOI del artículo")
 _vj=json.load(open(os.path.join(S,"datos","veredicto.json")));ok(_vj.get("ok") is True,"veredicto.json: la calibración (78–82 %) no pasó; el sitio no debe mostrar veredictos")
 _vv=open(os.path.join(S,"vivo.js")).read()

@@ -7,7 +7,7 @@ descargar(){ cd descarga
   for s in universo.py recuperar.py ampliar_hm.py construir.py fuentes_hm.py autores.py instituciones.py citantes.py citantes_meta.py citantes_fechas.py \
            percentil_justo_n.py percentil_justo_hist.py percentiles.py resumenes.py crossref.py; do echo "→ descarga/$s"; $PY "$s"; done; cd "$B"; }
 cifras(){ $PY reproducir.py; }            # sale con 1 si alguna cifra queda fuera de tolerancia
-sitio(){ cd analisis; $PY armar_sitio.py; $PY og.py ../sitio; $PY estaticos.py ../sitio
+sitio(){ cd analisis; [ -d /workspace/incierto-ideas/mexico/impacto_aleatorio_hm/datos ] && $PY veredictos_nuevos.py; $PY armar_sitio.py; $PY og.py ../sitio; $PY estaticos.py ../sitio
   ( $PY -m http.server 8789 --bind 127.0.0.1 -d ../sitio >/dev/null 2>&1 & echo $! > /tmp/azar_srv.pid; sleep 1
     $PY prerender.py ../sitio http://127.0.0.1:8789/ || true; kill "$(cat /tmp/azar_srv.pid)" ); cd "$B"; }
 validar(){ $PY analisis/validar.py sitio; }

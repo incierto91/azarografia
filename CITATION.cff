@@ -21,22 +21,31 @@ abstract: >-
   reúne 29.3 % de las citas [26.8, 31.9] (n = 24,791). La parte no explicada mezcla azar con factores que no se observan. Código MIT; datos
   derivados y textos CC BY 4.0; datos de origen OpenAlex (CC0).
 references:
+  - type: article
+    title: "Azarografía: cuánto de las citas de la economía de México se anticipa al publicar"
+    authors:
+      - family-names: Montiel
+        given-names: Mauricio
+    year: 2026
+    version: "1.1"
+    doi: "10.5281/zenodo.24880514"
+    url: "https://doi.org/10.5281/zenodo.24880514"
   - type: database
     title: OpenAlex
     url: "https://openalex.org"
     license: CC0-1.0
 preferred-citation:
   type: article
-  title: "Azarografía: cuánto de las citas de la economía de México se anticipa al publicar"
+  title: "Un mundo sin diferencias reproduce gran parte de la desigualdad de citas, pero no quién se queda arriba: evidencia preregistrada de la economía hecha en México"
   authors:
     - family-names: Montiel
       given-names: Mauricio
       orcid: "https://orcid.org/0009-0007-3344-6243"
   year: 2026
   month: 12
-  version: "1.1"
-  doi: "10.5281/zenodo.24880514"
-  url: "https://doi.org/10.5281/zenodo.24880514"
+  version: "2.0"
+  doi: "10.5281/zenodo.24900946"
+  url: "https://doi.org/10.5281/zenodo.24900946"
   publisher:
     name: Zenodo
   notes: "Preprint, sin revisión por pares."

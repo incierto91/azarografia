@@ -318,7 +318,7 @@ function botonesHTML(tipo){return '<div class="r3gan">'+
   '<button class="dchip" data-g="ci">'+(tipo==="p"?"QUIÉN ME CITA":"QUIÉN LO CITA")+'</button>'+
   '<button class="dchip" data-g="ge">UN GEMELO CON OTRO DESTINO</button>'+
   '<button class="dchip" data-g="az">SORPRÉNDEME</button></div>'}
-function fichaTrabajo(i){const el=$("r3fi");if(!el)return;const nd=D.nodes[i],g=D.g,ps=foco.ps;
+function fichaTrabajo(i){const el=$("r3fi");if(!el)return;if(window.VIVO&&VIVO.cargarObra){VIVO.cargarVN();VIVO.cargarObra(D.nodes[i][9])}const nd=D.nodes[i],g=D.g,ps=foco.ps;
   const au=ps.slice(0,6).map(p=>'<a href="#" data-p="'+p+'">'+esc(D.P[p][0])+'</a>').join(", ")+(ps.length>6?" y otros":"");
   const gl=g&&g.l[i]>=0?'<p class="r3gm">Sus '+fmt(g.n[i])+' gemelos ('+NIVEL[g.l[i]]+') van de '+fmt(Math.round(g.p10[i]))+' a '+fmt(Math.round(g.p90[i]))+' citas entre el percentil 10 y el 90.</p>':"";
   let nota=foco.nota;if(foco.gem>=0){const j=foco.gem,c1=D.nodes[i][4],c2=D.nodes[j][4];

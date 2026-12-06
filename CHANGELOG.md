@@ -12,9 +12,9 @@ El artículo tiene su propia versión (la de su registro en Zenodo, hoy v1.1); e
 
 ## [Sin publicar]
 
-## [1.4.0] - 2026-12-06 (BORRADOR, sin publicar: no se despliega hasta que el artículo v1.2 esté en Zenodo)
+## [1.4.0] - 2026-12-06
 
-Versión menor: el universo del mapa pasa a ser «hecho en México» sin el recorte por campo de OpenAlex. Cambian las cifras publicadas (el 9.8×, el 35 %, el 27.2 %, los gemelos y el mapa); la conclusión (cola pesada de citas, 80 % de cobertura con intervalos) se mantiene. El artículo pasa de la v1.1 a la v1.2 con las mismas cifras.
+Versión menor: el universo del mapa pasa a ser «hecho en México» sin el recorte por campo de OpenAlex. Cambian las cifras publicadas (el 9.8×, el 35 %, el 27.2 %, los gemelos y el mapa); la conclusión (cola pesada de citas, 80 % de cobertura con intervalos) se mantiene. El artículo nuevo (v2.0, preregistrado) está en Zenodo: https://doi.org/10.5281/zenodo.24900946.
 
 ### Por qué
 OpenAlex clasificaba en otros campos (p. ej., ciencias sociales en general o negocios) algunos trabajos de revistas de economía escritos por economistas con afiliación en México; el recorte por campo dejaba fuera 3,028 de esos trabajos. La regla nueva es la misma que ya definía el universo, aplicada sin ese recorte: trabajos de revistas de economía (al menos la mitad de los trabajos de la revista están en temas de economía en OpenAlex) con al menos una afiliación en México y al menos una persona identificada como economista (al menos dos trabajos elegibles y la mitad en el campo de economía o en revistas de economía). Quedan fuera las trayectorias completas de cada persona (no es el alcance de este mapa).
@@ -25,7 +25,7 @@ OpenAlex clasificaba en otros campos (p. ej., ciencias sociales en general o neg
 - Lo visible explica (R² del logaritmo de 1 + citas): de 0.35 a 0.36 (0.34–0.37; antes 0.34–0.37).
 - Parte de las citas del 1 % más citado: de 27.2 % a 29.3 % (26.8–31.9; antes 25.0–29.4).
 - Veredicto con intervalos al 80 %: cobertura 0.7998 (antes 0.800), con la misma calibración conforme.
-- Cola: el ajuste de Clauset–Shalizi–Newman cambia (α de 2.61 a 2.48; nuevo xmín) y su bondad de ajuste baja (p de 0.17 a 0.045), de modo que el sitio ya no dice «compatible con la cola»: dice cola pesada y muestra la p con tres decimales. Sigue sin llamarse ley de potencia.
+- Cola: el ajuste de Clauset–Shalizi–Newman cambia (α de 2.61 a 2.48; nuevo xmín) y su bondad de ajuste baja (p de 0.17 a 0.045), de modo que el sitio ya no dice «compatible con la cola»: dice cola pesada y muestra la p con tres decimales.
 - La prueba preregistrada de abstract (ΔR²) da 0.008 (0.003–0.013): el intervalo ya no toca el 0. Se reporta tal cual; el criterio no se cambió.
 - Citas OpenAlex frente a Crossref: nueva muestra estratificada (n = 275 con Crossref; razón 2.0).
 - Otras obras fuera del mapa: de 20,717 a las 24,011 personas (19,065 con al menos una; 1,015,834 obras). Siguen sin entrar en las cifras.
@@ -35,9 +35,14 @@ OpenAlex clasificaba en otros campos (p. ej., ciencias sociales en general o neg
 - Los textos con cifras de la portada, métodos, tarjetas para compartir, `og:` y validador toman los números de los datos, no de texto fijo.
 - Código: `descarga/ampliar_hm.py` y `descarga/fuentes_hm.py` (nuevos), `descarga/construir.py` (acepta los trabajos nuevos; `AZAR_HM=0` los desactiva y reproduce la v1.3.1), `analisis/validar.py` (cifras dinámicas).
 
-### Pendiente antes de publicar
-- Subir el artículo v1.2 y la versión del código y los datos a Zenodo, y actualizar las líneas del DOI.
-- Re-renderizar las imágenes 3D y Open Graph por persona y subirlas al almacenamiento (requiere navegador y Cloudflare).
+### Añadido
+- Seis veredictos nuevos por persona y por trabajo, de 10,000 vidas paralelas (cada trabajo recibe las citas de un gemelo al azar): Mil vidas paralelas, Contra las probabilidades, Tu racha, h en otros mundos, Despertar tardío y Tus gemelos con nombre. Calibración fijada antes de calcular: «Despertar tardío» pasa en crudo (79.1 % [77.1–81.2], n = 1,898); los otros cinco pasan solo recalibrados contra autores comparables reales (validación cruzada de 5 pliegues por grupo de coautoría) y así se muestran. Sin datos suficientes, no se muestra nada. Script: `analisis/veredictos_nuevos.py`.
+- Tarjeta por persona y por trabajo: veredicto primero, hallazgos con n, intervalo, método y fuente; compartir (nativo o copiar enlace) e imagen PNG hecha en el navegador.
+- Mapa 3D: leyenda de una línea, vuelo inicial al trabajo más citado, filtros por tema y año, barra más simple.
+
+### Cambiado (diseño)
+- Textos más cortos en todo el sitio y diseño minimalista (fuentes del sistema, un solo acento). La portada cabe en 1.5 pantallas.
+- Se integra el parche v1.3.2 (conteo de visitas sin bots); el aviso de privacidad conserva sus compromisos con redacción más corta.
 
 ## [1.3.2] - 2026-12-06
 

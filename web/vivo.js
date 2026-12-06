@@ -118,11 +118,51 @@ function secundarios(tipo,x){cargarVer();
 // Calibración (impacto_aleatorio_hm/informe_10k.md): «Despertar tardío» pasa en crudo; los otros cinco pasan solo recalibrados contra autores comparables reales
 // (validación cruzada, 5 pliegues por grupo de coautoría) y lo dicen en su nota. Aprobación para mostrarlos: pendiente (Mauricio). No cambiar cifras aquí.
 // Forma esperada de D.vn[idAutor]: {mil_vidas:{t,n},contra_probabilidades:{t,n},racha:{t,n},h_otros_mundos:{t,n},despertar_tardio:{t,n},gemelos_con_nombre:{t,n}}
-const FLAGS={nuevos:false};
-const NUEVOS=[["mil_vidas","Mil vidas paralelas"],["contra_probabilidades","Contra las probabilidades"],["racha","Tu racha"],["h_otros_mundos","h en otros mundos"],["despertar_tardio","Despertar tardío"],["gemelos_con_nombre","Tus gemelos con nombre"]];
-function nuevosItems(ps){if(!FLAGS.nuevos||typeof D==="undefined"||!D.vn)return [];const v=D.vn[aidDe(ps[0])];if(!v)return [];
-  const REC="Recalibrado contra autores comparables reales (validación cruzada, 5 pliegues por grupo de coautoría); en crudo no pasa la calibración.";
-  return NUEVOS.filter(([k])=>v[k]&&v[k].t).map(([k,et])=>({k:et,t:v[k].t,n:(v[k].n||"")+(k==="despertar_tardio"?"":(v[k].n?" ":"")+REC)}))}
+const FLAGS={nuevos:true};
+// Datos: datos/vn/a.json (personas) y datos/vn/o/NN.json (obras), de analisis/veredictos_nuevos.py. Si una persona u obra no tiene datos suficientes, no se muestra nada.
+let VN=null,VNp=null;const VO={},VOp={};
+const RZ=()=>(typeof RAIZ!=="undefined"?RAIZ:"/");
+function cargarVN(){if(VN)return Promise.resolve(VN);if(!VNp)VNp=fetch(RZ()+"datos/vn/a.json").then(r=>r.ok?r.json():null).then(j=>(VN=j)).catch(()=>null);return VNp}
+const frag=w=>String(+String(w).slice(1)%64).padStart(2,"0");
+function cargarObra(w){const k=frag(w);if(VO[k])return Promise.resolve(VO[k]);if(!VOp[k])VOp[k]=fetch(RZ()+"datos/vn/o/"+k+".json").then(r=>r.ok?r.json():{}).then(j=>(VO[k]=j)).catch(()=>(VO[k]={}));return VOp[k]}
+const obraVN=w=>{const x=VO[frag(w)];return x?x[w]:null};
+function vnPersona(ps){if(!VN)return null;for(const p of ps)for(const a of D.P[p][1]){const e=VN.a[D.auth[a][0]];if(e)return e}return null}
+function cargarPersona(ps){if(!FLAGS.nuevos)return Promise.resolve(null);return cargarVN().then(()=>{const e=vnPersona(ps);return e&&e.top?cargarObra(e.top).then(()=>e):e})}
+const P1=v=>(Math.round(v*1000)/10).toFixed(1)+" %",PC=v=>(v>0&&v<0.005?"menos del 1 %":v<1&&v>0.995?"más del 99 %":Math.round(100*v)+" %"),PCi=v=>(v>0.99||v<0.01?(Math.round(v*1000)/10).toFixed(1):Math.round(100*v))+" %";
+const ICf=(a,b)=>"IC95 "+PCi(a)+"–"+PCi(b);
+const CALn=k=>{const c=VN.meta.cal[k];return "cobertura "+P1(c.v)+" ["+P1(c.ic[0])+"–"+P1(c.ic[1])+"], meta "+PC(c.meta)+", n = "+F(c.n)};
+const FUE=" Fuente: OpenAlex · DOI 10.5281/zenodo.24900946.";
+const RECn=k=>"Recalibrado contra autores comparables reales (validación cruzada de 5 pliegues por grupo de coautoría); "+CALn(k)+".";
+const RECc=k=>{const c=VN.meta.cal[k];return "Recalibrado vs. autores comparables · "+P1(c.v)+" ["+P1(c.ic[0])+"–"+P1(c.ic[1])+"] · n = "+F(c.n)+" · OpenAlex"};
+const Fx=v=>F(Math.round(v));
+function gemelosTxt(o){return o.g.map(g=>"«"+(g[0].length>70?g[0].slice(0,69)+"…":g[0])+"» ("+(g[3]?g[3]+", ":"")+g[1]+"; "+F(g[2])+(g[2]===1?" cita)":" citas)")).join(" · ")}
+function nuevosItems(ps){if(!FLAGS.nuevos||typeof D==="undefined"||!VN)return [];const e=vnPersona(ps);if(!e)return [];const L=[],M=VN.meta,NA=F(M.autores_elegibles);
+  if(e.S){const [o,x,a,b,lo,hi]=e.S;
+    L.push({k:"Mil vidas paralelas",t:"Tus "+F(o)+" citas, frente a tus "+F(M.mundos)+" vidas paralelas, quedan más arriba que las del "+PC(x)+" de autores comparables frente a las suyas ("+ICf(a,b)+"). En tus vidas, el 80 % cae entre "+Fx(lo)+" y "+Fx(hi)+" citas.",
+      n:"Cada vida da a cada trabajo las citas de un gemelo al azar. n = "+F(e.n)+" trabajos tuyos hasta 2016; "+NA+" autores. "+RECn("mil_vidas")+FUE,ns:RECc("mil_vidas")});
+    if(1-x<=0.10)L.push({k:"Contra las probabilidades",t:"Solo el "+PC(1-x)+" de autores comparables queda más arriba en sus vidas paralelas. Estás en el 10 % superior.",
+      n:"Posición de tus citas totales en tus vidas paralelas, frente a "+NA+" autores ("+ICf(a,b)+"). "+RECn("contra_autor")+FUE,ns:RECc("contra_autor")})}
+  if(e.R){const [o,x,a,b,lo,hi]=e.R;
+    L.push({k:"Tu racha",t:"Tu racha más larga: "+F(o)+" trabajos seguidos por encima de la mediana de sus gemelos. Frente a tus vidas paralelas, quedas más arriba que el "+PC(x)+" de autores comparables ("+ICf(a,b)+"). En tus vidas, el 80 % va de "+Fx(lo)+" a "+Fx(hi)+".",
+      n:"Orden por fecha; n = "+F(e.n)+" trabajos. "+RECn("racha")+FUE,ns:RECc("racha")})}
+  if(e.h){const [o,x,a,b,lo,hi]=e.h;
+    L.push({k:"h en otros mundos",t:"Tu h es "+F(o)+". En otros mundos, el 80 % cae entre "+Fx(lo)+" y "+Fx(hi)+". Frente a esos mundos, quedas más arriba que el "+PC(x)+" de autores comparables ("+ICf(a,b)+").",
+      n:"Índice h de tus "+F(e.n)+" trabajos hasta 2016 en "+F(M.mundos)+" mundos. "+RECn("h_otros_mundos")+FUE,ns:RECc("h_otros_mundos")})}
+  if(e.V5){const [k,N]=e.V5;if(N>=6&&(k-0.5)/N>=0.5){const c=M.cal.despertar_tardio;
+    L.push({k:"Despertar tardío",t:"Tu trabajo más citado es el "+F(k)+".º de "+F(N)+" por fecha"+((k-0.5)/N>=0.9?": llegó en el 10 % final de tu carrera.":", en la segunda mitad de tu carrera."),
+      n:"Carrera completa en OpenAlex. Referencia: si el orden no importara, cualquier lugar sería igual de probable. Sin recalibrar: cobertura "+P1(c.v)+" ["+P1(c.ic[0])+"–"+P1(c.ic[1])+"], n = "+F(c.n)+" carreras. Descriptivo."+FUE,
+      ns:"Sin recalibrar · cobertura "+P1(c.v)+" · n = "+F(c.n)+" carreras · OpenAlex"})}}
+  const o=e.top&&obraVN(e.top);
+  if(o&&o.g&&o.g.length===3){const nd=D.nodes.find(z=>z[9]===e.top);const tt=nd?nd[0]:"";
+    L.push({k:"Tus gemelos con nombre",t:(tt?"«"+(tt.length>60?tt.slice(0,59)+"…":tt)+"», "+F(o.c)+" citas. ":"")+"El 80 % de sus gemelos tiene entre "+Fx(o.b[0])+" y "+Fx(o.b[1])+" citas. Tres de ellos: "+gemelosTxt(o)+".",
+      n:"Gemelos: misma revista o cuartil, año y tema, sin coautores de tu grupo; n = "+F(o.n)+". Títulos y nombres públicos de OpenAlex. "+RECn("gemelos_con_nombre")+FUE,ns:RECc("gemelos_con_nombre")})}
+  return L}
+function nuevosObra(i){if(!FLAGS.nuevos)return [];const w=D.nodes[i][9];if(!VN){cargarVN();cargarObra(w);return []}const o=obraVN(w);if(!o){cargarObra(w);return []}const L=[];
+  if(1-o.x<=0.10)L.push({k:"Contra las probabilidades",t:(o.pa===0?"Ninguno de sus "+F(o.n)+" gemelos llegó a sus citas.":"Solo el "+PC(o.pa)+" de sus gemelos llegó a sus citas.")+" Frente a obras comparables queda en el 10 % superior ("+ICf(o.ic[0],o.ic[1])+").",
+    n:"n = "+F(o.n)+" gemelos; "+F(VN.meta.obras)+" obras. "+RECn("contra_obra")+FUE,ns:RECc("contra_obra")});
+  if(o.g&&o.g.length===3)L.push({k:"Sus gemelos con nombre",t:"El 80 % de sus gemelos tiene entre "+Fx(o.b[0])+" y "+Fx(o.b[1])+" citas. Tres de ellos: "+gemelosTxt(o)+".",
+    n:"Gemelos: misma revista o cuartil, año y tema, sin coautores del grupo; n = "+F(o.n)+". Títulos y nombres públicos de OpenAlex. "+RECn("gemelos_con_nombre")+FUE,ns:RECc("gemelos_con_nombre")});
+  return L}
 const SANS='system-ui,-apple-system,"SF Pro Display","Helvetica Neue",Arial,sans-serif';
 const COLV={e:"#0071e3",i:"#1d1d1f",b:"#6e6e73",p:"#6e6e73",n:"#6e6e73",s:"#6e6e73"};
 function itemsTrabajo(i){const nd=D.nodes[i],g=D.g,L=[];
@@ -130,7 +170,7 @@ function itemsTrabajo(i){const nd=D.nodes[i],g=D.g,L=[];
   const q=typeof pjInfo==="function"?pjInfo(i):null;if(q)L.push({k:"Percentil justo",t:"Percentil "+Math.round(100*q.p)+" entre los trabajos del mismo subcampo y año en el mundo.",n:"n = "+F(q.n)+" ("+q.sub+", "+q.y+"). OpenAlex."});
   if(D.m&&D.m.early){const e=D.m.early[i],coh=[];for(let k=0;k<D.nodes.length;k++)if(D.nodes[k][1]===nd[1])coh.push(D.m.early[k]);const bajo=coh.filter(v=>v<e).length;
     L.push({k:"Arranque",t:"Citas de sus tres primeros años: "+F(e)+", más que el "+Math.floor(100*bajo/coh.length)+"% de los trabajos mexicanos de "+nd[1]+".",n:"n = "+F(coh.length)+" trabajos del mismo año. OpenAlex."})}
-  return L}
+  return L.concat(nuevosObra(i))}
 function datosTarjeta(tipo,x,inc){
   const hoy=(D.meta&&D.meta.fecha)||"";
   if(tipo==="t"){const nd=D.nodes[x],v=vTrabajo(x),c=v?v.c:"s",g=D.g;
@@ -158,11 +198,11 @@ function tarjetaCanvas(tipo,x,inc,W,H){W=W||1200;H=H||630;const d=datosTarjeta(t
     c.fillStyle="#e8e8ed";c.fillRect(M,by,bw,8);c.fillStyle="#a8c7ee";c.fillRect(X(d.tw.lo),by,Math.max(3,X(d.tw.hi)-X(d.tw.lo)),8);c.fillStyle="#6e6e73";c.fillRect(X(d.tw.md)-1,by-3,2,14);
     c.fillStyle=COLV.e;c.fillRect(X(d.tw.me)-2,by-6,4,20);y=by+26}
   // hallazgos
-  const its=d.items.slice(0,3),top=Math.max(y+Math.round(W*0.01),Math.round(H*0.6)),cw=(W-2*M-2*28)/3;
+  const PRI=["Contra las probabilidades","Mil vidas paralelas","h en otros mundos","Frente a sus gemelos"],rk=it=>{const r=PRI.indexOf(it.k);return r<0?9:r},its=d.items.map((it,k)=>[it,k]).sort((p,q)=>rk(p[0])-rk(q[0])||p[1]-q[1]).map(p=>p[0]).slice(0,3),top=Math.max(y+Math.round(W*0.01),Math.round(H*0.6)),cw=(W-2*M-2*28)/3;
   if(its.length){c.strokeStyle=rule;c.lineWidth=1;c.beginPath();c.moveTo(M,top-12);c.lineTo(W-M,top-12);c.stroke();
     its.forEach((it,k)=>{const xx=M+k*(cw+28);c.fillStyle=mut;c.font="600 "+Math.round(W*0.0092)+"px "+SANS;c.fillText(it.k.toUpperCase(),xx,top);
       c.fillStyle=ink;c.font=Math.round(W*0.0125)+"px "+SANS;const n=ajusta(c,it.t,xx,top+20,cw,Math.round(W*0.0165),4);
-      c.fillStyle=mut;c.font=Math.round(W*0.0083)+"px "+SANS;ajusta(c,it.n,xx,top+20+n*Math.round(W*0.0165)+6,cw,Math.round(W*0.0112),3)})}
+      c.fillStyle=mut;c.font=Math.round(W*0.0083)+"px "+SANS;ajusta(c,it.ns||it.n,xx,top+20+n*Math.round(W*0.0165)+6,cw,Math.round(W*0.0112),3)})}
   // pie
   const q=Math.round(W*0.058);QR.draw(c,d.url,W-M-q,H-M-q+6,q,ink,"#ffffff");
   c.fillStyle=mut;c.font=Math.round(W*0.0083)+"px "+SANS;c.textBaseline="alphabetic";
@@ -240,7 +280,7 @@ function enlacesPie(){document.querySelectorAll('a[href$="#novedades"],a[href$="
   if(location.hash==="#novedades"||location.hash==="#buzon")abrir(location.hash.slice(1))}
 function iniciar(){enlacesPie();barra();const t=setInterval(()=>{if(document.querySelector(".r3bar")){barra();clearInterval(t)}},800);setTimeout(()=>clearInterval(t),20000)}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",iniciar);else iniciar();
-return {flags:FLAGS,nuevosItems,descargar,tarjetaCanvas,cabecera,insignias,fichaHTML,ganchos,boton,secundarios,compartir,enganchar:enlazar,abrir,panel,textoX,vPersona,vTrabajo,cargarVer,sig,alternar,enlacesPie,barra}})();
+return {flags:FLAGS,nuevosItems,cargarPersona,cargarVN,cargarObra,descargar,tarjetaCanvas,cabecera,insignias,fichaHTML,ganchos,boton,secundarios,compartir,enganchar:enlazar,abrir,panel,textoX,vPersona,vTrabajo,cargarVer,sig,alternar,enlacesPie,barra}})();
 window.VIVO=VIVO;
 // ---------- app instalable (PWA): service worker, enlace discreto «Instalar app» solo si el navegador lo ofrece, atajo Buscar ----------
 (function(){

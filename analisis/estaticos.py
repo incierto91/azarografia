@@ -41,6 +41,9 @@ if M.get("doi_articulo"):
     _art="https://doi.org/"+M["doi_articulo"];DATASET["isBasedOn"]=["https://openalex.org",_art];DATASET["citation"]=_art
 WEBSITE={"@type":"WebSite","@id":URL+"#web","name":"Azarografía","url":URL,"inLanguage":"es-MX","publisher":{"@id":URL+"#org"},"description":TESIS,"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":URL+"?q={search_term_string}"},"query-input":"required name=search_term_string"}}
 if M.get("doi_articulo"): WEBSITE["citation"]="https://doi.org/"+M["doi_articulo"]
+if M.get("doi_articulo2"):
+    _a2="https://doi.org/"+M["doi_articulo2"];WEBSITE["citation"]=[c for c in [WEBSITE.get("citation"),_a2] if c]
+    DATASET["citation"]=[c for c in [DATASET.get("citation"),_a2] if c];DATASET["isBasedOn"]=(DATASET["isBasedOn"] if isinstance(DATASET["isBasedOn"],list) else [DATASET["isBasedOn"]])+[_a2]
 def migas(*items):   # BreadcrumbList: [(nombre,url),...]
     return {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":i+1,"name":n,"item":u} for i,(n,u) in enumerate(items)]}
 def ld(*objs): return '<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@graph":list(objs)},ensure_ascii=False).replace("</","<\\/")+'</script>'
@@ -303,6 +306,8 @@ Mapa abierto de la economía hecha en México: {F(N)} trabajos y {F(NP)} persona
 """+"".join(f"- {l}\n" for l in LIMITES)+f"""
 ## Cómo citar
 {CITA}.
+
+Artículo (v2.0, preregistrado; mil vidas paralelas y veredictos recalibrados): Montiel, M. (2026). Un mundo sin diferencias reproduce gran parte de la desigualdad de citas, pero no quién se queda arriba: evidencia preregistrada de la economía hecha en México. Zenodo. https://doi.org/10.5281/zenodo.24900946. Datos: base Hecho en México ({F(N)} trabajos y {F(NP)} personas).
 
 Contacto: {CONTACTO} (también para ejercer derechos ARCO). Datos derivados y textos: CC BY 4.0. Código: MIT. Fuente: OpenAlex (CC0).
 
