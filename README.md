@@ -1,5 +1,7 @@
 # Azarografía: el azar en las citas de la economía de México
 
+[![DOI artículo](https://zenodo.org/badge/DOI/10.5281/zenodo.24880514.svg)](https://doi.org/10.5281/zenodo.24880514) [![DOI código y datos](https://zenodo.org/badge/DOI/10.5281/zenodo.24880516.svg)](https://doi.org/10.5281/zenodo.24880516)
+
 Mapa abierto de 21,763 trabajos de economía con al menos un autor con afiliación en México (OpenAlex, descargado el
 5 de diciembre de 2026). Sitio: **https://azarografia.com/economia/** · Artículo: [`articulo/azarografia.pdf`](articulo/azarografia.pdf)
 
@@ -35,4 +37,6 @@ Semillas fijas; tolerancias en `reproducir.py`. Los datos grandes no van en git:
 
 ## Licencias y cita
 Código MIT (`LICENSE`). Datos derivados y textos CC BY 4.0 (`LICENSE-DATOS.md`). Datos de origen: OpenAlex, CC0.
-Cómo citar: `CITATION.cff`. Autor: Mauricio Montiel, ORCID [0009-0007-3344-6243](https://orcid.org/0009-0007-3344-6243). Contacto: montiel.caos@gmail.com
+Cómo citar el artículo: Montiel, M. (2026). *Azarografía: cuánto de las citas de la economía de México se anticipa al
+publicar* (versión 1.1) [preprint]. Zenodo. https://doi.org/10.5281/zenodo.24880514 · Código y datos:
+https://doi.org/10.5281/zenodo.24880516 · Ver también `CITATION.cff`. Autor: Mauricio Montiel, ORCID [0009-0007-3344-6243](https://orcid.org/0009-0007-3344-6243). Contacto: montiel.caos@gmail.com

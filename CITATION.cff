@@ -11,6 +11,7 @@ version: "1.1"
 date-released: "2026-12-05"
 url: "https://azarografia.com/economia/"
 repository-code: "https://github.com/incierto91/azarografia"
+doi: "10.5281/zenodo.24880516"
 license: MIT
 keywords: [cienciometría, citas, azar, economía, México, OpenAlex, gemelos, cola pesada]
 abstract: >-
@@ -24,3 +25,18 @@ references:
     title: OpenAlex
     url: "https://openalex.org"
     license: CC0-1.0
+preferred-citation:
+  type: article
+  title: "Azarografía: cuánto de las citas de la economía de México se anticipa al publicar"
+  authors:
+    - family-names: Montiel
+      given-names: Mauricio
+      orcid: "https://orcid.org/0009-0007-3344-6243"
+  year: 2026
+  month: 12
+  version: "1.1"
+  doi: "10.5281/zenodo.24880514"
+  url: "https://doi.org/10.5281/zenodo.24880514"
+  publisher:
+    name: Zenodo
+  notes: "Preprint, sin revisión por pares."
