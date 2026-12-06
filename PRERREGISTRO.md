@@ -62,3 +62,13 @@ antes de tocar cualquier texto y no se cambia la tesis por cuenta propia.
   Lo aviso aquí para que Mauricio decida (opción de redacción: «lo que se ve al publicar explica entre un tercio y menos
   de la mitad»). Los dos modelos y sus cifras ya están publicados en la Sección 7 (Tablas 8 y 9 y Objeciones).
 
+
+---
+
+## Adenda del 6 de diciembre de 2026 (v1.4.0 del sitio, v1.2 del artículo)
+
+No se reescribe nada de lo anterior. Al pasar el universo a 24,791 trabajos («hecho en México» sin el recorte por campo de OpenAlex) se repitió la misma prueba, con el mismo código y los mismos criterios, sobre los n = 11,842 artículos con gemelos (7,686 con resumen en OpenAlex; 5,796 en español, 1,832 en inglés, 58 en otro idioma; mediana de 123 palabras).
+
+- **Resultado.** Con 100 componentes y 5 pliegues, ΔR² = 0.008 [0.003, 0.013] (base 0.397, base + resumen 0.405). En los cortes temporales, 2009–2012 ΔR² = 0.001 [−0.012, 0.015].
+- **Criterio preregistrado (ΔR² < 0.05).** Se cumple igual: el resumen casi no agrega. Lo que cambió es que el intervalo del corte con 5 pliegues ya no toca el 0. Se reporta tal cual; no se modificó ningún criterio.
+- Las cifras anteriores (ΔR² = 0.006 [0.000, 0.011], n = 10,635) siguen siendo las de la versión 1.1.

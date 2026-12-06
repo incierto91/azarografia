@@ -196,7 +196,7 @@ if __name__=="__main__":
         t=norm(D["auth"][a][1]);return (t[0][:1]+" "+t[-1]) if t else str(a)
     R["desambiguacion"]={"perfiles_openalex_sin_fusionar":per(lambda a:a),"reglas_del_sitio":per(lambda a:D["pa"][a]),"agresiva_inicial_y_apellido":per(solo_nombre)}
     # otras fuentes (submuestras)
-    FA=json.load(open("../datos/fuentes_alternativas.json"));R["otras_fuentes"]={"semantic_scholar":FA.get("semantic_scholar"),"robustez_csn":FA.get("robustez_csn"),"robustez_concentracion":FA.get("robustez_concentracion"),"crossref":json.load(open("../datos/rigor.json")).get("crossref")}
+    FA=json.load(open("../datos/fuentes_alternativas.json"));R["otras_fuentes"]={"semantic_scholar":FA.get("semantic_scholar"),"robustez_csn":FA.get("robustez_csn"),"robustez_gemelos":FA.get("robustez_gemelos"),"robustez_concentracion":FA.get("robustez_concentracion"),"crossref":json.load(open("../datos/rigor.json")).get("crossref")}
     json.dump(R,open("../datos/robustez.json","w"),ensure_ascii=False,indent=1,default=float)
     m=R["modelo"];print({k:(round(v["beta"],3),round(v.get("LR_contra_completo",0),1)) for k,v in m.items()});print("nulo",R["nulo_barajado"]["beta_media"],R["nulo_barajado"]["beta_rango"])
     print({k:round(v["beta"],3) for k,v in R["ventanas"].items()},{k:round(v["beta"],3) for k,v in R["subcampos"].items()},round(R["sin_autocitas"]["modelo"]["beta"],3),AUTO)

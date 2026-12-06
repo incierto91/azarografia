@@ -1,4 +1,4 @@
-"""Figura 1 del artículo: distribución de citas y concentración. Lee ../datos/derivados/trabajos.csv (n = 21,763)."""
+"""Figura 1 del artículo: distribución de citas y concentración. Lee ../datos/derivados/trabajos.csv (n = 24,791 en la v1.2)."""
 import csv, os, numpy as np, matplotlib
 matplotlib.use("Agg"); import matplotlib.pyplot as plt
 AQUI = os.path.dirname(os.path.abspath(__file__))

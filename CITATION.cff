@@ -7,18 +7,18 @@ authors:
     given-names: Mauricio
     orcid: "https://orcid.org/0009-0007-3344-6243"
     email: montiel.caos@gmail.com
-version: "1.3.1"
-date-released: "2026-12-05"
+version: "1.4.0"
+date-released: "2026-12-06"
 url: "https://azarografia.com/"
 repository-code: "https://github.com/incierto91/azarografia"
 doi: "10.5281/zenodo.24880516"
 license: MIT
 keywords: [cienciometría, citas, azar, economía, México, OpenAlex, gemelos, cola pesada]
 abstract: >-
-  Mapa abierto de los 21,763 trabajos de economía con al menos un autor con afiliación en México según OpenAlex.
-  Lo que se ve al publicar explica un R² de 0.35 [0.34, 0.37] de log(1 + citas) (n = 10,635;
-  gemelos; OpenAlex). Entre trabajos iguales, la razón p90/p10 de citas tiene mediana 9.8 [9.6, 10.3]. El 1 % más citado
-  reúne 27.2 % de las citas [25.0, 29.4] (n = 21,763). La parte no explicada mezcla azar con factores que no se observan. Código MIT; datos
+  Mapa abierto de los 24,791 trabajos de economía hecha en México (revistas de economía, con al menos una afiliación en México y al menos una persona economista) según OpenAlex.
+  Lo que se ve al publicar explica un R² de 0.36 [0.34, 0.37] de log(1 + citas) (n = 11,842;
+  gemelos; OpenAlex). Entre trabajos iguales, la razón p90/p10 de citas tiene mediana 9.0 [8.8, 9.5]. El 1 % más citado
+  reúne 29.3 % de las citas [26.8, 31.9] (n = 24,791). La parte no explicada mezcla azar con factores que no se observan. Código MIT; datos
   derivados y textos CC BY 4.0; datos de origen OpenAlex (CC0).
 references:
   - type: database

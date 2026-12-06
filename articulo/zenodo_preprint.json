@@ -2,8 +2,8 @@
  "title": "Azarografía: cuánto de las citas de la economía de México se anticipa al publicar",
  "upload_type": "publication",
  "publication_type": "preprint",
- "publication_date": "2026-12-05",
- "version": "1.1",
+ "publication_date": "2026-12-06",
+ "version": "1.2",
  "language": "spa",
  "creators": [
   {
@@ -27,8 +27,8 @@
  ],
  "access_right": "open",
  "imprint_publisher": "Zenodo",
- "description": "<p>Medimos cuánto de las citas de un trabajo se anticipa con lo que se ve al publicarlo. El universo son 21,763 trabajos de economía con al menos un autor con afiliación en México, según OpenAlex. Comparamos cada artículo con sus «gemelos»: trabajos iguales en revista, año, número de autores y referencias.</p><p>Entre gemelos, el percentil 90 de citas es 9.8 veces el percentil 10 (mediana; IC 95&nbsp;% [9.6, 10.3]; n = 10,635). Lo visible explica un R&sup2; de 0.35 [0.34, 0.37] de log(1 + citas). El 1&nbsp;% más citado concentra 27.2&nbsp;% de las citas [25.0, 29.4] (n = 21,763). La parte no explicada mezcla azar con factores que no se observan; no los separamos. El código, los datos derivados y el preregistro son abiertos.</p>",
- "notes": "Preprint, 3 páginas. Sin revisión por pares. Análisis descriptivo, no causal. Fuente de datos: OpenAlex (CC0), descargado el 5 de diciembre de 2026.",
+ "description": "<p>Medimos cuánto de las citas de un trabajo se anticipa con lo que se ve al publicarlo. El universo son 24,791 trabajos de economía hecha en México (revistas de economía, con al menos una afiliación en México y al menos una persona economista), según OpenAlex. Comparamos cada artículo con sus «gemelos»: trabajos iguales en revista, año, número de autores y referencias.</p><p>Entre gemelos, el percentil 90 de citas es 9.0 veces el percentil 10 (mediana; IC 95&nbsp;% [8.8, 9.5]; n = 11,842). Lo visible explica un R&sup2; de 0.36 [0.34, 0.37] de log(1 + citas). El 1&nbsp;% más citado concentra 29.3&nbsp;% de las citas [26.8, 31.9] (n = 24,791). La parte no explicada mezcla azar con factores que no se observan; no los separamos. El código, los datos derivados y el preregistro son abiertos.</p>",
+ "notes": "Preprint, 4 páginas. Versión 1.2: el universo incluye 3,028 trabajos de revistas de economía que OpenAlex clasifica en otro campo; cambian las cifras (ver la sección «Cambios respecto de la versión 1.1»). Sin revisión por pares. Análisis descriptivo, no causal. Fuente de datos: OpenAlex (CC0), descargado el 5 y 6 de diciembre de 2026.",
  "related_identifiers": [
   {
    "identifier": "10.5281/zenodo.24880516",

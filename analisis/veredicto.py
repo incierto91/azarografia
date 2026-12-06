@@ -160,7 +160,7 @@ for k in range(5):
 TAB["personas"]={"n_con_veredicto":len(cubre),"cobertura":float(np.mean(cubre)) if cubre else None,"rho_entre_trabajos":RHO,"nivel_colas_por_pliegue":NIV,
   "nota":"Recalibración conformal fuera de muestra (5 pliegues de personas): el nivel de las colas se elige con las otras personas. Cobertura de los intervalos del 80% de la suma por persona (3 o más trabajos de 3 años o más). Cada trabajo usa su intervalo fuera de muestra."}
 cnt=collections.Counter(lab);cntp=collections.Counter(v["v"] for v in PER.values())
-R={"fecha":HOY.isoformat(),"metodo":{"centro":"media de log(1+citas) de los gemelos sin el propio trabajo (el modelo de R² 0.35), recalibrada con un ajuste lineal y efectos de época",
+R={"fecha":HOY.isoformat(),"metodo":{"centro":"media de log(1+citas) de los gemelos sin el propio trabajo (el modelo de R² de lo que se ve al publicar), recalibrada con un ajuste lineal y efectos de época",
    "intervalo":"cuantiles empíricos de los residuos en log(1+c) por subcampo, cuartil de revista y época (respaldos sucesivos: cuartil y año, cuartil y época amplia, cuartil, año, todo; mínimo %d trabajos), con niveles elegidos por grupo para que ~10%% quede por debajo y ~10%% por encima en enteros (conformal por grupo)"%MIN_G,
    "fuera_de_muestra":"cross-fitting de 5 pliegues: la recalibración, los residuos y los niveles se estiman sin el pliegue del trabajo",
    "persona":"suma observada de citas de trabajos con 3 años o más contra 4000 simulaciones de la suma; cópula gaussiana con correlación ρ=%.2f entre trabajos de la misma persona, estimada fuera de muestra"%RHO,

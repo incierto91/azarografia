@@ -16,7 +16,7 @@ python3 actualizar.py --seco           # arma y valida, pero no reemplaza sitio/
 Pasos (registro en `actualizacion.log`):
 
 1. Respaldo de `datos/`, `descarga/` y `sitio/` en `respaldos/<fecha>/`.
-2. Descarga completa del universo desde OpenAlex (≈110 llamadas), altas manuales, `construir.py` (aplica la capa de correcciones), citantes incrementales, metadatos de citantes (`citantes_meta.py`), histogramas mundiales para el percentil justo (años recientes cada mes; completo cada `hist_completo_cada_meses` = 6 meses).
+2. Descarga completa del universo desde OpenAlex (≈110 llamadas), altas manuales, `ampliar_hm.py` (v1.4.0: trabajos de revistas de economía clasificados en otro campo, escritos por economistas con afiliación MX; necesita el marco de autores `cobertura/amplio/datos/`, que no va en el repositorio; salida `descarga/u/hm_nuevos.json`; `AZAR_HM=0` lo ignora), `construir.py` (aplica la capa de correcciones), citantes incrementales, metadatos de citantes (`citantes_meta.py`), histogramas mundiales para el percentil justo (años recientes cada mes; completo cada `hist_completo_cada_meses` = 6 meses).
 3. Modelos: `series.py`, `modelo.py`, `modelo2.py`, `kernel_acumulado.py`, `gemelos.py`.
 4. Datos del sitio: `build_datos.py`, `personas.py`, `layout_fa2.py` (ForceAtlas2 con arranque tibio: antes se copia `datos/layout_fa2.json` a `datos/layout_fa2_prev.json`; usa `entorno/bin/python` porque necesita `fa2_modified`), `percentil_justo.py`, `dato_positivo.py`, `citan.py`, `rigor.py`, `csn_mx.py`, `colaboradores.py`, `ventaja.py`, `fuentes_alt.py`.
 5. Novedades del mes en `datos/meta.json`; arma `sitio_candidato/` (`armar_sitio.py`) y las imágenes OG/X (`og.py`).
@@ -222,7 +222,7 @@ Variantes:
   `analisis/capturas_3d.py --video` (capturas y MP4) y `notas/fps_3d.py` (fps en tiempo real; en la caja es GPU de software).
 
 ## 14. Imágenes para compartir: ego-red 3D en Cloudflare R2 (aprobado por Mauricio el 5 dic 2026; despliegue pendiente de su aprobación)
-- **Qué es.** Cada persona (22,181) tiene dos imágenes con su ego-red 3D renderizada con el mismo motor del sitio
+- **Qué es.** Cada persona (24,011) tiene dos imágenes con su ego-red 3D renderizada con el mismo motor del sitio
   (`R3.tarjeta` en `web/red3d.js`): sus trabajos en ámbar, coautores en verde agua, quién cita en marfil, el resto tenue; nombre,
   su dato (el mejor positivo verdadero, `hdText`), marca Azarografía y URL. `og/<id>.jpg` 1200×630 (Open Graph) y `og/x/<id>.jpg`
   1200×675 (X). JPEG 90, ~150 KB cada una (≈ 6.7 GB las 44,362; dentro de los 10 GB gratis de R2). El botón «Compartir mi resumen
@@ -290,7 +290,7 @@ Variantes:
 
 ## 17. Prueba del resumen, ataque de Taleb y auditoría adversaria (5 dic 2026)
 - `descarga/resumenes.py` → `descarga/fuentes/resumenes.json` (abstract_inverted_index de OpenAlex reconstruido; reanudable;
-  ~7 min). 16,411 de 21,763 trabajos traen resumen.
+  ~7 min). sin recalcular tras la v1.4.0 (24,791 trabajos; ver `datos/resumenes`).
 - `analisis/resumen_r2.py` → `datos/resumen_r2.json` (preregistro en REPORTE_FINAL §6). Ridge en numpy con λ por validación
   interna; TF-IDF + SVD (scipy) ajustados solo con el pliegue de entrenamiento. ~1 min.
 - `analisis/taleb.py` → `datos/taleb.json`: Spearman², regresión cuantílica (pseudo-R² de Koenker y Machado en p50 y p90),
@@ -374,7 +374,7 @@ en ventanas; seguir, avisos y veredicto solo en las fichas, plegados. `analisis/
 - Versionado semántico del proyecto (sitio + código): MAYOR = cambia la tesis o hay dominio nuevo; MENOR = función o resultado nuevo visible; PARCHE = correcciones y ajustes. Vigente: archivo `VERSION` (= `config.json` «version» = última versión de `CHANGELOG.md`; `validar.py` lo exige).
 - `CHANGELOG.md` (Keep a Changelog, en español) se escribe a mano. `actualizar.py` solo agrega una línea por actualización de datos bajo «[Sin publicar] → Cambiado».
 - Para publicar una versión: pasar el contenido de «Sin publicar» a «## [X.Y.Z] - AAAA-MM-DD», subir `VERSION`, `config.json`, `CITATION.cff` (versión del software) y `.zenodo.json`; desplegar; `git commit -m "vX.Y.Z"`, `git tag -a vX.Y.Z`, push de main y del tag. /cambios se genera de `CHANGELOG.md` (estaticos.py) y el pie enlaza a ella.
-- El artículo tiene su propia versión (Zenodo, hoy v1.1): anotarla en el changelog cuando cambie.
+- El artículo tiene su propia versión (Zenodo, hoy v1.1; la v1.2 está preparada, sin subir): anotarla en el changelog cuando cambie.
 
 ## Otras obras de cada persona (fuera del mapa) · `analisis/otras_obras.py`
 

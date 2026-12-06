@@ -1,5 +1,10 @@
 [
  {
+  "version": "1.4.0",
+  "fecha": "2026-12-06",
+  "cambios": "El mapa suma 3,028 trabajos de revistas de economía que OpenAlex clasificaba en otros campos, escritos por economistas con afiliación en México: 24,791 trabajos y 24,011 personas. Cambian las cifras: razón p90/p10 9.0× (antes 9.8×), lo visible explica 36 % (antes 35 %), el 1 % más citado reúne 29.3 % (antes 27.2 %). Las otras obras de cada persona se actualizan. La regla del impacto aleatorio deja de cumplir el criterio fijado de antemano con el universo ampliado: se retira de las afirmaciones y de los perfiles, y la sección de métodos explica por qué."
+ },
+ {
   "version": "1.3.1",
   "fecha": "2026-12-05",
   "cambios": "Las otras obras de cada persona llegan a 20,717 personas y 903,733 obras, y también aparecen en las páginas estáticas. Ninguna cifra, veredicto ni calibración cambia."

@@ -4,6 +4,7 @@ No toca ninguna cifra: el mapa, los gemelos, el veredicto y la calibración sigu
   python3 analisis/otras_obras.py bajar [--presupuesto N] [--reserva R]   baja lotes de OpenAlex (API pública, sin clave) hasta gastar N créditos;
                                                                          reanuda donde se quedó (datos/otras_obras/lotes/ + estado.json)
   python3 analisis/otras_obras.py sembrar-muestra                        reaprovecha, sin gastar créditos, los lotes ya bajados por el estudio de cobertura (solo lectura)
+  python3 analisis/otras_obras.py sembrar-censo                          v1.4.0: siembra, sin créditos, a quienes están en el marco del censo (cobertura/amplio/)
   python3 analisis/otras_obras.py estado                                 cuántas personas están hechas y cuántas faltan
   python3 analisis/otras_obras.py armar [carpeta_sitio]                  arma los archivos estáticos que usa el sitio (datos/otras/NNN.json)
 
@@ -133,6 +134,26 @@ def sembrar_muestra():
         if not ids or any(i in E["hechos"] for i in ids): continue
         guardar_lote(ids,W[p["k"]]);E["hechos"]=sorted(set(E["hechos"])|set(ids));E["sembrados"]=sorted(set(E.get("sembrados",[]))|set(ids));nuevos+=len(ids)
     guardar_estado(E);print("perfiles sembrados:",nuevos)
+def sembrar_censo():
+    """v1.4.0: reaprovecha, sin gastar créditos, las obras de los 31,932 autores del marco que bajó el censo (cobertura/amplio/datos/trabajos_muestra.jsonl.gz, solo lectura)
+    para las personas que aún no tenían «otras obras». Solo siembra perfiles que están en el marco; el resto se baja con `bajar`."""
+    D=cargar_sitio();TODOS={a[0] for a in D["auth"]};E=leer_estado();hechos=set(E["hechos"])
+    marco=json.load(open(os.path.join(B,"cobertura","amplio","datos","marco.json")))
+    need={i for k in range(len(D["P"])) for i in ids_persona(D,k) if i not in hechos and i in marco}
+    print("perfiles por sembrar (en el marco):",len(need),flush=True)
+    W=collections.defaultdict(dict)
+    for l in gzip.open(os.path.join(B,"cobertura","amplio","datos","trabajos_muestra.jsonl.gz"),"rt"):
+        w=json.loads(l)
+        au=[a for a in w.get("_autores_muestra",[]) if a in need]
+        if not au or not str(w["id"]).startswith("https://openalex.org/W"): continue
+        c=compacta(w,TODOS)
+        for a in au: W[a][w["id"]]=c
+    ids=sorted(need);n=0
+    for k in range(0,len(ids),LOTE):
+        ch=ids[k:k+LOTE];obras={}
+        for a in ch: obras.update(W.get(a,{}))
+        guardar_lote(ch,obras);n+=len(ch)
+    E["hechos"]=sorted(hechos|need);E["sembrados_censo"]=sorted(set(E.get("sembrados_censo",[]))|need);guardar_estado(E);print("perfiles sembrados desde el censo:",n)
 def estado():
     D=cargar_sitio();E=leer_estado();hechos=set(E["hechos"]);MAPID,MAPDOI,MAPTIT,mx=universo()
     hp=sum(all(i in hechos for i in ids_persona(D,k)) for k in range(len(D["P"])))
@@ -184,5 +205,6 @@ if __name__=="__main__":
         return int(a[a.index(n)+1]) if n in a else dflt
     if a[0]=="bajar": bajar(arg("--presupuesto",100),arg("--reserva",40))
     elif a[0]=="sembrar-muestra": sembrar_muestra()
+    elif a[0]=="sembrar-censo": sembrar_censo()
     elif a[0]=="armar": armar(a[1] if len(a)>1 else None)
     else: estado()

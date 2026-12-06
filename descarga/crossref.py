@@ -24,3 +24,16 @@ for w in S:
     time.sleep(0.25)
 json.dump(out,open("../datos/crossref_muestra.json","w"))
 print("FIN",flush=True)
+# resumen de calidad para el sitio (Tabla 2): razón OpenAlex/Crossref y Spearman, por banda de citas y época
+import numpy as np
+from scipy import stats
+ok_=[x for x in out if isinstance(x["cr"],int)]
+def _b(g,dif=False):
+    d={"n":len(g),"oa":sum(x["oa"] for x in g),"cr":sum(x["cr"] for x in g)}
+    if dif: d["mediana_dif"]=float(np.median([x["oa"]-x["cr"] for x in g])) if g else 0.0
+    return d
+Q={"n":len(out),"con_crossref":len(ok_),"razon_total":sum(x["oa"] for x in ok_)/max(1,sum(x["cr"] for x in ok_)),
+   "spearman":float(stats.spearmanr([x["oa"] for x in ok_],[x["cr"] for x in ok_])[0]),"bandas":{}}
+for k in ["0","1-4","5-19","20-99","100+"]: Q["bandas"][k]=_b([x for x in ok_ if x["banda"]==k],True)
+for k in ["<2000","2000-09","2010-17","2018+"]: Q["bandas"][k]=_b([x for x in ok_ if x["era"]==k])
+json.dump(Q,open("../datos/calidad_crossref.json","w"),indent=1,ensure_ascii=False)

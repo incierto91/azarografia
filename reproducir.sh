@@ -4,7 +4,7 @@
 set -euo pipefail
 B="$(cd "$(dirname "$0")" && pwd)"; cd "$B"; PY="${PY:-python3}"; QUE="${1:-todo}"
 descargar(){ cd descarga
-  for s in universo.py recuperar.py construir.py autores.py instituciones.py citantes.py citantes_meta.py citantes_fechas.py \
+  for s in universo.py recuperar.py ampliar_hm.py construir.py fuentes_hm.py autores.py instituciones.py citantes.py citantes_meta.py citantes_fechas.py \
            percentil_justo_n.py percentil_justo_hist.py percentiles.py resumenes.py crossref.py; do echo "→ descarga/$s"; $PY "$s"; done; cd "$B"; }
 cifras(){ $PY reproducir.py; }            # sale con 1 si alguna cifra queda fuera de tolerancia
 sitio(){ cd analisis; $PY armar_sitio.py; $PY og.py ../sitio; $PY estaticos.py ../sitio

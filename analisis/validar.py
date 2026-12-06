@@ -140,13 +140,17 @@ else: ok(False,"falta datos/resumen_r2.json (prueba del resumen preregistrada)")
 # ---------- veredicto: calibración fuera de muestra 78–82 % (global, subcampo, año, cuartil, personas) ----------
 vp=os.path.join(B,"datos","veredicto.json")
 if os.path.exists(vp):
-    VC=json.load(open(vp))["calibracion"];fuera=[]
+    VC=json.load(open(vp))["calibracion"];fuera=[];ruido=[]
     if not 0.78<=VC["global"]["cobertura"]<=0.82: fuera.append(("global",round(VC["global"]["cobertura"],3)))
     for g in ("por_subcampo","por_anio","por_cuartil"):
         for k,v in VC[g].items():
-            if v["n"]>=200 and not 0.78<=v["cobertura"]<=0.82: fuera.append((g+":"+k,round(v["cobertura"],3)))
+            if v["n"]>=200 and not 0.78<=v["cobertura"]<=0.82:
+                if g=="por_subcampo" and abs(v["cobertura"]-0.8)<=2*(0.16/v["n"])**0.5: ruido.append((g+":"+k,round(v["cobertura"],3),v["n"]))   # v1.4.0: celda de subcampo dentro de 2 errores estándar; el sitio la declara en /metodos
+                else: fuera.append((g+":"+k,round(v["cobertura"],3)))
     if not 0.78<=VC["personas"]["cobertura"]<=0.82: fuera.append(("personas",round(VC["personas"]["cobertura"],3)))
-    R["veredicto_cobertura"]={"global":round(VC["global"]["cobertura"],3),"personas":round(VC["personas"]["cobertura"],3),"celdas_fuera":fuera}
+    R["veredicto_cobertura"]={"global":round(VC["global"]["cobertura"],3),"personas":round(VC["personas"]["cobertura"],3),"celdas_fuera":fuera,"celdas_subcampo_en_ruido":ruido}
+    if ruido:
+        mp=os.path.join(S,"metodos","index.html");ok(os.path.exists(mp) and "error de muestreo" in open(mp,encoding="utf-8").read(),f"celdas de subcampo fuera de 78–82 % ({ruido}) sin la nota de /metodos")
     ok(not fuera,f"veredicto mal calibrado (debe estar en 78–82 %): {fuera}. Recalibra (veredicto.py) o advierte en /metodos")
     ok(os.path.exists(os.path.join(S,"datos","veredicto.json")),"el sitio no lleva datos/veredicto.json")
 else: ok(False,"falta datos/veredicto.json (veredicto por trabajo y por persona)")
@@ -216,7 +220,9 @@ def sinjs(h):
 tes=json.load(open(os.path.join(S,"datos","resumen.json"))) if os.path.exists(os.path.join(S,"datos","resumen.json")) else {}
 ok(bool(tes),"falta datos/resumen.json")
 fl=[]
-for pag,need in [("index.html",["65%","9.8","27%","OpenAlex"]),(os.path.join("metodos","index.html"),["9.8","65%","OpenAlex"]),(os.path.join("pulso","index.html"),["OpenAlex"])]:
+_g=D["rigor"]["gemelos"];_c=D["rigor"]["concentracion_mx"]["valor"]
+_NE=f'{round(100*_g["no_explicada"])}%';_RZ=f'{_g["razon_p90_p10_mediana"]:.1f}';_T1=f'{round(100*_c["top1"])}%'   # cifras vigentes (datos/rigor.json), no fijas en el código
+for pag,need in [("index.html",[_NE,_RZ,_T1,"OpenAlex"]),(os.path.join("metodos","index.html"),[_RZ,_NE,"OpenAlex"]),(os.path.join("pulso","index.html"),["OpenAlex"])]:
     fp=os.path.join(S,pag)
     if not os.path.exists(fp): fl.append(pag+": no existe");continue
     t=sinjs(open(fp).read())[:1500]
@@ -230,7 +236,7 @@ R["sin_js"]=fl;ok(not fl,f"un agente sin JS no ve la tesis y las cifras al inici
 for f_ in ["llms.txt","llms-full.txt","robots.txt","sitemap.xml","index.md","metodos.md",os.path.join("datos","trabajos.csv"),os.path.join("datos","autores.csv"),os.path.join("datos","diccionario.md")]:
     ok(os.path.exists(os.path.join(S,f_)),f"falta {f_}")
 if os.path.exists(os.path.join(S,"llms.txt")):
-    L=open(os.path.join(S,"llms.txt")).read();ok(L.startswith("# ") and "> " in L[:600] and "65%" in L[:900] or "0.35" in L[:900],"llms.txt no abre con título, tesis y cifras")
+    L=open(os.path.join(S,"llms.txt")).read();ok(L.startswith("# ") and "> " in L[:600] and _NE in L[:900] or f'{_g["R2"]:.2f}' in L[:900],"llms.txt no abre con título, tesis y cifras")
     ok(CFG.get("contacto","@") in L,"llms.txt sin contacto")
 if os.path.exists(os.path.join(S,"robots.txt")):
     rb=open(os.path.join(S,"robots.txt")).read();falt_b=[b for b in ["GPTBot","ClaudeBot","PerplexityBot","Google-Extended","OAI-SearchBot"] if b not in rb]

@@ -15,58 +15,63 @@
 
 \title{\bfseries Azarografía: cuánto de las citas de la economía de México se anticipa al publicar}
 \author{Mauricio Montiel\\{\small ORCID \href{https://orcid.org/0009-0007-3344-6243}{0009-0007-3344-6243}}}
-\date{Versión 1.1 · 5 de diciembre de 2026}
+\date{Versión 1.2 · 6 de diciembre de 2026}
 
 \begin{document}\maketitle\vspace{-1.2em}
 \begin{abstract}\noindent
-Medimos cuánto de las citas de un trabajo se anticipa con lo que se ve al publicarlo. El universo son 21,763 trabajos de economía con al menos un autor con afiliación en México, según OpenAlex. Comparamos cada artículo con sus «gemelos»: trabajos iguales en revista, año, número de autores y referencias. Entre gemelos, el percentil 90 de citas es 9.8 veces el percentil 10 (mediana; IC 95\,\% [9.6, 10.3]; n\,=\,10,635). Lo visible explica un R$^2$ de 0.35 [0.34, 0.37] de log(1\,+\,citas). El 1\,\% más citado concentra 27.2\,\% de las citas [25.0, 29.4]. La parte no explicada mezcla azar con factores que no se observan; no los separamos. El código, los datos derivados y el preregistro son abiertos.
+Medimos cuánto de las citas de un trabajo se anticipa con lo que se ve al publicarlo. El universo son 24,791 trabajos de economía con al menos un autor con afiliación en México, según OpenAlex. Comparamos cada artículo con sus «gemelos»: trabajos iguales en revista, año, número de autores y referencias. Entre gemelos, el percentil 90 de citas es 9.0 veces el percentil 10 (mediana; IC 95\,\% [8.8, 9.5]; n\,=\,11,842). Lo visible explica un R$^2$ de 0.36 [0.34, 0.37] de log(1\,+\,citas). El 1\,\% más citado concentra 29.3\,\% de las citas [26.8, 31.9] (n\,=\,24,791). La parte no explicada mezcla azar con factores que no se observan; no los separamos. El código, los datos derivados y el preregistro son abiertos.
 \end{abstract}
 
 \section{Pregunta}
 Dos artículos iguales en lo que se ve al publicar pueden tener destinos muy distintos. ¿Qué tan distintos? ¿Qué parte de las citas se anticipa con revista, año, autores y referencias?
 
 \section{Datos}
-Usamos OpenAlex \cite{priem2022}, descargado el 5 de diciembre de 2026. El universo reúne los trabajos del campo \emph{Economía, Econometría y Finanzas} con al menos una afiliación en México, más trabajos recuperados de revistas mexicanas, ya deduplicados (n\,=\,21,763; 172,509 citas). La variable es \texttt{cited\_by\_count}. El análisis de gemelos usa los artículos publicados hasta 2016, con al menos 10 años de edad y al menos 10 gemelos (n\,=\,10,635 de 11,645; los 1,010 restantes no tienen gemelos y su mediana de citas es igual, 1).
+Usamos OpenAlex \cite{priem2022}, descargado el 5 y 6 de diciembre de 2026. El universo reúne tres grupos de trabajos con al menos una afiliación en México, ya deduplicados (n\,=\,24,791; 208,154 citas): (i) los del campo \emph{Economía, Econometría y Finanzas} (20,164) y (ii) los recuperados de revistas mexicanas sin afiliación etiquetada (1,599), que son los 21,763 de la versión 1.1; y (iii) 3,028 trabajos añadidos en esta versión, publicados en revistas de economía pero que OpenAlex clasifica en otro campo (sobre todo ciencias sociales, administración y ciencias de la decisión), escritos por al menos una persona economista (definición abajo). La variable es \texttt{cited\_by\_count}. El análisis de gemelos usa los artículos publicados hasta 2016, con al menos 10 años de edad y al menos 10 gemelos (n\,=\,11,842 de 13,234; los 1,392 restantes no tienen gemelos y su mediana de citas es igual, 1). Los trabajos añadidos se descargaron el 6 de diciembre de 2026; el resto, el 5.
 
 \section{Método}
+\textbf{Trabajos añadidos.} Una \emph{revista de economía} es una revista donde al menos 50\,\% de sus trabajos están en temas del campo Economía de OpenAlex. Una persona es \emph{economista} si tiene al menos 2 trabajos elegibles (artículo, reseña, libro, capítulo, preprint, tesis, reporte o ponencia; sin paratextos, retractados ni títulos editoriales) y al menos 50\,\% de ellos están en el campo Economía o en una revista de economía. De las 31,932 personas de OpenAlex con una afiliación en México y temas de Economía, 5,802 cumplen la definición. Se añade todo trabajo elegible de una revista de economía, con al menos una afiliación en México, escrito por al menos una de esas personas y que no estuviera ya en el universo. Los perfiles partidos de una persona se reúnen solo con ORCID (7 de los trabajos añadidos llegaron así).
+
 \textbf{Gemelos.} Cada trabajo queda en el nivel más estricto donde tiene al menos 10 gemelos. El nivel A exige misma revista, año, número de autores (1, 2, 3, 4+) y rango de referencias (0, 1--9, 10--24, 25--49, 50+). Los niveles B a E relajan esas condiciones (bienio o trienio, cuartil de revista, subcampo, idioma, tipo de documento).
 
 \textbf{Razón p90/p10.} Para cada trabajo, el cociente entre el percentil 90 y el percentil 10 de las citas de sus gemelos (el percentil 10 se fija en 1 como mínimo). Reportamos la mediana entre trabajos.
 
 \textbf{R$^2$.} Regresión de log(1\,+\,citas) sobre el promedio de log(1\,+\,citas) de los gemelos, sin incluir al propio trabajo, con recalibración lineal.
 
-\textbf{Concentración.} Proporción de las citas totales que reúne el 1\,\% de trabajos más citado (218 trabajos).
+\textbf{Concentración.} Proporción de las citas totales que reúne el 1\,\% de trabajos más citado (248 trabajos).
 
 \textbf{Incertidumbre.} Bootstrap no paramétrico sobre trabajos (1,000 réplicas; percentiles 2.5 y 97.5), semillas fijas. Todo se reproduce con \texttt{make reproducir}.
 
 \section{Resultados}
-\textbf{1. Entre gemelos hay mucha dispersión.} La razón p90/p10 tiene mediana 9.8 [9.6, 10.3] (n\,=\,10,635; OpenAlex). En el trabajo típico, el gemelo del percentil 90 tiene casi diez veces las citas del gemelo del percentil 10.
+\textbf{1. Entre gemelos hay mucha dispersión.} La razón p90/p10 tiene mediana 9.0 [8.8, 9.5] (n\,=\,11,842; OpenAlex). En el trabajo típico, el gemelo del percentil 90 tiene nueve veces las citas del gemelo del percentil 10.
 
-\textbf{2. Lo visible explica un tercio.} R$^2$\,=\,0.35 [0.34, 0.37] (n\,=\,10,635; OpenAlex; escala log(1\,+\,citas)). La fracción no explicada es 0.65 [0.63, 0.66]. Con 24 definiciones alternativas de gemelos, el R$^2$ va de 0.03 a 0.43, con mediana 0.32 (n entre 115 y 11,187 según la definición); ninguna llega a 0.5.
+\textbf{2. Lo visible explica un tercio.} R$^2$\,=\,0.36 [0.34, 0.37] (n\,=\,11,842; OpenAlex; escala log(1\,+\,citas)). La fracción no explicada es 0.64 [0.63, 0.66]. Con 24 definiciones alternativas de gemelos, el R$^2$ va de 0.00 a 0.44, con mediana 0.31 (n entre 117 y 12,540 según la definición; los valores más bajos corresponden a las definiciones con menos trabajos); ninguna llega a 0.5.
 
-\textbf{3. Pocos trabajos reúnen muchas citas.} El 1\,\% más citado tiene 27.2\,\% de las citas [25.0, 29.4] (n\,=\,21,763; OpenAlex); el 10\,\% más citado, 69.5\,\% [68.2, 70.8]. El 40.0\,\% [39.4, 40.7] no tiene citas. La cola es pesada (figura~\ref{fig:cola}). Un ajuste de cola según \cite{clauset2009} da $\alpha$\,=\,2.61 [2.36, 2.90] desde 66 citas (433 trabajos en la cola; bondad de ajuste $p$\,=\,0.17). No afirmamos una forma funcional: la lognormal no se distingue del ajuste de cola ($p$\,=\,0.14) y el ajuste con corte exponencial es mejor ($p$\,=\,0.007).
+\textbf{3. Pocos trabajos reúnen muchas citas.} El 1\,\% más citado tiene 29.3\,\% de las citas [26.8, 31.9] (n\,=\,24,791; OpenAlex); el 10\,\% más citado, 70.8\,\% [69.3, 72.2]. El 39.6\,\% [39.1, 40.2] no tiene citas. La cola es pesada (figura~\ref{fig:cola}). Un ajuste de cola según \cite{clauset2009} da $\alpha$\,=\,2.48 [2.31, 2.72] desde 55 citas (680 trabajos en la cola; bondad de ajuste $p$\,=\,0.045, es decir, el ajuste de cola simple se rechaza al 5\,\%). No afirmamos una forma funcional: la lognormal no se distingue del ajuste de cola ($p$\,=\,0.10) y el ajuste con corte exponencial es mejor ($p$\,=\,0.003).
 
 
 \begin{table}[h]\centering\small\renewcommand{\arraystretch}{1.15}
 \begin{tabular}{@{}p{6.6cm}rcr@{}}\toprule
 Cifra & Valor & IC 95\,\% & n\\\midrule
-Razón p90/p10 entre gemelos (mediana) & 9.8 & [9.6, 10.3] & 10,635\\
-R$^2$ de lo visible, log(1\,+\,citas) & 0.35 & [0.34, 0.37] & 10,635\\
-Citas del 1\,\% más citado & 27.2\,\% & [25.0, 29.4] & 21,763\\\bottomrule
+Razón p90/p10 entre gemelos (mediana) & 9.0 & [8.8, 9.5] & 11,842\\
+R$^2$ de lo visible, log(1\,+\,citas) & 0.36 & [0.34, 0.37] & 11,842\\
+Citas del 1\,\% más citado & 29.3\,\% & [26.8, 31.9] & 24,791\\\bottomrule
 \end{tabular}
-\caption{Tres resultados. Fuente: OpenAlex, 5 de diciembre de 2026. Método: gemelos y bootstrap de 1,000 réplicas (sección 3).}
+\caption{Tres resultados. Fuente: OpenAlex, 5 y 6 de diciembre de 2026. Método: gemelos y bootstrap de 1,000 réplicas (sección 3).}
 \end{table}
 
 \begin{figure}[h]\centering
 \includegraphics[width=.96\textwidth]{figura1.pdf}
-\caption{Citas de los 21,763 trabajos (OpenAlex, 5 dic 2026). (a) Proporción de trabajos con al menos $x$ citas, escala log--log. (b) Citas acumuladas contra proporción de trabajos ordenados de más a menos citados.}\label{fig:cola}
+\caption{Citas de los 24,791 trabajos (OpenAlex, 5 y 6 dic 2026). (a) Proporción de trabajos con al menos $x$ citas, escala log--log. (b) Citas acumuladas contra proporción de trabajos ordenados de más a menos citados.}\label{fig:cola}
 \end{figure}
 
+\section{Cambios respecto de la versión 1.1}
+La versión 1.1 solo incluía trabajos que OpenAlex clasifica en el campo Economía (más los recuperados de revistas mexicanas) y dejaba fuera trabajos de revistas de economía archivados en otros campos. Al validar el mapa con la obra de un investigador de la disciplina faltaban artículos de revistas como \emph{Ensayos. Revista de Economía} o \emph{Problemas del Desarrollo}. La versión 1.2 los añade (3,028 trabajos; $+$13.9\,\%) con la regla de la sección 3, sin cambiar el método. Las cifras cambian así (versión 1.1 $\rightarrow$ 1.2): trabajos 21,763 $\rightarrow$ 24,791; razón p90/p10 9.8 [9.6, 10.3] $\rightarrow$ 9.0 [8.8, 9.5]; R$^2$ 0.35 [0.34, 0.37] $\rightarrow$ 0.36 [0.34, 0.37]; 1\,\% más citado 27.2\,\% [25.0, 29.4] $\rightarrow$ 29.3\,\% [26.8, 31.9]; bondad de ajuste de la cola $p$ 0.17 $\rightarrow$ 0.045. La lectura general no cambia: lo visible explica cerca de un tercio y el resto queda sin explicar. El detalle está en \texttt{CHANGELOG.md}.
+
 \section{Limitaciones}
-El R$^2$ de gemelos es una medida conservadora de lo anticipable: un modelo lineal regularizado con las mismas variables visibles llega a 0.48 en validación de 5 pliegues (n\,=\,10,635; sin intervalo calculado) y a 0.41 en validación temporal (n\,=\,5,343), todavía por debajo de 0.5. Agregar el texto del resumen no mejora: $\Delta$R$^2$\,=\,0.006 [0.000, 0.011] (n\,=\,6,923, preregistrado). El resultado depende de OpenAlex: el R$^2$ va de 0.19 (artículos sin DOI, n\,=\,5,681) a 0.36 (afiliación mexicana directa, n\,=\,9,597). El cuartil de la revista usa su impacto actual, información posterior a la publicación. Los gemelos son parecidos, no idénticos. La parte no explicada incluye azar, pero también calidad, tema, redes y difusión que no están en los metadatos; no los separamos, y el análisis es descriptivo, no causal. Los resultados valen para una disciplina y un país, a la fecha de descarga. Las pruebas adversarias están en \texttt{AUDITORIA.md}.
+El R$^2$ de gemelos es una medida conservadora de lo anticipable: un modelo lineal regularizado con las mismas variables visibles llega a 0.47 en validación de 5 pliegues (n\,=\,11,842; sin intervalo calculado) y a 0.40 en validación temporal (n\,=\,6,021), todavía por debajo de 0.5. Agregar el texto del resumen casi no mejora: $\Delta$R$^2$\,=\,0.008 [0.003, 0.013] (n\,=\,7,686, preregistrado; el criterio fijado de antemano era $\Delta$R$^2<0.05$). El resultado depende de OpenAlex: el R$^2$ va de 0.21 (artículos sin DOI, n\,=\,6,354) a 0.36 (afiliación mexicana directa, n\,=\,9,629). El cuartil de la revista usa su impacto actual, información posterior a la publicación. Los gemelos son parecidos, no idénticos. La parte no explicada incluye azar, pero también calidad, tema, redes y difusión que no están en los metadatos; no los separamos, y el análisis es descriptivo, no causal. Los resultados valen para una disciplina y un país, a la fecha de descarga; las obras de una persona sin afiliación en México quedan fuera del alcance de este universo. Las pruebas adversarias están en \texttt{AUDITORIA.md}.
 
 \section{Disponibilidad}
-Sitio: \url{https://azarografia.com/economia/}. Código (MIT) y datos derivados (CC BY 4.0): \url{https://github.com/incierto91/azarografia}. Datos de origen: OpenAlex (CC0). Depósito en Zenodo: artículo, doi:10.5281/zenodo.24880514; código y datos, doi:10.5281/zenodo.24880516. El preregistro de la prueba del resumen (5 de diciembre de 2026, 15:50, hora de Ciudad de México) está en \texttt{PRERREGISTRO.md}.
+Sitio: \url{https://azarografia.com/economia/}. Código (MIT) y datos derivados (CC BY 4.0): \url{https://github.com/incierto91/azarografia}. Datos de origen: OpenAlex (CC0). Depósito en Zenodo: versión 1.1 del artículo, doi:10.5281/zenodo.24880514; código y datos de esa versión, doi:10.5281/zenodo.24880516. Esta versión tiene su propio registro en el mismo depósito. El preregistro de la prueba del resumen (5 de diciembre de 2026, 15:50, hora de Ciudad de México) está en \texttt{PRERREGISTRO.md}.
 
 \begin{thebibliography}{9}\small
 \bibitem{priem2022} Priem, J., Piwowar, H. y Orr, R. (2022). OpenAlex: a fully-open index of scholarly works, authors, venues, institutions, and concepts. \emph{arXiv}:2205.01833.

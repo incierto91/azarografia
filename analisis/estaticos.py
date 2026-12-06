@@ -15,10 +15,10 @@ E=lambda s:html.escape(str(s),quote=True)
 F=lambda n:f"{int(round(n)):,}"
 pc=lambda x,d=0:(f"{100*x:.{d}f}".replace(".",".")+"%")
 N=len(D["nodes"]);NP=len(D["P"]);ORCID_AUT="0009-0007-3344-6243";REPO=M.get("repo") or "https://github.com/incierto91/azarografia"
-R2=G["R2"];R2i=G["R2_IC95"];NE=G["no_explicada"];p9=G["razon_p90_p10_mediana"];p9i=G["razon_p90_p10_mediana_IC95"];T1=CM["valor"]["top1"];T1i=CM["IC95"]["top1"]
+R2=G["R2"];R2i=G["R2_IC95"];NE=G["no_explicada"];NES2=pc(json.load(open(os.path.join(B,"datos","fuentes_alternativas.json")))["robustez_gemelos"]["s2"]["frac_no_explicada"]);p9=G["razon_p90_p10_mediana"];p9i=G["razon_p90_p10_mediana_IC95"];T1=CM["valor"]["top1"];T1i=CM["IC95"]["top1"]
 TESIS="Cuando sale un artículo de economía en México ya sabes el tema, la revista y quién lo firma. Con eso cualquiera se siente capaz de adivinar cuánto lo van a citar. No puede: atina a un tercio. Los otros dos tercios llegan sin avisar."
 CIFRAS=[f"{p9:.1f}×: entre gemelos (trabajos iguales en lo que se ve al publicar), el del percentil 90 tiene {p9:.1f} veces las citas del percentil 10 (mediana; IC95 {p9i[0]:.1f}–{p9i[1]:.1f}; n = {F(G['n'])} artículos con 10 años o más; OpenAlex).",
- f"{pc(R2)} explicado / {pc(NE)} sin explicar: varianza de log(1 + citas) explicada por la media de los gemelos (IC95 {pc(R2i[0])}–{pc(R2i[1])}; n = {F(G["n"])}; cada trabajo comparado sin incluirse; OpenAlex; con Semantic Scholar sin explicar = 65%).",
+ f"{pc(R2)} explicado / {pc(NE)} sin explicar: varianza de log(1 + citas) explicada por la media de los gemelos (IC95 {pc(R2i[0])}–{pc(R2i[1])}; n = {F(G["n"])}; cada trabajo comparado sin incluirse; OpenAlex; con Semantic Scholar sin explicar = {NES2}).",
  f"{pc(T1)}: parte de todas las citas que recibe el 1% de trabajos más citados (IC95 {pc(T1i[0])}–{pc(T1i[1])}; n = {F(CM['n'])} trabajos; OpenAlex)."]
 LIMITES=["Cobertura: OpenAlex no indexa todo (menos revistas en español, libros y capítulos); el mapa es el más completo con datos abiertos, no un censo.",
  "Sin causalidad: el sitio describe cuánto de las citas se puede anticipar al publicar; no explica por qué un trabajo es citado. Las explicaciones a posteriori las dejamos a otros.",
@@ -59,7 +59,7 @@ def cabeza(s,canon,desc=None):
 def portada_estatica():
     return ('<section class="portada"><p class="tesisG">Cuando sale un artículo de economía en México ya sabes el tema, la revista y quién lo firma. Con eso cualquiera se siente capaz de adivinar cuánto lo van a citar. No puede: atina a un tercio. Los otros dos tercios llegan sin avisar.</p><ul class="cifras">'
      f'<li><b>{p9:.1f}×</b><span class="l">Mismo tema, misma revista, mismo año, autores parecidos. A los de arriba les va {round(p9)} veces mejor que a los de abajo. Misma receta, otro planeta.</span><span class="f">el 10% de arriba contra el 10% de abajo entre casi gemelos · {p9:.1f}× (rango probable {p9i[0]:.1f} a {p9i[1]:.1f}) · {F(G["n"])} artículos · OpenAlex</span></li>'
-     f'<li><b>{pc(NE)}</b><span class="l">El {pc(NE)} de lo que le pasa a un artículo no estaba escrito en ningún lado el día que salió. Después siempre aparece alguien que lo explica.</span><span class="f">lo visible al publicar explica {pc(R2)} (rango {pc(R2i[0])} a {pc(R2i[1])}) · {F(G["n"])} artículos · OpenAlex · con datos de Semantic Scholar sale casi igual (65%)</span></li>'
+     f'<li><b>{pc(NE)}</b><span class="l">El {pc(NE)} de lo que le pasa a un artículo no estaba escrito en ningún lado el día que salió. Después siempre aparece alguien que lo explica.</span><span class="f">lo visible al publicar explica {pc(R2)} (rango {pc(R2i[0])} a {pc(R2i[1])}) · {F(G["n"])} artículos · OpenAlex · con datos de Semantic Scholar sale casi igual ({NES2})</span></li>'
      f'<li><b>{pc(T1)}</b><span class="l">1 de cada 100 trabajos se lleva más de la cuarta parte de todas las citas. Aquí el promedio no describe a nadie.</span><span class="f">{100*T1:.1f}% · {F(CM["n"])} trabajos · OpenAlex</span></li></ul>'
      f'<p class="cobertura">El mapa más completo con datos abiertos de la economía de México: {F(N)} trabajos y {F(NP)} personas.</p></section>')
 def pie_estatico(raiz):
@@ -143,7 +143,7 @@ def otras_estatico(aid):
     r=_OT[k].get(aid)
     if not r or not r.get("n"): return ""
     li="".join('<li><a href="'+(("https://doi.org/"+o[4]) if o[4] else ("https://openalex.org/"+o[6]))+'" rel="noopener">'+E((o[0] or "(sin título)")[:140])+'</a> ('+(str(o[1]) if o[1] else "s. f.")+(", "+E(o[2][:50]) if o[2] else "")+', '+F(o[3])+' citas)</li>' for o in r["o"][:10])
-    return '<!--otras--><h2>Otras obras en OpenAlex · no entran en las cifras</h2><p>OpenAlex le atribuye '+F(r["n"])+(" obra más" if r["n"]==1 else " obras más")+' ('+F(r["c"])+' citas) que el mapa no recoge: el mapa solo cuenta trabajos que OpenAlex clasifica en Economía y con afiliación en México. No entran en sus cifras, su veredicto ni la tesis.</p><ul>'+li+'</ul>'+('<p><a href="https://openalex.org/authors/'+aid+'" rel="noopener">Ver las demás en OpenAlex</a></p>' if r["n"]>10 else '')+'<!--/otras-->'
+    return '<!--otras--><h2>Otras obras en OpenAlex · no entran en las cifras</h2><p>OpenAlex le atribuye '+F(r["n"])+(" obra más" if r["n"]==1 else " obras más")+' ('+F(r["c"])+' citas) que el mapa no recoge: el mapa solo cuenta trabajos de economía (campo Economía de OpenAlex o revistas de economía, escritos por economistas) con afiliación en México. No entran en sus cifras, su veredicto ni la tesis.</p><ul>'+li+'</ul>'+('<p><a href="https://openalex.org/authors/'+aid+'" rel="noopener">Ver las demás en OpenAlex</a></p>' if r["n"]>10 else '')+'<!--/otras-->'
 
 # páginas estáticas existentes de /a/: resumen al inicio + JSON-LD
 ix={a:k for k,a in enumerate(AID)};n_a=0

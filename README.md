@@ -2,15 +2,15 @@
 
 [![DOI artículo](https://zenodo.org/badge/DOI/10.5281/zenodo.24880514.svg)](https://doi.org/10.5281/zenodo.24880514) [![DOI código y datos](https://zenodo.org/badge/DOI/10.5281/zenodo.24880516.svg)](https://doi.org/10.5281/zenodo.24880516)
 
-Mapa abierto de 21,763 trabajos de economía con al menos un autor con afiliación en México (OpenAlex, descargado el
-5 de diciembre de 2026). Sitio: **https://azarografia.com/economia/** · Artículo: [`articulo/azarografia.pdf`](articulo/azarografia.pdf)
+Mapa abierto de 24,791 trabajos de economía hecha en México (revistas de economía, con al menos una afiliación en México y al menos una persona economista; OpenAlex, descargado el
+5 y 6 de diciembre de 2026). Sitio: **https://azarografia.com/economia/** · Artículo: [`articulo/azarografia.pdf`](articulo/azarografia.pdf)
 
 ## Qué encontramos
 | Cifra | Valor | IC 95 % | n | Método |
 |---|---|---|---|---|
-| Razón p90/p10 de citas entre gemelos (mediana) | 9.8 | [9.6, 10.3] | 10,635 | gemelos + bootstrap de 1,000 réplicas |
-| R² de lo visible al publicar, en log(1 + citas) | 0.35 | [0.34, 0.37] | 10,635 | promedio de gemelos + recalibración lineal; bootstrap |
-| Proporción de citas del 1 % más citado | 27.2 % | [25.0, 29.4] | 21,763 | cociente sobre citas totales; bootstrap |
+| Razón p90/p10 de citas entre gemelos (mediana) | 9.0 | [8.8, 9.5] | 11,842 | gemelos + bootstrap de 1,000 réplicas |
+| R² de lo visible al publicar, en log(1 + citas) | 0.36 | [0.34, 0.37] | 11,842 | promedio de gemelos + recalibración lineal; bootstrap |
+| Proporción de citas del 1 % más citado | 29.3 % | [26.8, 31.9] | 24,791 | cociente sobre citas totales; bootstrap |
 
 Fuente de las tres: OpenAlex (`cited_by_count`). «Gemelos»: trabajos iguales en lo que se ve al publicar (revista, año,
 número de autores, rango de referencias, y niveles más amplios). La parte no explicada mezcla azar con factores que no se

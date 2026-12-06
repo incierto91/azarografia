@@ -1,5 +1,5 @@
 import sys as _s,os as _o;_s.path.insert(0,_o.path.join(_o.path.dirname(_o.path.abspath(__file__)),".."));import campo as CP
-import json,glob,collections,re,unicodedata
+import json,glob,collections,re,unicodedata,os
 Q={}  # tabla de calidad
 U=[w for f in sorted(glob.glob("u/mx_*.json")) for w in json.load(open(f))]
 C=json.load(open("u/candidatos_sin_afiliacion.json"))
@@ -17,6 +17,11 @@ ALL={}
 for w in U: w["_origen"]="afiliacion"; ALL[w["id"]]=w
 for w in rec:
     if w["id"] not in ALL: w["_origen"]="recuperado_"+reg[w["id"]]; ALL[w["id"]]=w
+# v1.4.0 «Hecho en México»: obras de economía con afiliación MX de economistas del marco (ver ampliar_hm.py); AZAR_HM=0 reproduce el universo de la v1.3
+HM=json.load(open("u/hm_nuevos.json")) if os.environ.get("AZAR_HM","1")!="0" and os.path.exists("u/hm_nuevos.json") else []
+for w in HM:
+    if w["id"] not in ALL: w["_origen"]="hecho_en_mexico"; ALL[w["id"]]=w
+Q["hecho_en_mexico_candidatas"]=len(HM)
 W=list(ALL.values()); Q["union"]=len(W)
 # tipos
 tipos=collections.Counter(w["type"] for w in W); Q["tipos_antes"]=dict(tipos)
@@ -73,5 +78,5 @@ Q["tipos_final"]=dict(collections.Counter(w["type"] for w in F)); Q["origen_fina
 Q["con_doi"]=sum(1 for w in F if w.get("doi")); Q["con_referencias"]=sum(1 for w in F if w["referenced_works"])
 import sys; sys.path.insert(0,"../analisis"); from correcciones import aplicar_universo
 F,Q["correcciones"]=aplicar_universo(F)
-json.dump(F,open("../datos/universo.json","w")); json.dump(Q,open("../datos/calidad_universo.json","w"),indent=1,ensure_ascii=False)
+OUTU=os.environ.get("AZAR_UNIVERSO","../datos/universo.json");json.dump(F,open(OUTU,"w")); json.dump(Q,open(os.path.join(os.path.dirname(OUTU),"calidad_"+os.path.basename(OUTU)),"w"),indent=1,ensure_ascii=False)
 print(json.dumps(Q,indent=1,ensure_ascii=False))

@@ -3,7 +3,7 @@ Reanudable; orden aleatorio fijo (una descarga parcial es una muestra aleatoria)
 import json,os,glob,random,sys
 from comun import get,REM
 PISO=int(os.environ.get("PISO","300"))
-ids=sorted({r[0] for f in glob.glob("citantes/lote_*.json") for r in json.load(open(f))["r"]})
+ids=sorted({r[0] for f in glob.glob("citantes/lote_*.json")+glob.glob("citantes/inc_*.json") for r in json.load(open(f))["r"]})
 random.Random(3).shuffle(ids)
 OUT="citantes_meta.json"; M=json.load(open(OUT)) if os.path.exists(OUT) else {}
 todo=[i for i in ids if i not in M]; print("citantes",len(ids),"pendientes",len(todo),flush=True)

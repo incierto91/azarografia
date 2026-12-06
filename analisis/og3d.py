@@ -1,7 +1,7 @@
 """Imágenes para compartir con la ego-red 3D, renderizadas en lote con el mismo motor del sitio (red3d.js, three.js) en Chrome
 headless. No publica ni sube nada: deja los archivos en SALIDA para que subir_r2.py los cargue (con aprobación).
 Uso:  python3 og3d.py SALIDA ID1,ID2,...      personas concretas
-      python3 og3d.py SALIDA --todos [-j 6]    las 22,181 personas (solo rehace las que cambiaron: SALIDA/manifiesto.json)
+      python3 og3d.py SALIDA --todos [-j 6]    las 24,011 personas (solo rehace las que cambiaron: SALIDA/manifiesto.json)
       python3 og3d.py SALIDA --top N
 Escribe SALIDA/og/<id>.jpg (1200×630, Open Graph) y SALIDA/og/x/<id>.jpg (1200×675, X): JPEG 90, ~150 KB (PNG ≈ 1 MB).
 Necesita el sitio armado servido en http://localhost:8787/ . En la caja (sin GPU): ~3.5 s por persona y pestaña."""

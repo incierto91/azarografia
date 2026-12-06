@@ -1,13 +1,13 @@
 {
- "personas": 22181,
- "textos": 66543,
+ "personas": 24011,
+ "textos": 72033,
  "fuera_de_limite": 0,
  "max_len": 280,
  "por_tipo_de_dato": {
   "1": 3962,
-  "2": 6283,
-  "3": 4399,
-  "4": 7537
+  "2": 7362,
+  "3": 4752,
+  "4": 7935
  },
  "ejemplos": [
   [
@@ -16,29 +16,29 @@
    "Iguales al publicar, destinos distintos. Mi artículo «Inflation, financial markets and long-run real activity» está entre el 1% de trabajos más citados del mundo en economía (general), 1999. Entre gemelos, a los de arriba les va casi 10 veces mejor: https://azarografia.com/a/A5052122967/"
   ],
   [
-   "Mis trabajos suman 4 citas: más que el 54% de las personas con obra de economía en este mapa. Lo visible al publicar atina a un tercio de las citas. El resto llega sin avisar: https://azarografia.com/a/A5163294265/",
-   "Me busqué en el mapa. Mis trabajos suman 4 citas: más que el 54% de las personas con obra de economía en este mapa. Con lo visible al publicar se atina a un tercio de las citas: https://azarografia.com/a/A5163294265/",
-   "Iguales al publicar, destinos distintos. Mis trabajos suman 4 citas: más que el 54% de las personas con obra de economía en este mapa. Entre gemelos, a los de arriba les va casi 10 veces mejor: https://azarografia.com/a/A5163294265/"
+   "Mis trabajos suman 4 citas: más que el 53% de las personas con obra de economía en este mapa. Lo visible al publicar atina a un tercio de las citas. El resto llega sin avisar: https://azarografia.com/a/A5073968639/",
+   "Me busqué en el mapa. Mis trabajos suman 4 citas: más que el 53% de las personas con obra de economía en este mapa. Con lo visible al publicar se atina a un tercio de las citas: https://azarografia.com/a/A5073968639/",
+   "Iguales al publicar, destinos distintos. Mis trabajos suman 4 citas: más que el 53% de las personas con obra de economía en este mapa. Entre gemelos, a los de arriba les va casi 10 veces mejor: https://azarografia.com/a/A5073968639/"
   ],
   [
-   "Tengo 1 trabajo de economía desde 2012 en esta red. Lo visible al publicar atina a un tercio de las citas. El resto llega sin avisar: https://azarografia.com/a/A5019697259/",
-   "Me busqué en el mapa. Tengo 1 trabajo de economía desde 2012 en esta red. Con lo visible al publicar se atina a un tercio de las citas: https://azarografia.com/a/A5019697259/",
-   "Iguales al publicar, destinos distintos. Tengo 1 trabajo de economía desde 2012 en esta red. Entre gemelos, a los de arriba les va casi 10 veces mejor: https://azarografia.com/a/A5019697259/"
+   "Tengo 1 trabajo de economía desde 2012 en esta red. Lo visible al publicar atina a un tercio de las citas. El resto llega sin avisar: https://azarografia.com/a/A5001607179/",
+   "Me busqué en el mapa. Tengo 1 trabajo de economía desde 2012 en esta red. Con lo visible al publicar se atina a un tercio de las citas: https://azarografia.com/a/A5001607179/",
+   "Iguales al publicar, destinos distintos. Tengo 1 trabajo de economía desde 2012 en esta red. Entre gemelos, a los de arriba les va casi 10 veces mejor: https://azarografia.com/a/A5001607179/"
   ],
   [
-   "Mi trabajo me conecta con 7 coautores en la red de la economía hecha en México. Lo visible al publicar atina a un tercio de las citas. El resto llega sin avisar: https://azarografia.com/a/A5061560461/",
-   "Me busqué en el mapa. Mi trabajo me conecta con 7 coautores en la red de la economía hecha en México. Con lo visible al publicar se atina a un tercio de las citas: https://azarografia.com/a/A5061560461/",
-   "Iguales al publicar, destinos distintos. Mi trabajo me conecta con 7 coautores en la red de la economía hecha en México. Entre gemelos, a los de arriba les va casi 10 veces mejor: https://azarografia.com/a/A5061560461/"
+   "Mi trabajo me conecta con 7 coautores en la red de la economía hecha en México. Lo visible al publicar atina a un tercio de las citas. El resto llega sin avisar: https://azarografia.com/a/A5042899738/",
+   "Me busqué en el mapa. Mi trabajo me conecta con 7 coautores en la red de la economía hecha en México. Con lo visible al publicar se atina a un tercio de las citas: https://azarografia.com/a/A5042899738/",
+   "Iguales al publicar, destinos distintos. Mi trabajo me conecta con 7 coautores en la red de la economía hecha en México. Entre gemelos, a los de arriba les va casi 10 veces mejor: https://azarografia.com/a/A5042899738/"
   ],
   [
-   "Mi artículo «Barreras a la innovación: una revisión sistemática de la literatura» está entre el 10% de trabajos más citados del mundo en economía y econometría, 2023. Lo visible al publicar atina a un tercio de las citas. El resto llega sin avisar: https://azarografia.com/a/A5034387538/",
-   "Me busqué en el mapa. Mi artículo «Barreras a la innovación: una revisión sistemática de la literatura» está entre el 10% de trabajos más citados del mundo en economía y econometría, 2023. Con lo visible al publicar se atina a un tercio de las citas: https://azarografia.com/a/A5034387538/",
-   "Iguales al publicar, destinos distintos. Mi artículo «Barreras a la innovación: una revisión sistemátic…» está entre el 10% de trabajos más citados del mundo en economía y econometría, 2023. Entre gemelos, a los de arriba les va casi 10 veces mejor: https://azarografia.com/a/A5034387538/"
+   "Mi artículo «Central Bank Digital Currency and Bank Disintermediation in a Portfolio Choice Model» está entre el 10% de trabajos más citados del mundo en finanzas, 2023. Lo visible al publicar atina a un tercio de las citas. El resto llega sin avisar: https://azarografia.com/a/A5004257366/",
+   "Me busqué en el mapa. Mi artículo «Central Bank Digital Currency and Bank Disintermediation in a Portfolio Choice Model» está entre el 10% de trabajos más citados del mundo en finanzas, 2023. Con lo visible al publicar se atina a un tercio de las citas: https://azarografia.com/a/A5004257366/",
+   "Iguales al publicar, destinos distintos. Mi artículo «Central Bank Digital Currency and Bank Disintermediation in a Portfol…» está entre el 10% de trabajos más citados del mundo en finanzas, 2023. Entre gemelos, a los de arriba les va casi 10 veces mejor: https://azarografia.com/a/A5004257366/"
   ],
   [
-   "Tengo 1 trabajo de economía desde 2024 en esta red. Lo visible al publicar atina a un tercio de las citas. El resto llega sin avisar: https://azarografia.com/a/A5055953561/",
-   "Me busqué en el mapa. Tengo 1 trabajo de economía desde 2024 en esta red. Con lo visible al publicar se atina a un tercio de las citas: https://azarografia.com/a/A5055953561/",
-   "Iguales al publicar, destinos distintos. Tengo 1 trabajo de economía desde 2024 en esta red. Entre gemelos, a los de arriba les va casi 10 veces mejor: https://azarografia.com/a/A5055953561/"
+   "Mi trabajo me conecta con 5 coautores en la red de la economía hecha en México. Lo visible al publicar atina a un tercio de las citas. El resto llega sin avisar: https://azarografia.com/a/A5117461174/",
+   "Me busqué en el mapa. Mi trabajo me conecta con 5 coautores en la red de la economía hecha en México. Con lo visible al publicar se atina a un tercio de las citas: https://azarografia.com/a/A5117461174/",
+   "Iguales al publicar, destinos distintos. Mi trabajo me conecta con 5 coautores en la red de la economía hecha en México. Entre gemelos, a los de arriba les va casi 10 veces mejor: https://azarografia.com/a/A5117461174/"
   ]
  ]
 }

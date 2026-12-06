@@ -28,7 +28,7 @@ def run(ids,extra):
             p+=1
         if REM[0]<100: print("presupuesto bajo; guardo parcial",flush=True); return False
     return True
-ok=run(nuevos,"") and run(viejos,f",publication_year:>{desde-1}")
+ok=run(nuevos,"") and (os.environ.get("AZAR_SOLO_NUEVOS")=="1" or run(viejos,f",publication_year:>{desde-1}"))   # AZAR_SOLO_NUEVOS=1: v1.4.0, solo las obras añadidas
 # quita pares (citante, objetivo) ya registrados
 seen=set()
 for f in glob.glob("citantes/*.json"):

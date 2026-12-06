@@ -12,7 +12,7 @@ SRC={s["id"]:s for s in json.load(open("../datos/fuentes.json"))}
 G=np.load("../datos/gemelos.npz")
 c=np.array([w["_citas_max"] for w in F],float);y_all=np.log1p(c)
 py=np.array([w["publication_year"] for w in F])
-sel=np.where((G["lvl"]>=0)&(py<=2016))[0]          # mismos 10,635 del R² de gemelos
+sel=np.where((G["lvl"]>=0)&(py<=2016))[0]          # mismos del R² de gemelos
 def sid(w): return ((w.get("primary_location") or {}).get("source") or {}).get("id")
 src=[sid(w) or "sin" for w in F]
 mc=np.array([(SRC.get(s,{}).get("summary_stats") or {}).get("2yr_mean_citedness",np.nan) if s!="sin" else np.nan for s in src])
