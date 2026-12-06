@@ -198,7 +198,7 @@ function tip(px,py){const el=$("tip");const i=pick(px,py);if(i<0){el.style.displ
   const nd=D.nodes[i];const ps=[...new Set(nd[6].map(a=>D.pa[a]))];
   const au=ps.slice(0,4).map(p=>'<a data-p="'+p+'">'+esc(D.P[p][0])+"</a>").join(", ")+(ps.length>4?" y "+(ps.length-4)+" más":"");
   const g=D.g,tw=g.l[i]>=0?"<br>Sus gemelos tienen entre "+fmt(g.p10[i])+" y "+fmt(g.p90[i])+" citas.":"";
-  el.innerHTML=workLine(i)+"<div style='margin-top:6px'>"+fmt(nd[4])+" citas"+(PV(i)>=0?" · percentil justo "+Math.round(100*PV(i))+(pjInfo(i)?" (n = "+fmt(pjInfo(i).n)+")":""):"")+tw+"</div><div style='margin-top:6px'>"+au+"</div>";
+  el.innerHTML=workLine(i)+"<div style='margin-top:6px'>"+fmt(nd[4])+((nd[4])===1?" cita":" citas")+""+(PV(i)>=0?" · percentil justo "+Math.round(100*PV(i))+(pjInfo(i)?" (n = "+fmt(pjInfo(i).n)+")":""):"")+tw+"</div><div style='margin-top:6px'>"+au+"</div>";
   el.style.display="block";const w=el.offsetWidth,h=el.offsetHeight;el.style.left=Math.min(px+14,Wd-w-8)+"px";el.style.top=Math.min(py+14,Ht-h-8)+"px";
   el.querySelectorAll("a[data-p]").forEach(a=>a.onclick=()=>{el.style.display="none";goPersons([+a.dataset.p])});
 }
@@ -250,10 +250,10 @@ function showRes(v){const el=$("res");if(!v.trim()){el.innerHTML="";return}
     const keys=new Map();r.personas.forEach(x=>{const k=Buscador.nrm(D.P[x.p][0]);keys.set(k,(keys.get(k)||0)+1)});
     const homon=[...keys.values()].some(c=>c>1);
     h+=r.personas.map(x=>{const L=personLine(x.p);const P=D.P[x.p];
-      return '<div class="r1" data-p="'+x.p+'">'+(homon?'<input type="checkbox" data-c="'+x.p+'" aria-label="combinar">':"")+'<div><span class="nm">'+esc(P[0])+(P[2]?' <small style="display:inline">· ORCID</small>':"")+'</span> <span class="vbs" data-vt="p" data-vx="'+x.p+'"></span><small>'+esc(L.ins||"institución no registrada")+" · "+L.n+(L.n===1?" trabajo":" trabajos")+(L.top?" · «"+esc(L.top)+"» ("+fmt(L.c)+" citas)":"")+"</small></div></div>"}).join("");
+      return '<div class="r1" data-p="'+x.p+'">'+(homon?'<input type="checkbox" data-c="'+x.p+'" aria-label="combinar">':"")+'<div><span class="nm">'+esc(P[0])+(P[2]?' <small style="display:inline">· ORCID</small>':"")+'</span> <span class="vbs" data-vt="p" data-vx="'+x.p+'"></span><small>'+esc(L.ins||"institución no registrada")+" · "+L.n+(L.n===1?" trabajo":" trabajos")+(L.top?" · «"+esc(L.top)+"» ("+fmt(L.c)+((L.c)===1?" cita":" citas")+")":"")+"</small></div></div>"}).join("");
     if(homon)h+='<div class="rnote">Hay nombres repetidos. Si varios perfiles son tuyos, márcalos y <a id="comb" class="lnk2">combínalos</a>.</div>';
   }
-  if(r.obras&&r.obras.length)h+='<div class="rnote">Artículos:</div>'+r.obras.map(n=>'<div class="r1" data-w="'+n+'"><div><span class="nm">'+esc(D.nodes[n][0].slice(0,90))+'</span> <span class="vbs" data-vt="t" data-vx="'+n+'"></span><small>'+D.nodes[n][1]+" · "+esc(D.nodes[n][2]||"")+" · "+fmt(D.nodes[n][4])+" citas</small></div></div>").join("");
+  if(r.obras&&r.obras.length)h+='<div class="rnote">Artículos:</div>'+r.obras.map(n=>'<div class="r1" data-w="'+n+'"><div><span class="nm">'+esc(D.nodes[n][0].slice(0,90))+'</span> <span class="vbs" data-vt="t" data-vx="'+n+'"></span><small>'+D.nodes[n][1]+" · "+esc(D.nodes[n][2]||"")+" · "+fmt(D.nodes[n][4])+((D.nodes[n][4])===1?" cita":" citas")+"</small></div></div>").join("");
   if(!r.personas.length&&!(r.obras||[]).length){const sg=Buscador.suggest(BUS,v);
     h='<div class="rnote"><b>Sin resultados.</b> '+(sg.length?"¿Quisiste decir "+sg.map(p=>'<a data-s="'+p+'" class="lnk2">'+esc(D.P[p][0])+"</a>").join(", ")+"? ":"")+
       "Quizá tu trabajo no está en OpenAlex, no figura como {{CAMPO_CORTO}} o no tiene afiliación {{PAIS_ADJ_F}}. Corrígelo en <a href='https://openalex.org' target='_blank' rel='noopener' class='lnk2'>OpenAlex</a> o <a href='https://orcid.org' target='_blank' rel='noopener' class='lnk2'>ORCID</a>; entra en la siguiente actualización.</div>"}
@@ -383,7 +383,7 @@ function twinBlock(n){const lo=Math.log10(1+D.g.p10[n]),hi=Math.log10(1+D.g.p90[
   const X=v=>(100*v/mxl).toFixed(1)+"%";const nd=D.nodes[n];
   return '<div class="twin"><div class="t">'+(nd[8]?'<a href="https://doi.org/'+esc(nd[8])+'" target="_blank" rel="noopener">':"")+esc(trunc(nd[0],130))+(nd[8]?"</a>":"")+' <span class="small">('+nd[1]+(nd[2]?" · "+esc(trunc(nd[2],50)):"")+')</span></div>'+
    (D.g.l[n]>=0?'<div class="tb"><div class="rg" style="left:'+X(lo)+';width:calc('+X(hi)+' - '+X(lo)+')"></div><div class="md" style="left:'+X(md)+'"></div><div class="mk" style="left:'+X(me_)+'"></div></div><div class="tbl"><span>gemelos: '+fmt(D.g.p10[n])+'–'+fmt(D.g.p90[n])+' (mediana '+fmt(D.g.p50[n])+'; n = '+fmt(D.g.n[n])+')</span><span>tuyo: '+fmt(nd[4])+'</span></div><div class="s">'+esc(twinText(n))+'</div><details class="nt"><summary>Cómo se compara</summary><p>Gemelos: '+NIVEL[D.g.l[n]]+'. '+esc(pjText(n))+' <button class="lnk" data-rep="'+n+'">Reportar</button></p></details>'
-   :'<div class="s">'+fmt(nd[4])+' citas. Sin al menos 10 gemelos no hay comparación.</div><div class="mth">'+esc(pjText(n))+' <button class="lnk" data-rep="'+n+'">Reportar</button></div>')+'</div>'}
+   :'<div class="s">'+fmt(nd[4])+((nd[4])===1?' cita':' citas')+'. Sin al menos 10 gemelos no hay comparación.</div><div class="mth">'+esc(pjText(n))+' <button class="lnk" data-rep="'+n+'">Reportar</button></div>')+'</div>'}
 function sparkline(el,works){const [c,w,h]=canvas2d(el);const y0=Math.min(...works.map(n=>born[n]));const inc=[];for(let y=y0;y<T;y++){let s=0;for(const n of works)s+=realCum[n*T+y]-(y>0?realCum[n*T+y-1]:0);inc.push(s)}
   const L=40,B=24,Tp=10,pw=w-L-10,ph=h-B-Tp,mx=Math.max(1,...inc),bw=pw/inc.length;c.font="11px system-ui,-apple-system,sans-serif";c.fillStyle="#555";
   const st=niceStep(mx);c.strokeStyle="#ece9e0";for(let v=0;v<=mx;v+=st){const y=Tp+ph-v/mx*ph;c.beginPath();c.moveTo(L,y);c.lineTo(L+pw,y);c.stroke();c.textAlign="right";c.textBaseline="middle";c.fillText(fmt(v),L-5,y)}
@@ -404,7 +404,10 @@ function renderYo(){
   const kn=kernelAt(D.nodes[top][4]),k1=kernelAt(1);
   const early=D.m.early[top];const coh=[];for(let i=0;i<N;i++)if(D.nodes[i][1]===D.nodes[top][1])coh.push(D.m.early[i]);const ep=pctBelow(coh.sort((a,b)=>a-b),early);
   const merged=ps.flatMap(p=>D.P[p][1]).length>1;
-  const sameName=(BUS.nameKey.get(Buscador.nrm(P0[0]))||[]).filter(p=>!ps.includes(p));
+  // mismo nombre o el mismo con las palabras en otro orden («Venegas-Martínez Francisco» y «Francisco Venegas-Martínez»): OpenAlex a veces parte a una persona
+  if(!BUS.sk){BUS.sk=new Map();D.P.forEach((r,p)=>{const k=Buscador.nrm(r[0]).split(" ").filter(Boolean).sort().join(" ");if(!BUS.sk.has(k))BUS.sk.set(k,[]);BUS.sk.get(k).push(p)})}
+  const sameName=[...new Set([...(BUS.nameKey.get(Buscador.nrm(P0[0]))||[]),...(BUS.sk.get(Buscador.nrm(P0[0]).split(" ").filter(Boolean).sort().join(" "))||[])])].filter(p=>!ps.includes(p)).sort((a,b)=>BUS.pw[b].length-BUS.pw[a].length);
+  const dupHTML=sameName.length?'<p class="small dupx">¿También eres tú? '+sameName.slice(0,3).map(q=>'<a data-p="'+q+'">'+esc(D.P[q][0])+'</a> ('+BUS.pw[q].length+(BUS.pw[q].length===1?" trabajo":" trabajos")+')').join(", ")+' · <button class="lnk" id="dupJ">Ver juntos</button></p>':"";
   const lst=(m,n)=>[...m].sort((a,b)=>b[1]-a[1]).slice(0,n).map(([p,c])=>'<a data-p="'+p+'">'+esc(D.P[p][0])+"</a>").join(", ")||"—";
   const nameList=ps.map(p=>D.P[p][0]).filter((v,i,a)=>a.indexOf(v)===i).join(" / ");
   const ids=[...new Set(ps.map(p=>D.auth[D.P[p][1][0]][0]))];
@@ -413,16 +416,19 @@ function renderYo(){
   const twW=works.filter(n=>D.g.l[n]>=0),tw0=twW.length?twW.reduce((a,b)=>D.nodes[b][4]>D.nodes[a][4]?b:a):-1;
   const byYear=works.slice().sort((a,b)=>D.nodes[a][1]-D.nodes[b][1]||a-b),posTop=byYear.indexOf(top)+1;
   const INS=[];
-  if(tw0>=0){const nd=D.nodes[tw0],g=D.g;INS.push({k:"Frente a sus gemelos",t:"«"+trunc(nd[0],64)+"»: "+fmt(nd[4])+" citas; sus gemelos, "+fmt(g.p10[tw0])+"–"+fmt(g.p90[tw0])+". Supera al "+Math.round(100*g.pct[tw0])+"% de ellos.",n:"Rango p10–p90 de n = "+fmt(g.n[tw0])+" gemelos del mismo nivel (revista o cuartil, año, tema, equipo). OpenAlex."})}
-  INS.push({k:"Otras historias",t:"Con la aptitud estimada de tus trabajos y otro reparto, tus citas quedaron por encima de "+below+" de 100 historias.",n:"100 simulaciones del modelo Poisson–Gamma con apego (β = "+D.modelo_aptitud.beta_modelo.toFixed(2)+"); n = "+works.length+" trabajos del mapa. OpenAlex."});
-  INS.push({k:"Arranque",t:"Tu trabajo más citado recibió "+fmt(early)+" citas en sus tres primeros años, más que el "+Math.floor(100*ep)+"% de los "+fmt(coh.length)+" de "+D.nodes[top][1]+". "+(vt.P!=null?"Quien arranca arriba suele seguir arriba: "+pc(vt.P)+" "+cip(vt.IC95||[0,0],0)+" del 10% superior a los tres años sigue ahí.":""),n:"Citas de los años 0–2 contra los trabajos mexicanos del mismo año"+(vt.P!=null?"; persistencia: n = "+fmt(vt.n_top10_temprano||0)+", IC 95% de Wilson":"")+". OpenAlex."});
+  if(tw0>=0){const nd=D.nodes[tw0],g=D.g;INS.push({k:"Frente a sus gemelos",t:"«"+trunc(nd[0],64)+"»: "+fmt(nd[4])+((nd[4])===1?" cita":" citas")+"; sus gemelos, "+fmt(g.p10[tw0])+"–"+fmt(g.p90[tw0])+". Supera al "+Math.round(100*g.pct[tw0])+"% de ellos.",n:"Rango p10–p90 de n = "+fmt(g.n[tw0])+" gemelos del mismo nivel (revista o cuartil, año, tema, equipo). OpenAlex."})}
+  const nTr=works.length+(works.length===1?" trabajo":" trabajos");
+  if(tot>0)INS.push({k:"Otras historias",t:"Con la aptitud estimada de tus trabajos y otro reparto, tus citas quedaron por encima de "+below+" de 100 historias.",n:"100 simulaciones del modelo Poisson–Gamma con apego (β = "+D.modelo_aptitud.beta_modelo.toFixed(2)+"); n = "+nTr+" del mapa. OpenAlex."});
+  const per=ep>=0.9&&vt.P!=null;   // la persistencia solo se dice a quien arrancó en el 10 % superior
+  if(early>0)INS.push({k:"Arranque",t:"Tu trabajo más citado recibió "+fmt(early)+(early===1?" cita":" citas")+" en sus tres primeros años, más que el "+Math.floor(100*ep)+"% de los "+fmt(coh.length)+" de "+D.nodes[top][1]+"."+(per?" Quien arranca arriba suele seguir arriba: "+pc(vt.P)+" "+cip(vt.IC95||[0,0],0)+" del 10% superior a los tres años sigue ahí.":""),n:"Citas de los años 0–2 contra los trabajos mexicanos del mismo año"+(per?"; persistencia: n = "+fmt(vt.n_top10_temprano||0)+", IC 95% de Wilson":"")+". OpenAlex."});
+  else{const z=coh.filter(v=>v===0).length;INS.push({k:"Arranque",t:"Tu trabajo más citado no recibió citas en sus tres primeros años, como el "+Math.round(100*z/coh.length)+"% de los "+fmt(coh.length)+" trabajos mexicanos de "+D.nodes[top][1]+".",n:"Conteo descriptivo: citas de los años 0–2 de los trabajos mexicanos del mismo año (n = "+fmt(coh.length)+"). OpenAlex."})}
   if(works.length>1)INS.push({k:"Cuándo llegó",t:"Tu trabajo más citado salió en "+D.nodes[top][1]+": el "+posTop+".º de tus "+works.length+" por fecha.",n:"Descriptivo, n = "+works.length+". No afirmamos que el mejor trabajo llegue en cualquier momento (Sección 7). OpenAlex."});
   const NV=(window.VIVO&&VIVO.flags.nuevos&&VIVO.nuevosItems)?VIVO.nuevosItems(ps):[];
   if(window.VIVO&&VIVO.flags.nuevos&&!NV.length&&VIVO.cargarPersona){const sel0=S.sel;VIVO.cargarPersona(ps).then(()=>{if(S.sel!==sel0)return;const L=VIVO.nuevosItems(ps);if(!L.length)return;S.sel.ins=S.sel.ins.concat(L);const ul=document.querySelector('#yo .ins');if(ul)ul.insertAdjacentHTML('beforeend',L.map(x=>'<li class="insN"><span class="ik">'+esc(x.k)+'</span><p>'+esc(x.t)+'</p><small>'+esc(x.n)+'</small></li>').join(''))})}
   S.sel.ins=INS.concat(NV);
   const insHTML='<ul class="ins">'+S.sel.ins.map(x=>'<li><span class="ik">'+esc(x.k)+'</span><p>'+esc(x.t)+'</p><small>'+esc(x.n)+'</small></li>').join("")+'</ul>';
   const nota=(c,r)=>c+'<details class="nt"><summary>Nota</summary><p>'+r+'</p></details>';
-  el.innerHTML='<div class="phead"><button class="close" id="yoX">← Mapa</button><div class="kick">Perfil</div><h2 class="pn">'+esc(nameList)+'</h2><div class="yohead"><div class="i">'+esc(instName)+'</div></div><p class="plinks">'+perfiles(ps,insts)+'</p></div>'+
+  el.innerHTML='<div class="phead"><button class="close" id="yoX">← Mapa</button><div class="kick">Perfil</div><h2 class="pn">'+esc(nameList)+'</h2><div class="yohead"><div class="i">'+esc(instName)+'</div></div><p class="plinks">'+perfiles(ps,insts)+'</p>'+dupHTML+'</div>'+
    '<section class="tarj" id="tarj">'+(window.VIVO?VIVO.cabecera("p",ps):'')+
    '<div class="kv"><div><div class="v">'+works.length+'</div><div class="l">trabajos en el mapa</div></div><div><div class="v">'+fmt(tot)+'</div><div class="l">citas</div></div><div><div class="v">'+h+'</div><div class="l">índice h</div></div><div><div class="v">'+(wpBest>=0?Math.round(100*wpBest):"—")+'</div><div class="l">mejor percentil'+(best!=null&&pjInfo(best)?' (n = '+fmt(pjInfo(best).n)+')':'')+'</div></div></div>'+
    insHTML+
@@ -436,7 +442,7 @@ function renderYo(){
    '<figure><div class="chips"><button class="chip on" id="carL">Lineal</button><button class="chip" id="carG">Log</button></div><canvas class="ch sm" id="fyCar"></canvas><figcaption><b>Tu carrera, trabajo por trabajo.</b> Palito: citas actuales; marca gris: mediana de sus gemelos.<details class="nt"><summary>Nota</summary><p>Un palito por trabajo (año, citas); n = '+works.length+' trabajos, '+works.filter(n=>D.g.l[n]>=0).length+' con gemelos (mínimo 10). La distancia no mide calidad: muestra cuánto se separó de trabajos con las mismas condiciones iniciales.</p></details></figcaption></figure>'+(datoAzar(ps,"tu")?'<p class="azar">'+datoAzar(ps,"tu")+' <a href="'+AM("impacto")+'">Cómo lo sabemos</a></p>':'')+
    '<figure><canvas class="ch sm" id="fy1"></canvas><figcaption><b>Una de 101 historias.</b> Tus citas acumuladas (rojo) y 100 historias alternativas; quedaron por encima de '+below+'.<details class="nt"><summary>Nota</summary><p>Cada artículo conserva su aptitud estimada (posterior del modelo de efectos aleatorios, ecuaciones 2 y 3); el apego (β = '+D.modelo_aptitud.beta_modelo.toFixed(2)+') y el reparto anual cambian. Banda: 80% central; punteada: mediana.</p></details></figcaption></figure>'+
    '<figure><canvas class="ch sm" id="fy2"></canvas><figcaption><b>Pocos arriba, casi todos abajo.</b> Proporción de los '+fmt(N)+' trabajos del mapa con al menos <i>c</i> citas; el punto es tu artículo más citado.<details class="nt"><summary>Nota</summary><p>Ejes logarítmicos. Fuente: OpenAlex.</p></details></figcaption></figure>'+
-   '<p class="small">Tu artículo más citado ('+fmt(D.nodes[top][4])+' citas) recibe cada año cerca de <b>'+(kn[1]/k1[1]).toFixed(1)+' veces</b> las citas nuevas de uno de su edad y año con una sola (estimación no paramétrica de la Figura 2, n = '+fmt(kn[2])+' observaciones en ese nivel).</p>'+
+   '<p class="small">Tu artículo más citado ('+fmt(D.nodes[top][4])+((D.nodes[top][4])===1?' cita':' citas')+') recibe cada año cerca de <b>'+(kn[1]/k1[1]).toFixed(1)+' veces</b> las citas nuevas de uno de su edad y año con una sola (estimación no paramétrica de la Figura 2, n = '+fmt(kn[2])+' observaciones en ese nivel).</p>'+
    '<div id="citan" data-v="sin"></div>'+
    '<h3>Tu institución, {{PAIS}} y el mundo</h3><table><thead><tr><th></th><th>Trabajos</th><th>Con percentil</th><th>Percentil justo (mediana)</th><th>En el 10% mundial</th></tr></thead><tbody>'+
    '<tr><td>Tú</td><td>'+me.n+'</td><td>'+me.nwp+'</td><td>'+(isNaN(me.med)?"—":Math.round(100*me.med))+'</td><td>'+(isNaN(me.top10)?"—":pc(me.top10))+'</td></tr>'+
@@ -457,6 +463,7 @@ function renderYo(){
   $("yoX").onclick=()=>{const u=new URL(location.href);u.searchParams.delete("autor");u.searchParams.delete("a");u.hash="";history.pushState(null,"",u);S.sel=null;el.hidden=true;if($("mini"))$("mini").hidden=true;applyFlags();$("fig1").scrollIntoView({behavior:"smooth"})};
   if($("cardB"))$("cardB").onclick=()=>openCard();if(window.VIVO)VIVO.enganchar(el);$("repB0").onclick=()=>openReport(ps,null);
   el.querySelectorAll("[data-rep]").forEach(b=>b.onclick=()=>openReport(ps,+b.dataset.rep));
+  if($("dupJ"))$("dupJ").onclick=()=>goPersons(ps.concat(sameName.slice(0,3)));
   el.querySelectorAll("a[data-p]").forEach(a=>a.onclick=()=>goPersons([+a.dataset.p]));
   S.sel.F=F;S.sel.head=head;S.sel.meta={works,tot,h,wpBest,best,top,instName,nameList,mainI,below};
   requestAnimationFrame(()=>{drawFan($("fy1"),F);const R=finals(realCum);logPlot($("fy2"),{x0:1,x1:Math.max(...R)*1.4,y0:1/N*0.8,y1:1,xl:"citas, c",yl:"proporción con al menos c citas",yf:v=>v>=0.01?pc(v):(100*v).toFixed(v<0.001?2:1)+"%",
@@ -654,7 +661,7 @@ function novedades(){const M=D.meta||{},nv=M.novedades;
   if(!nv||!nv.previa)return '<p>Esta es la primera versión pública de los datos ('+fechaLarga(M.fecha)+'). A partir de la siguiente actualización aquí aparecerán los trabajos nuevos y quién subió en la red.</p>';
   return '<p>Actualización del '+fechaLarga(M.fecha)+' (la anterior fue el '+fechaLarga(nv.previa)+'): <b>+'+fmt(nv.nuevos)+'</b> trabajos y <b>+'+fmt(nv.citas)+'</b> citas.</p>'+
    (nv.recientes&&nv.recientes.length?'<h3>Trabajos nuevos</h3><ul>'+nv.recientes.map(x=>"<li>"+esc(x[0])+" ("+esc(x[1])+")</li>").join("")+"</ul>":"")+
-   (nv.suben&&nv.suben.length?'<h3>Quién recibió más citas nuevas</h3><ul>'+nv.suben.map(x=>"<li>"+esc(x[0])+": +"+fmt(x[1])+" citas</li>").join("")+"</ul>":"")}
+   (nv.suben&&nv.suben.length?'<h3>Quién recibió más citas nuevas</h3><ul>'+nv.suben.map(x=>"<li>"+esc(x[0])+": +"+fmt(x[1])+((x[1])===1?" cita":" citas")+"</li>").join("")+"</ul>":"")}
 function drawBars(){
   const RG=D.rigor||{},g=RG.gemelos||{},vt=RG.ventaja_temprana||{};
   barChart($("f4"),[["Explicada por lo observable al nacer",g.R2,g.R2_IC95,"#1f5fa8"],["No explicada",g.no_explicada,g.no_explicada_IC95,"#0066cc"]]);

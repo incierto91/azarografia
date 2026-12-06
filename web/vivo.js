@@ -20,10 +20,10 @@ function vTrabajo(i){if(!VER)return null;const c=VER.v[i];if(!c||c===" ")return 
   const rango="rango del 80 %: "+F(lo)+"–"+F(hi)+" citas",gem=pct!=null?" Supera al "+pct+" % de sus "+F(n)+" gemelos.":"";
   if(c==="b"){const pos=pct>0?"Supera al "+pct+" % de sus "+F(n)+" gemelos y lo han citado "+veces(nd[4])+".":"Lo han citado "+veces(nd[4])+".";
     return {c,txt:pos+" Con todo, quedó "+FR.b+" ("+rango+"). Las citas se mueven con los años."}}
-  return {c,txt:"Con "+F(nd[4])+" citas, quedó "+FR[c]+" ("+rango+")."+gem}}
+  return {c,txt:"Con "+F(nd[4])+((nd[4])===1?" cita":" citas")+", quedó "+FR[c]+" ("+rango+")."+gem}}
 function vPersona(ps,tu){if(!VER)return null;const v=VER.p[aidDe(ps[0])];const T=tu?["Tus","tus","Te"]:["Sus","sus","Le"];
   if(!v)return {c:"p",txt:"Todavía es pronto para un veredicto: hacen falta al menos 3 trabajos con 3 años o más y con gemelos. Con menos, sería anécdota."};
-  const base=T[0]+" "+F(v.n3)+" trabajos con 3 años o más suman "+F(v.obs)+" citas",rango="rango del 80 %: "+F(v.lo)+"–"+F(v.hi),gan=F(v.ganan)+" de "+F(v.n3)+" superan a su gemelo mediano";
+  const base=T[0]+" "+F(v.n3)+" trabajos con 3 años o más suman "+F(v.obs)+((v.obs)===1?" cita":" citas")+"",rango="rango del 80 %: "+F(v.lo)+"–"+F(v.hi),gan=F(v.ganan)+" de "+F(v.n3)+" superan a su gemelo mediano";
   if(v.v==="debajo")return {c:"b",v,pos:(v.ganan>0?gan.charAt(0).toUpperCase()+gan.slice(1)+".":base+"."),txt:(v.ganan>0?gan.charAt(0).toUpperCase()+gan.slice(1)+". ":"")+base+": en conjunto, "+FR.b+" ("+rango+")."};
   const c=v.v==="encima"?"e":"i";return {c,v,txt:base+": "+FR[c]+" ("+rango+"). "+gan.charAt(0).toUpperCase()+gan.slice(1)+"."}}
 const FUENTE_V="Intervalo del 80 % del modelo de lo que se ve al publicar, calibrado fuera de muestra. Fuente: OpenAlex.";
@@ -40,9 +40,9 @@ function insignias(root){cargarVer().then(()=>{root.querySelectorAll("[data-vt]"
 function subtitulo(tipo,x,c){const ps=Array.isArray(x)?x:null;
   if(tipo==="t"){const g=D.g,n=g&&g.l[x]>=0?g.n[x]:0;
     if(c==="s")return "Con menos de 10 gemelos sería anécdota.";if(c==="p")return "Menos de 3 años: opinar sería adivinar.";if(c==="n")return "Su rango posible de citas es tan amplio que cualquier resultado cabría.";
-    return "rango del 80\u00a0%: "+F(VER.lo[x])+"–"+F(VER.hi[x])+" citas · "+F(D.nodes[x][4])+" citas hasta hoy"+(n?" · "+F(n)+" gemelos":"")}
+    return "rango del 80\u00a0%: "+F(VER.lo[x])+"–"+F(VER.hi[x])+" citas · "+F(D.nodes[x][4])+((D.nodes[x][4])===1?" cita":" citas")+" hasta hoy"+(n?" · "+F(n)+" gemelos":"")}
   const v=VER.p[aidDe(ps[0])];if(c==="p")return "Hacen falta 3 trabajos con 3 años o más y con gemelos.";
-  return F(v.n3)+" trabajos con 3 años o más · "+F(v.obs)+" citas · rango del 80\u00a0%: "+F(v.lo)+"–"+F(v.hi)+" citas"+(c==="b"&&v.ganan>0?" · "+F(v.ganan)+" de "+F(v.n3)+" superan a su gemelo mediano":"")}
+  return F(v.n3)+" trabajos con 3 años o más · "+F(v.obs)+((v.obs)===1?" cita":" citas")+" · rango del 80\u00a0%: "+F(v.lo)+"–"+F(v.hi)+" citas"+(c==="b"&&v.ganan>0?" · "+F(v.ganan)+" de "+F(v.n3)+" superan a su gemelo mediano":"")}
 // «A muchos de tus casi gemelos, con lo mismo, les fue muy distinto.» Solo si la dispersión de sus gemelos lo sostiene:
 // un trabajo la sostiene si tiene al menos 10 gemelos, su p90 es al menos 3 veces su p10 (p10 mínimo 1) y la diferencia es de 10 citas o más;
 // una persona, si al menos la mitad de sus trabajos con gemelos la sostiene. Sin datos, se omite.
@@ -92,7 +92,7 @@ function datoTarjeta(tipo,x,inc){
   if(tipo==="t"){const v=vTrabajo(x),nd=D.nodes[x];
     if(!v||v.c==="s")return "Lo han citado "+veces(nd[4])+".";if(v.c==="p")return "Lo han citado "+veces(nd[4])+". Todavía es pronto para un veredicto.";if(v.c==="n")return "Lo han citado "+veces(nd[4])+". No hay suficiente información para un veredicto.";
     if(v.c==="b"&&!inc)return posT(x);
-    return "Con "+F(nd[4])+" citas, quedó "+FR[v.c]+" (rango del 80\u00a0%: "+F(VER.lo[x])+"–"+F(VER.hi[x])+" citas)."}
+    return "Con "+F(nd[4])+((nd[4])===1?" cita":" citas")+", quedó "+FR[v.c]+" (rango del 80\u00a0%: "+F(VER.lo[x])+"–"+F(VER.hi[x])+" citas)."}
   const v=vPersona(x,false),hd=typeof hdText==="function"?hdText(x[0],"mi",64):"";
   if(!v||!v.v)return hd||"Todavía es pronto para un veredicto.";
   if(v.c==="b"&&!inc)return hd||v.pos;
@@ -127,7 +127,10 @@ const frag=w=>String(+String(w).slice(1)%64).padStart(2,"0");
 function cargarObra(w){const k=frag(w);if(VO[k])return Promise.resolve(VO[k]);if(!VOp[k])VOp[k]=fetch(RZ()+"datos/vn/o/"+k+".json").then(r=>r.ok?r.json():{}).then(j=>(VO[k]=j)).catch(()=>(VO[k]={}));return VOp[k]}
 const obraVN=w=>{const x=VO[frag(w)];return x?x[w]:null};
 function vnPersona(ps){if(!VN)return null;for(const p of ps)for(const a of D.P[p][1]){const e=VN.a[D.auth[a][0]];if(e)return e}return null}
-function cargarPersona(ps){if(!FLAGS.nuevos)return Promise.resolve(null);return cargarVN().then(()=>{const e=vnPersona(ps);return e&&e.top?cargarObra(e.top).then(()=>e):e})}
+let WI=null;const wIdx=w=>{if(!WI){WI=new Map();D.nodes.forEach((nd,i)=>WI.set(nd[9],i))}return WI.get(w)};
+// v1.4.1: obra más citada del conjunto de 10,000 mundos para cualquier persona (nota 3 sellada, C1); null si no tiene ninguna
+function tpDe(ps){if(!VN||!VN.tp)return null;let b=null,bc=-1;for(const p of ps){const n=VN.tp[p];if(n==null)continue;const w="W"+n,i=wIdx(w),c=i!=null?D.nodes[i][4]:-1;if(c>bc){bc=c;b=w}}return b}
+function cargarPersona(ps){if(!FLAGS.nuevos)return Promise.resolve(null);return cargarVN().then(()=>{const e=vnPersona(ps),w=(e&&e.top)||tpDe(ps);return w?cargarObra(w).then(()=>e):e})}
 const P1=v=>(Math.round(v*1000)/10).toFixed(1)+" %",PC=v=>(v>0&&v<0.005?"menos del 1 %":v<1&&v>0.995?"más del 99 %":Math.round(100*v)+" %"),PCi=v=>(v>0.99||v<0.01?(Math.round(v*1000)/10).toFixed(1):Math.round(100*v))+" %";
 const ICf=(a,b)=>"IC95 "+PCi(a)+"–"+PCi(b);
 const CALn=k=>{const c=VN.meta.cal[k];return "cobertura "+P1(c.v)+" ["+P1(c.ic[0])+"–"+P1(c.ic[1])+"], meta "+PC(c.meta)+", n = "+F(c.n)};
@@ -136,9 +139,9 @@ const RECn=k=>"Recalibrado contra autores comparables reales (validación cruzad
 const RECc=k=>{const c=VN.meta.cal[k];return "Recalibrado vs. autores comparables · "+P1(c.v)+" ["+P1(c.ic[0])+"–"+P1(c.ic[1])+"] · n = "+F(c.n)+" · OpenAlex"};
 const Fx=v=>F(Math.round(v));
 function gemelosTxt(o){return o.g.map(g=>"«"+(g[0].length>70?g[0].slice(0,69)+"…":g[0])+"» ("+(g[3]?g[3]+", ":"")+g[1]+"; "+F(g[2])+(g[2]===1?" cita)":" citas)")).join(" · ")}
-function nuevosItems(ps){if(!FLAGS.nuevos||typeof D==="undefined"||!VN)return [];const e=vnPersona(ps);if(!e)return [];const L=[],M=VN.meta,NA=F(M.autores_elegibles);
+function nuevosItems(ps){if(!FLAGS.nuevos||typeof D==="undefined"||!VN)return [];const e=vnPersona(ps)||{};const L=[],M=VN.meta,NA=F(M.autores_elegibles);
   if(e.S){const [o,x,a,b,lo,hi]=e.S;
-    L.push({k:"Mil vidas paralelas",t:"Tus "+F(o)+" citas, frente a tus "+F(M.mundos)+" vidas paralelas, quedan más arriba que las del "+PC(x)+" de autores comparables frente a las suyas ("+ICf(a,b)+"). En tus vidas, el 80 % cae entre "+Fx(lo)+" y "+Fx(hi)+" citas.",
+    L.push({k:"Mil vidas paralelas",t:"Tus "+F(o)+((o)===1?" cita":" citas")+", frente a tus "+F(M.mundos)+" vidas paralelas, quedan más arriba que las del "+PC(x)+" de autores comparables frente a las suyas ("+ICf(a,b)+"). En tus vidas, el 80 % cae entre "+Fx(lo)+" y "+Fx(hi)+" citas.",
       n:"Cada vida da a cada trabajo las citas de un gemelo al azar. n = "+F(e.n)+" trabajos tuyos hasta 2016; "+NA+" autores. "+RECn("mil_vidas")+FUE,ns:RECc("mil_vidas")});
     if(1-x<=0.10)L.push({k:"Contra las probabilidades",t:"Solo el "+PC(1-x)+" de autores comparables queda más arriba en sus vidas paralelas. Estás en el 10 % superior.",
       n:"Posición de tus citas totales en tus vidas paralelas, frente a "+NA+" autores ("+ICf(a,b)+"). "+RECn("contra_autor")+FUE,ns:RECc("contra_autor")})}
@@ -152,10 +155,12 @@ function nuevosItems(ps){if(!FLAGS.nuevos||typeof D==="undefined"||!VN)return []
     L.push({k:"Despertar tardío",t:"Tu trabajo más citado es el "+F(k)+".º de "+F(N)+" por fecha"+((k-0.5)/N>=0.9?": llegó en el 10 % final de tu carrera.":", en la segunda mitad de tu carrera."),
       n:"Carrera completa en OpenAlex. Referencia: si el orden no importara, cualquier lugar sería igual de probable. Sin recalibrar: cobertura "+P1(c.v)+" ["+P1(c.ic[0])+"–"+P1(c.ic[1])+"], n = "+F(c.n)+" carreras. Descriptivo."+FUE,
       ns:"Sin recalibrar · cobertura "+P1(c.v)+" · n = "+F(c.n)+" carreras · OpenAlex"})}}
-  const o=e.top&&obraVN(e.top);
-  if(o&&o.g&&o.g.length===3){const nd=D.nodes.find(z=>z[9]===e.top);const tt=nd?nd[0]:"";
-    L.push({k:"Tus gemelos con nombre",t:(tt?"«"+(tt.length>60?tt.slice(0,59)+"…":tt)+"», "+F(o.c)+" citas. ":"")+"El 80 % de sus gemelos tiene entre "+Fx(o.b[0])+" y "+Fx(o.b[1])+" citas. Tres de ellos: "+gemelosTxt(o)+".",
-      n:"Gemelos: misma revista o cuartil, año y tema, sin coautores de tu grupo; n = "+F(o.n)+". Títulos y nombres públicos de OpenAlex. "+RECn("gemelos_con_nombre")+FUE,ns:RECc("gemelos_con_nombre")})}
+  let wt=e.top,o=wt&&obraVN(wt),cp="";
+  if(!(o&&o.g&&o.g.length===3)&&M.cal.gemelos_perfil){wt=tpDe(ps);o=wt&&obraVN(wt);const c=M.cal.gemelos_perfil;
+    cp=" En perfiles (la obra más citada de cada persona): cobertura "+P1(c.v)+" ["+P1(c.ic[0])+"–"+P1(c.ic[1])+"], n = "+F(c.n)+" personas."}
+  if(o&&o.g&&o.g.length===3){const i=wIdx(wt),nd=i!=null?D.nodes[i]:null;const tt=nd?nd[0]:"";
+    L.push({k:"Tus gemelos con nombre",t:(tt?"«"+(tt.length>60?tt.slice(0,59)+"…":tt)+"», "+F(o.c)+((o.c)===1?" cita":" citas")+". ":"")+"El 80 % de sus gemelos tiene entre "+Fx(o.b[0])+" y "+Fx(o.b[1])+" citas. Tres de ellos: "+gemelosTxt(o)+".",
+      n:"Gemelos: misma revista o cuartil, año y tema, sin coautores de tu grupo; n = "+F(o.n)+". Títulos y nombres públicos de OpenAlex. "+RECn("gemelos_con_nombre")+cp+FUE,ns:RECc("gemelos_con_nombre")})}
   return L}
 function nuevosObra(i){if(!FLAGS.nuevos)return [];const w=D.nodes[i][9];if(!VN){cargarVN();cargarObra(w);return []}const o=obraVN(w);if(!o){cargarObra(w);return []}const L=[];
   if(1-o.x<=0.10)L.push({k:"Contra las probabilidades",t:(o.pa===0?"Ninguno de sus "+F(o.n)+" gemelos llegó a sus citas.":"Solo el "+PC(o.pa)+" de sus gemelos llegó a sus citas.")+" Frente a obras comparables queda en el 10 % superior ("+ICf(o.ic[0],o.ic[1])+").",
@@ -166,7 +171,7 @@ function nuevosObra(i){if(!FLAGS.nuevos)return [];const w=D.nodes[i][9];if(!VN){
 const SANS='system-ui,-apple-system,"SF Pro Display","Helvetica Neue",Arial,sans-serif';
 const COLV={e:"#0071e3",i:"#1d1d1f",b:"#6e6e73",p:"#6e6e73",n:"#6e6e73",s:"#6e6e73"};
 function itemsTrabajo(i){const nd=D.nodes[i],g=D.g,L=[];
-  if(g&&g.l[i]>=0)L.push({k:"Frente a sus gemelos",t:F(nd[4])+" citas; sus gemelos, "+F(g.p10[i])+"–"+F(g.p90[i])+". Supera al "+Math.round(100*g.pct[i])+"% de ellos.",n:"Rango p10–p90 de n = "+F(g.n[i])+" gemelos (revista o cuartil, año, tema, equipo). OpenAlex."});
+  if(g&&g.l[i]>=0)L.push({k:"Frente a sus gemelos",t:F(nd[4])+((nd[4])===1?" cita":" citas")+"; sus gemelos, "+F(g.p10[i])+"–"+F(g.p90[i])+". Supera al "+Math.round(100*g.pct[i])+"% de ellos.",n:"Rango p10–p90 de n = "+F(g.n[i])+" gemelos (revista o cuartil, año, tema, equipo). OpenAlex."});
   const q=typeof pjInfo==="function"?pjInfo(i):null;if(q)L.push({k:"Percentil justo",t:"Percentil "+Math.round(100*q.p)+" entre los trabajos del mismo subcampo y año en el mundo.",n:"n = "+F(q.n)+" ("+q.sub+", "+q.y+"). OpenAlex."});
   if(D.m&&D.m.early){const e=D.m.early[i],coh=[];for(let k=0;k<D.nodes.length;k++)if(D.nodes[k][1]===nd[1])coh.push(D.m.early[k]);const bajo=coh.filter(v=>v<e).length;
     L.push({k:"Arranque",t:"Citas de sus tres primeros años: "+F(e)+", más que el "+Math.floor(100*bajo/coh.length)+"% de los trabajos mexicanos de "+nd[1]+".",n:"n = "+F(coh.length)+" trabajos del mismo año. OpenAlex."})}
@@ -198,7 +203,7 @@ function tarjetaCanvas(tipo,x,inc,W,H){W=W||1200;H=H||630;const d=datosTarjeta(t
     c.fillStyle="#e8e8ed";c.fillRect(M,by,bw,8);c.fillStyle="#a8c7ee";c.fillRect(X(d.tw.lo),by,Math.max(3,X(d.tw.hi)-X(d.tw.lo)),8);c.fillStyle="#6e6e73";c.fillRect(X(d.tw.md)-1,by-3,2,14);
     c.fillStyle=COLV.e;c.fillRect(X(d.tw.me)-2,by-6,4,20);y=by+26}
   // hallazgos
-  const PRI=["Contra las probabilidades","Mil vidas paralelas","h en otros mundos","Frente a sus gemelos"],rk=it=>{const r=PRI.indexOf(it.k);return r<0?9:r},its=d.items.map((it,k)=>[it,k]).sort((p,q)=>rk(p[0])-rk(q[0])||p[1]-q[1]).map(p=>p[0]).slice(0,3),top=Math.max(y+Math.round(W*0.01),Math.round(H*0.6)),cw=(W-2*M-2*28)/3;
+  const PRI=["Contra las probabilidades","Mil vidas paralelas","h en otros mundos","Frente a sus gemelos","Tus gemelos con nombre"],rk=it=>{const r=PRI.indexOf(it.k);return r<0?9:r},its=d.items.map((it,k)=>[it,k]).sort((p,q)=>rk(p[0])-rk(q[0])||p[1]-q[1]).map(p=>p[0]).slice(0,3),top=Math.max(y+Math.round(W*0.01),Math.round(H*0.6)),cw=(W-2*M-2*28)/3;
   if(its.length){c.strokeStyle=rule;c.lineWidth=1;c.beginPath();c.moveTo(M,top-12);c.lineTo(W-M,top-12);c.stroke();
     its.forEach((it,k)=>{const xx=M+k*(cw+28);c.fillStyle=mut;c.font="600 "+Math.round(W*0.0092)+"px "+SANS;c.fillText(it.k.toUpperCase(),xx,top);
       c.fillStyle=ink;c.font=Math.round(W*0.0125)+"px "+SANS;const n=ajusta(c,it.t,xx,top+20,cw,Math.round(W*0.0165),4);

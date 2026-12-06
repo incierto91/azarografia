@@ -1,0 +1,71 @@
+{
+ "C1_mas_citada": {
+  "n": 9827,
+  "cobertura": 0.7753,
+  "ic95": [
+   0.767,
+   0.7835
+  ],
+  "pasa": true
+ },
+ "C1b_mas_reciente": {
+  "n": 9827,
+  "cobertura": 0.7993,
+  "ic95": [
+   0.7913,
+   0.8071
+  ],
+  "pasa": true
+ },
+ "C2_global": {
+  "n": 20293,
+  "frac": 0.1115,
+  "ic95": [
+   0.1073,
+   0.1159
+  ],
+  "pasa": false
+ },
+ "C2_k_1": {
+  "n": 6843,
+  "personas": 6843,
+  "frac": 0.1092,
+  "ic95": [
+   0.102,
+   0.1168
+  ],
+  "pasa": true
+ },
+ "C2_k_2-4": {
+  "n": 5533,
+  "personas": 2183,
+  "frac": 0.1139,
+  "ic95": [
+   0.1058,
+   0.1225
+  ],
+  "pasa": true
+ },
+ "C2_k_5-9": {
+  "n": 3418,
+  "personas": 534,
+  "frac": 0.115,
+  "ic95": [
+   0.1047,
+   0.1261
+  ],
+  "pasa": true
+ },
+ "C2_k_10+": {
+  "n": 4499,
+  "personas": 267,
+  "frac": 0.1096,
+  "ic95": [
+   0.1008,
+   0.119
+  ],
+  "pasa": true
+ },
+ "personas_con_obra_VN": 9827,
+ "personas_con_alguna_obra_top10": 1732
+}

@@ -13,6 +13,7 @@ RG=D["rigor"];G=RG["gemelos"];CM=RG["concentracion_mx"];VT=J("veredicto_trabajos
 PUL=J("pulso.json")
 E=lambda s:html.escape(str(s),quote=True)
 F=lambda n:f"{int(round(n)):,}"
+C=lambda n:F(n)+(" cita" if int(round(n))==1 else " citas")   # «1 cita», no «1 citas»
 pc=lambda x,d=0:(f"{100*x:.{d}f}".replace(".",".")+"%")
 N=len(D["nodes"]);NP=len(D["P"]);ORCID_AUT="0009-0007-3344-6243";REPO=M.get("repo") or "https://github.com/incierto91/azarografia"
 R2=G["R2"];R2i=G["R2_IC95"];NE=G["no_explicada"];NES2=pc(json.load(open(os.path.join(B,"datos","fuentes_alternativas.json")))["robustez_gemelos"]["s2"]["frac_no_explicada"]);p9=G["razon_p90_p10_mediana"];p9i=G["razon_p90_p10_mediana_IC95"];T1=CM["valor"]["top1"];T1i=CM["IC95"]["top1"]
@@ -94,14 +95,14 @@ def trabajo_ok(n): return D["nodes"][n][4]>=UMBRAL_T_CITAS
 _TP={};_vistos=set()
 def titulo_persona(p):
     if p not in _TP:
-        ws=aw.get(p,[]);t=f"{D['P'][p][0]}: {F(len(ws))} trabajo{'s' if len(ws)!=1 else ''} y {F(sum(D['nodes'][n][4] for n in ws))} citas · Azarografía"
+        ws=aw.get(p,[]);t=f"{D['P'][p][0]}: {F(len(ws))} trabajo{'s' if len(ws)!=1 else ''} y {C(sum(D['nodes'][n][4] for n in ws))} · Azarografía"
         if t in _vistos: t=t.replace(" · Azarografía",f" [{AID[p]}] · Azarografía")   # títulos únicos
         _vistos.add(t);_TP[p]=t
     return _TP[p]
 _TW={};_vw=set()
 def titulo_trabajo(n):
     if n not in _TW:
-        nd=D["nodes"][n];t=nd[0][:80]+" ("+str(nd[1])+") · "+F(nd[4])+" citas · Azarografía"
+        nd=D["nodes"][n];t=nd[0][:80]+" ("+str(nd[1])+") · "+C(nd[4])+" · Azarografía"
         if t in _vw: t=t.replace(" · Azarografía",f" [{nd[9]}] · Azarografía")
         _vw.add(t);_TW[n]=t
     return _TW[n]
@@ -110,7 +111,7 @@ def top_trabajos(p,k=5):
 FR={"encima":"por encima de lo que se podía anticipar al publicar","dentro":"dentro de lo que se podía anticipar al publicar","debajo":"por debajo de lo que se podía anticipar al publicar"}
 COD={"e":"encima","i":"dentro","b":"debajo"}
 def txt_trabajo(n):
-    nd=D["nodes"][n];w=nd[9];v=VT["w"].get(w);s=f"«{nd[0]}» ({nd[1]}, {nd[2] or 'sin revista'}): {F(nd[4])} citas en OpenAlex."
+    nd=D["nodes"][n];w=nd[9];v=VT["w"].get(w);s=f"«{nd[0]}» ({nd[1]}, {nd[2] or 'sin revista'}): {C(nd[4])} en OpenAlex."
     if v and v[0] in COD: s+=f" Veredicto: {FR[COD[v[0]]]} (intervalo del 80 %: {F(v[1])}–{F(v[2])} citas)."
     elif v and v[0]=="p": s+=" Veredicto: todavía es pronto (menos de 3 años)."
     elif v and v[0]=="n": s+=" Veredicto: no hay suficiente información (su rango posible de citas es demasiado amplio)."
@@ -118,10 +119,10 @@ def txt_trabajo(n):
     return s+f" Datos al {HOY}; fuente: OpenAlex."
 def txt_persona(p):
     ws=aw.get(p,[]);tot=sum(D["nodes"][n][4] for n in ws);aid=AID[p];v=VT["p"].get(aid);nom=D["P"][p][0]
-    s=f"{nom}: {F(len(ws))} trabajo{"s" if len(ws)!=1 else ""} de economía con autoría en México en el mapa y {F(tot)} citas en OpenAlex."
+    s=f"{nom}: {F(len(ws))} trabajo{"s" if len(ws)!=1 else ""} de economía con autoría en México en el mapa y {C(tot)} en OpenAlex."
     if v and v.get("v") in FR: s+=f" Veredicto: la suma de citas de sus {v['n3']} trabajos con 3 años o más ({F(v['obs'])}) quedó {FR[v['v']]} (intervalo del 80 %: {F(v['lo'])}–{F(v['hi'])}); {v['ganan']} de {v['n3']} superan a su gemelo mediano."
     else: s+=" Veredicto: todavía es pronto (hacen falta 3 trabajos con 3 años o más)."
-    if ws: t=max(ws,key=lambda n:D["nodes"][n][4]);s+=f" Trabajo más citado: «{D['nodes'][t][0]}» ({F(D['nodes'][t][4])} citas)."
+    if ws: t=max(ws,key=lambda n:D["nodes"][n][4]);s+=f" Trabajo más citado: «{D['nodes'][t][0]}» ({C(D['nodes'][t][4])})."
     return s+f" Datos al {HOY}; fuente: OpenAlex."
 def ld_persona(p):
     aid=AID[p];orc=D["P"][p][2];same=["https://openalex.org/"+D["auth"][a][0] for a in D["P"][p][1]]+(["https://orcid.org/"+orc] if orc else [])
@@ -145,7 +146,7 @@ def otras_estatico(aid):
     if k not in _OT: _OT[k]=json.load(open(fp))["p"] if os.path.exists(fp) else {}
     r=_OT[k].get(aid)
     if not r or not r.get("n"): return ""
-    li="".join('<li><a href="'+(("https://doi.org/"+o[4]) if o[4] else ("https://openalex.org/"+o[6]))+'" rel="noopener">'+E((o[0] or "(sin título)")[:140])+'</a> ('+(str(o[1]) if o[1] else "s. f.")+(", "+E(o[2][:50]) if o[2] else "")+', '+F(o[3])+' citas)</li>' for o in r["o"][:10])
+    li="".join('<li><a href="'+(("https://doi.org/"+o[4]) if o[4] else ("https://openalex.org/"+o[6]))+'" rel="noopener">'+E((o[0] or "(sin título)")[:140])+'</a> ('+(str(o[1]) if o[1] else "s. f.")+(", "+E(o[2][:50]) if o[2] else "")+', '+C(o[3])+')</li>' for o in r["o"][:10])
     return '<!--otras--><h2>Otras obras en OpenAlex · no entran en las cifras</h2><p>OpenAlex le atribuye '+F(r["n"])+(" obra más" if r["n"]==1 else " obras más")+' ('+F(r["c"])+' citas) que el mapa no recoge: el mapa solo cuenta trabajos de economía (campo Economía de OpenAlex o revistas de economía, escritos por economistas) con afiliación en México. No entran en sus cifras, su veredicto ni la tesis.</p><ul>'+li+'</ul>'+('<p><a href="https://openalex.org/authors/'+aid+'" rel="noopener">Ver las demás en OpenAlex</a></p>' if r["n"]>10 else '')+'<!--/otras-->'
 
 # páginas estáticas existentes de /a/: resumen al inicio + JSON-LD
@@ -166,7 +167,7 @@ for f in glob.glob(os.path.join(OUT,"a","*","index.html")):
     s=s.replace('<html lang="es">','<html lang="es-MX">')
     if not persona_ok(p): s=s.replace("</head>",'<meta name="robots" content="noindex,follow"></head>',1)
     s=s.replace("</head>",ld(ld_persona(p),ORG,migas(("Azarografía",URL),(D["P"][p][0],URL+"a/"+aid+"/")))+'<link rel="stylesheet" href="'+URL+'estilos.css"></head>',1)
-    tw="".join('<li><a href="'+URL+'t/'+D["nodes"][n][9]+'/">'+E(D["nodes"][n][0][:140])+'</a> ('+str(D["nodes"][n][1])+', '+F(D["nodes"][n][4])+' citas)</li>' for n in top_trabajos(p))
+    tw="".join('<li><a href="'+URL+'t/'+D["nodes"][n][9]+'/">'+E(D["nodes"][n][0][:140])+'</a> ('+str(D["nodes"][n][1])+', '+C(D["nodes"][n][4])+')</li>' for n in top_trabajos(p))
     s=re.sub(r"<body([^>]*)>.*</body>",lambda m:'<body class="pgFicha"><nav class="col small" aria-label="Ruta"><a href="'+URL+'">Azarografía</a> › '+E(D["P"][p][0])+'</nav><main class="col" id="resumen-texto"><h1>'+E(D["P"][p][0])+'</h1><p>'+E(t)+'</p><p><a class="vvbtn" href="'+URL+'#/a/'+aid+'">Ver su red en el mapa 3D</a></p>'+('<h2>Trabajos más citados</h2><ul>'+tw+'</ul>' if tw else '')+'<p><a href="'+URL+'metodos/#veredicto">Cómo se calcula el veredicto</a> · <a href="'+URL+'metodos/">Métodos</a> · <a href="'+URL+'pulso/">Pulso del mes</a> · <a href="'+URL+'">Inicio</a></p><p class="small">'+E(TESIS)+'</p></main><script defer src="'+URL+'visita.js"></script></body>',s,count=1,flags=re.S)
     open(f,"w").write(con_otras(s,aid));n_a+=1
 # fragmentos para las Pages Functions (personas y trabajos sin página estática): 64 archivos cada uno

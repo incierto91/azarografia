@@ -12,6 +12,18 @@ El artículo tiene su propia versión (la de su registro en Zenodo, hoy v1.1); e
 
 ## [Sin publicar]
 
+## [1.4.1] - 2026-12-06
+
+Parche para que cada investigadora e investigador se encuentre y vea algo propio. No cambia ninguna cifra ni ningún veredicto.
+
+### Cambiado
+- «Tus gemelos con nombre» (recalibrado) aparece en el perfil de toda persona con alguna obra del conjunto de 10,000 mundos, sobre su obra más citada: 9,827 personas (antes 589). Comprobación sellada antes de correr (prereg-taleb, nota 3): cobertura de la banda del 80 % 77.5 % [76.7–78.4], n = 9,827. «Una obra contra las probabilidades» en el perfil no pasó su comprobación (11.15 % frente a [9 %, 11 %]) y no se muestra; sigue en la ficha de cada obra.
+- Búsqueda: prefiere el perfil principal frente a duplicados de OpenAlex con el nombre en otro orden (p. ej. «Venegas» abría «Venegas-Martínez Francisco», 1 trabajo). En la sonda de 1,998 personas con 5 o más trabajos, «Apellido Nombre» acierta al primer resultado en 1,991 (antes 1,960) y ningún duplicado queda arriba del perfil principal (antes 12 casos).
+- Perfil: «¿También eres tú?» con los perfiles del mismo nombre y «Ver juntos».
+- Imagen propia para compartir (X, WhatsApp, LinkedIn) en los 5,000 perfiles con página propia; el resto usa la imagen general.
+- Sin citas aún: en lugar de «más que el 0 %» y «0 de 100 historias», cuántos trabajos mexicanos del mismo año tampoco tenían citas a los tres años (conteo, n, OpenAlex). La frase de persistencia solo aparece a quien arrancó en el 10 % superior.
+- «1 cita» y «1 trabajo» en singular en el sitio, las páginas estáticas y las fichas.
+
 ## [1.4.0] - 2026-12-06
 
 Versión menor: el universo del mapa pasa a ser «hecho en México» sin el recorte por campo de OpenAlex. Cambian las cifras publicadas (el 9.8×, el 35 %, el 27.2 %, los gemelos y el mapa); la conclusión (cola pesada de citas, 80 % de cobertura con intervalos) se mantiene. El artículo nuevo (v2.0, preregistrado) está en Zenodo: https://doi.org/10.5281/zenodo.24900946.

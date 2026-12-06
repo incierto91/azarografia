@@ -255,7 +255,7 @@ function timeline(full){const el=$("r3tl");if(!hist){el.hidden=true;return}el.hi
   const g=c.getContext("2d"),W=c.width,H=c.height,ny=h.Y1-h.y0+1,mx=Math.max(1,...Object.values(h.tot)),bw=W/ny,yr=Math.min(h.Y1,h.y0+Math.floor(h.pos));
   g.clearRect(0,0,W,H);for(let y=h.y0;y<=h.Y1;y++){const v=h.tot[y]||0,bh=(H-14*(W/c.clientWidth))*v/mx;g.fillStyle=y<=yr?"#e9dcb8":"#3a4466";g.fillRect((y-h.y0)*bw+1,H-bh,Math.max(1,bw-2),bh)}
   let acc=0;for(let y=h.y0;y<=yr;y++)acc+=h.tot[y]||0;
-  $("r3tly").textContent=yr+" · "+fmt(h.tot[yr]||0)+" citas ese año · "+fmt(acc)+" acumuladas";
+  $("r3tly").textContent=yr+" · "+fmt(h.tot[yr]||0)+((h.tot[yr]||0)===1?" cita":" citas")+" ese año · "+fmt(acc)+" acumuladas";
   if(full)$("r3tlk").textContent=(RM?"Movimiento reducido: sin pulsos animados. ":"")+"1 pulso = "+h.k+(h.k===1?" cita":" citas")+" · dorado: desde un trabajo del mapa · desde fuera: citas de trabajos que no están en el mapa"}
 // ---------- leyenda de tamaño: radio real a la distancia del centro de la vista ----------
 function leyenda(){const c=$("r3leg");if(!c)return;const d=Math.min(devicePixelRatio||1,2),W=c.clientWidth,H=c.clientHeight;if(c.width!==W*d||c.height!==H*d){c.width=W*d;c.height=H*d}
@@ -265,7 +265,7 @@ function leyenda(){const c=$("r3leg");if(!c)return;const d=Math.min(devicePixelR
   g.fillStyle="#7d88a8";g.fillText("a la distancia del centro de la vista",0,14);
   [10,100,1000].forEach((v,k)=>{const r=K_RADIO*Math.sqrt(v)*s,rr=Math.min(17,Math.max(0.8,r)),cx=36+k*78,cy=57;
     g.beginPath();g.arc(cx,cy,rr,0,7);g.strokeStyle="#c9d3ee";g.lineWidth=1;g.setLineDash(r>17?[3,3]:[]);g.stroke();g.setLineDash([]);
-    g.fillStyle="#c9d3ee";g.textAlign="center";g.fillText(fmt(v)+" citas",cx,80)});
+    g.fillStyle="#c9d3ee";g.textAlign="center";g.fillText(fmt(v)+((v)===1?" cita":" citas")+"",cx,80)});
   g.textAlign="left";g.fillStyle="#7d88a8";g.fillText("punteado: no cabe · el halo no cuenta",0,97)}
 function marcas(){const c=$("r3ov");if(!c)return;const d=Math.min(devicePixelRatio||1,2),W=wrap.clientWidth,H=wrap.clientHeight;if(c.width!==Math.round(W*d)||c.height!==Math.round(H*d)){c.width=W*d;c.height=H*d}
   const g=c.getContext("2d");g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,W,H);if(flight&&(now()-flight.t0)/flight.dur<0.7)return;
@@ -284,7 +284,7 @@ function marcas(){const c=$("r3ov");if(!c)return;const d=Math.min(devicePixelRat
   for(const i of sel.works){proyectar(i,v);if(v.z>1)continue;const x=(v.x+1)/2*W,y=(1-v.y)/2*H,rp=rad[i]*f/camera.position.distanceTo(V(i));g.globalAlpha=i===tgt?1:0.6;g.beginPath();g.arc(x,y,rp+(i===tgt?6:3.5),0,7);g.stroke()}
   g.globalAlpha=1;if(tgt>=0){proyectar(tgt,v);if(v.z<=1){const x=(v.x+1)/2*W,y=(1-v.y)/2*H,rp=rad[tgt]*f/camera.position.distanceTo(V(tgt));
     g.font="400 12px system-ui,-apple-system,sans-serif";g.fillStyle="#ffe2c2";g.textAlign="left";g.textBaseline="middle";g.shadowColor="#000";g.shadowBlur=6;
-    {const t="Tu trabajo más citado · "+fmt(tm)+" citas",w=g.measureText(t).width;let xx=x+rp+12;if(xx+w>W-8)xx=x-rp-12-w;if(xx<8)xx=Math.max(8,W-8-w);g.fillText(t,xx,y)}g.shadowBlur=0}}}
+    {const t="Tu trabajo más citado · "+fmt(tm)+((tm)===1?" cita":" citas")+"",w=g.measureText(t).width;let xx=x+rp+12;if(xx+w>W-8)xx=x-rp-12-w;if(xx<8)xx=Math.max(8,W-8-w);g.fillText(t,xx,y)}g.shadowBlur=0}}}
 // ---------- foco en un trabajo: viaje, resaltado (sus autores, quién lo cita) y ficha con ganchos ----------
 const corto=(s,n=46)=>s.length>n?s.slice(0,n-1)+"…":s;
 const autoresDe=i=>[...new Set(D.nodes[i][6].map(a=>D.pa[a]).filter(p=>p!=null))];
@@ -306,8 +306,8 @@ function enfocar(i,o={}){if(!R3.listo||i==null||i<0)return;if(!R3.activo)R3.tres
   hist=null;if(pulse)pulse.visible=false;if(R3.cola)R3.cola.visible=false;if(citeLines)citeLines.visible=false;$("r3tl").hidden=true;
   const ps=autoresDe(i),co=new Set();for(const p of ps)for(const n of PW[p])if(n!==i)co.add(n);
   foco={i,ps,co,ci:citantes(i),gem:o.gem!=null?o.gem:-1,nota:o.nota||"",kco:0,kci:0};sel=null;colorFoco();marcarHaces(new Set(foco.gem>=0?[i,foco.gem]:[i]));
-  etiq=[{i,txt:corto(D.nodes[i][0])+" · "+fmt(D.nodes[i][4])+" citas",col:"#ffd2a1"}];
-  if(foco.gem>=0)etiq.push({i:foco.gem,txt:"su gemelo · "+fmt(D.nodes[foco.gem][4])+" citas",col:"#bfe0ff"});
+  etiq=[{i,txt:corto(D.nodes[i][0])+" · "+fmt(D.nodes[i][4])+((D.nodes[i][4])===1?" cita":" citas")+"",col:"#ffd2a1"}];
+  if(foco.gem>=0)etiq.push({i:foco.gem,txt:"su gemelo · "+fmt(D.nodes[foco.gem][4])+((D.nodes[foco.gem][4])===1?" cita":" citas")+"",col:"#bfe0ff"});
   const fin=foco.gem>=0?(()=>{const A=V(i),B=V(foco.gem),m=A.clone().lerp(B,0.5);const d=new THREE.Vector3().subVectors(B,A);return {yaw:yawBien(Math.atan2(d.x,d.z)+Math.PI/2),pitch:0.42,dist:Math.max(520,A.distanceTo(B)*1.25),t:m}})():orbitaHacia(i);
   volarA(fin,fin.t,()=>{});fichaTrabajo(i);R3.foco=D.nodes[i][9]}
 function salirFoco(silencioso){if(!foco&&!etiq.length)return;foco=null;etiq=[];marcarHaces(null);if(!silencioso){fcol();pintar();if(edges)edges.material.uniforms.base.value=R3.calidad==="alta"?0.095:0.085}
@@ -322,7 +322,7 @@ function fichaTrabajo(i){const el=$("r3fi");if(!el)return;if(window.VIVO&&VIVO.c
   const au=ps.slice(0,6).map(p=>'<a href="#" data-p="'+p+'">'+esc(D.P[p][0])+'</a>').join(", ")+(ps.length>6?" y otros":"");
   const gl=g&&g.l[i]>=0?'<p class="r3gm">Sus '+fmt(g.n[i])+' gemelos ('+NIVEL[g.l[i]]+') van de '+fmt(Math.round(g.p10[i]))+' a '+fmt(Math.round(g.p90[i]))+' citas entre el percentil 10 y el 90.</p>':"";
   let nota=foco.nota;if(foco.gem>=0){const j=foco.gem,c1=D.nodes[i][4],c2=D.nodes[j][4];
-    nota='Gemelo de «'+esc(corto(D.nodes[j][0],60))+'»: '+(g&&g.l[j]>=0?NIVEL[g.l[j]]:"mismas características ex ante")+'. Uno tiene '+fmt(Math.max(c1,c2))+' citas y el otro '+fmt(Math.min(c1,c2))+'. Al publicarse eran iguales en eso; el destino, no.'}
+    nota='Gemelo de «'+esc(corto(D.nodes[j][0],60))+'»: '+(g&&g.l[j]>=0?NIVEL[g.l[j]]:"mismas características ex ante")+'. Uno tiene '+fmt(Math.max(c1,c2))+((Math.max(c1,c2))===1?' cita':' citas')+' y el otro '+fmt(Math.min(c1,c2))+'. Al publicarse eran iguales en eso; el destino, no.'}
   el.innerHTML='<button class="r3x" aria-label="Cerrar ficha">×</button><div class="r3cle">TRABAJO</div><b>'+esc(nd[0])+'</b><small>'+nd[1]+' · '+esc(nd[2]||"sin revista")+'</small>'+(window.VIVO?VIVO.cabecera("t",i)+'<p class="r3sh">'+VIVO.boton("t",i)+'</p>':'')+
     (au?'<p class="r3au">'+au+'</p>':'')+'<p class="r3n"><b>'+fmt(nd[4])+'</b> citas'+(nd[7]>0?' · percentil justo '+Math.round(nd[7]*100):'')+'</p>'+gl+
     (nota?'<p class="r3nota">'+nota+'</p>':'')+(window.VIVO&&VIVO.secundarios("t",i)?'<p class="vva">'+VIVO.secundarios("t",i)+'</p>':'')+botonesHTML("t")+
@@ -330,7 +330,7 @@ function fichaTrabajo(i){const el=$("r3fi");if(!el)return;if(window.VIVO&&VIVO.c
   el.hidden=false;ganchos(el,"t")}
 function fichaPersona(s){const el=$("r3fi");if(!el)return;const ps=s.ps,ws=[...s.works],t=masCitado(ws,-1),tot=ws.reduce((x,n)=>x+D.nodes[n][4],0);
   el.innerHTML='<button class="r3x" aria-label="Cerrar ficha">×</button><div class="r3cle">PERFIL</div><b>'+ps.map(p=>esc(D.P[p][0])).join(" · ")+'</b>'+
-    '<small>'+fmt(ws.length)+(ws.length===1?' trabajo':' trabajos')+' en el mapa · '+fmt(tot)+' citas</small>'+(window.VIVO?VIVO.cabecera("p",ps)+'<p class="r3sh">'+VIVO.boton("p",ps)+'</p>':'')+(t>=0?'<p class="r3n">Tu trabajo más citado: «'+esc(corto(D.nodes[t][0],70))+'», '+fmt(D.nodes[t][4])+' citas.</p>':'')+(window.VIVO?'<p class="vva">'+VIVO.secundarios("p",ps)+'</p>':'')+
+    '<small>'+fmt(ws.length)+(ws.length===1?' trabajo':' trabajos')+' en el mapa · '+fmt(tot)+((tot)===1?' cita':' citas')+'</small>'+(window.VIVO?VIVO.cabecera("p",ps)+'<p class="r3sh">'+VIVO.boton("p",ps)+'</p>':'')+(t>=0?'<p class="r3n">Tu trabajo más citado: «'+esc(corto(D.nodes[t][0],70))+'», '+fmt(D.nodes[t][4])+((D.nodes[t][4])===1?' cita':' citas')+'.</p>':'')+(window.VIVO?'<p class="vva">'+VIVO.secundarios("p",ps)+'</p>':'')+
     botonesHTML("p")+'<p class="r3cl"><span class="r3cle"><i style="background:#ffb35c"></i>tus trabajos</span> <span class="r3cle"><i style="background:#7fd8c6"></i>de tus coautores</span> <span class="r3cle"><i style="background:#e9dcb8"></i>quién te cita o citas</span> </p>';
   el.hidden=false;ganchos(el,"p")}
 function ganchos(el,tipo){el.querySelector(".r3x").onclick=()=>{el.hidden=true};if(window.VIVO)VIVO.enganchar(el);
@@ -358,13 +358,13 @@ function paradas(){const RG=D.rigor||{},gm=RG.gemelos||{},cm=RG.concentracion_mx
       ir:()=>{salirFoco();volarA(vistaInicial(),null,()=>{})}},
     {t:"Pocos se llevan mucho",x:"Brillan solo los trabajos del 1% más citado. Entre todos reúnen el "+pcs((cm.valor||{}).top1||0)+" de las citas del campo. Aquí el promedio no describe a nadie.",n:"n = "+fmt(cm.n||NN)+" trabajos; top 1% = "+fmt(top.length),f:"OpenAlex; concentración en datos/rigor.json",
       ir:()=>{salirFoco(true);cur=base.slice();const T=new Set(top);for(let k=0;k<NN;k++){if(!T.has(k)){cur[3*k]*=0.1;cur[3*k+1]*=0.1;cur[3*k+2]*=0.12}else{cur[3*k]*=1.05;cur[3*k+1]*=1.05;cur[3*k+2]*=1.05}}pintar();if(edges)edges.material.uniforms.base.value=0.08;
-        etiq=[{i:ord[0],txt:"el más citado · "+fmt(D.nodes[ord[0]][4])+" citas",col:"#f3e6c4"}];const c=new THREE.Vector3();top.forEach(k=>c.add(V(k)));c.multiplyScalar(1/top.length);volarA({yaw:0.45,pitch:0.34,dist:2600,t:c},c,()=>{})}}];
-  if(rg){const [h,l]=rg.par;L.push({t:"Gemelos con otro destino",x:"Estos dos son gemelos del nivel más estricto: misma revista, mismo año, mismo número de autores y mismo rango de referencias. Uno tiene "+fmt(D.nodes[h][4])+" citas y el otro "+fmt(D.nodes[l][4])+". Misma receta, otro planeta. Y no es un caso raro: entre gemelos (iguales en lo que se ve al publicar), el del percentil 90 suele tener "+(gm.razon_p90_p10_mediana||0).toFixed(1)+" veces las citas del percentil 10.",n:"mediana; n = "+fmt(gm.n||0)+" artículos con 10 años o más; par mostrado: el contraste más claro del nivel más estricto",f:"OpenAlex; analisis/gemelos.py",
+        etiq=[{i:ord[0],txt:"el más citado · "+fmt(D.nodes[ord[0]][4])+((D.nodes[ord[0]][4])===1?" cita":" citas")+"",col:"#f3e6c4"}];const c=new THREE.Vector3();top.forEach(k=>c.add(V(k)));c.multiplyScalar(1/top.length);volarA({yaw:0.45,pitch:0.34,dist:2600,t:c},c,()=>{})}}];
+  if(rg){const [h,l]=rg.par;L.push({t:"Gemelos con otro destino",x:"Estos dos son gemelos del nivel más estricto: misma revista, mismo año, mismo número de autores y mismo rango de referencias. Uno tiene "+fmt(D.nodes[h][4])+((D.nodes[h][4])===1?" cita":" citas")+" y el otro "+fmt(D.nodes[l][4])+". Misma receta, otro planeta. Y no es un caso raro: entre gemelos (iguales en lo que se ve al publicar), el del percentil 90 suele tener "+(gm.razon_p90_p10_mediana||0).toFixed(1)+" veces las citas del percentil 10.",n:"mediana; n = "+fmt(gm.n||0)+" artículos con 10 años o más; par mostrado: el contraste más claro del nivel más estricto",f:"OpenAlex; analisis/gemelos.py",
       ir:()=>{enfocar(h,{gem:l});$("r3fi").hidden=true}});
     L.push({t:"Un tercio",x:"Aquí brilla todo su grupo de gemelos, más claro cuantas más citas. Lo que se ve al publicar (revista o su cuartil, año, tema, autores, idioma, tipo y referencias) explica apenas el "+pcs(gm.R2||0)+" de la varianza de log(1 + citas); el "+pcs(gm.no_explicada||0)+" queda sin explicar: no estaba escrito en ningún lado el día que salieron. Con Semantic Scholar sale casi igual.",n:"R² en n = "+fmt(gm.n||0)+" artículos",f:"OpenAlex y Semantic Scholar; analisis/gemelos.py",
       ir:()=>{salirFoco(true);const G=rg.grupo,mx=Math.max(1,...G.map(k=>D.nodes[k][4]));cur=base.slice();for(let k=0;k<NN;k++){cur[3*k]*=0.1;cur[3*k+1]*=0.1;cur[3*k+2]*=0.12}
         for(const k of G){const f=0.25+0.75*Math.log1p(D.nodes[k][4])/Math.log1p(mx);cur[3*k]=C_CI.r*f;cur[3*k+1]=C_CI.g*f;cur[3*k+2]=C_CI.b*f}pintar();if(edges)edges.material.uniforms.base.value=0.06;
-        const gs=[...G].sort((x,y)=>D.nodes[y][4]-D.nodes[x][4]);etiq=gs.map((k,j)=>({i:k,txt:j===0||j===gs.length-1?fmt(D.nodes[k][4])+" citas":"",col:"#e9dcb8"}));const c=new THREE.Vector3();G.forEach(k=>c.add(V(k)));c.multiplyScalar(1/G.length);let r=0;G.forEach(k=>r=Math.max(r,V(k).distanceTo(c)));volarA({yaw:-0.35,pitch:0.4,dist:Math.max(800,r*2.4),t:c},c,()=>{})}})}
+        const gs=[...G].sort((x,y)=>D.nodes[y][4]-D.nodes[x][4]);etiq=gs.map((k,j)=>({i:k,txt:j===0||j===gs.length-1?fmt(D.nodes[k][4])+((D.nodes[k][4])===1?" cita":" citas")+"":"",col:"#e9dcb8"}));const c=new THREE.Vector3();G.forEach(k=>c.add(V(k)));c.multiplyScalar(1/G.length);let r=0;G.forEach(k=>r=Math.max(r,V(k).distanceTo(c)));volarA({yaw:-0.35,pitch:0.4,dist:Math.max(800,r*2.4),t:c},c,()=>{})}})}
   L.push({t:"El mejor trabajo, en cualquier momento",x:(I&&I.se_cumple?"En una carrera, el artículo más citado puede ser el primero, el último o cualquiera de en medio, con la misma probabilidad (la regla del impacto aleatorio de Sinatra y Barabási). ":"")+"Y el «rico se hace más rico» existe pero pesa poco: descontado lo que ya reproduce un reparto al azar, el apego preferencial añade β ≈ "+(RB.exceso_beta!=null?RB.exceso_beta.toFixed(2):"0.03")+". Menos de lo que cuentan los manuales. Ahora te toca: búscate.",
     n:(I&&I.se_cumple?"n = "+fmt(I.principal.n_personas)+" personas con 10 o más trabajos (KS p = "+I.principal.KS_uniforme.p.toFixed(2)+"); ":"")+"apego: nulo barajado",f:"OpenAlex; analisis/impacto_aleatorio.py y analisis/robustez.py",
     ir:()=>{salirFoco();volarA(vistaInicial(),null,()=>{autoRot=!RM;idleUntil=0})},fin:true});
@@ -422,8 +422,8 @@ R3.tarjeta=(W,H,opc={})=>{let s=sel||(typeof S!=="undefined"&&S.sel);const tI=op
   const nd=tI>=0?D.nodes[tI]:null,nombre=nd?nd[0]:D.P[p0][0];let fs=nd?46:66;const fmin=nd?30:44,lmax=nd?3:2;g.font="500 "+fs+"px system-ui,-apple-system,sans-serif";while(g.measureText(nombre).width>TW*(lmax-0.1)&&fs>fmin){fs-=2;g.font="500 "+fs+"px system-ui,-apple-system,sans-serif"}
   g.fillStyle="#ffffff";const nl=envolver(g,nombre,M,M+(nd?104:118),TW,fs*1.08,lmax);let yy=M+(nd?104:118)+(nl-1)*fs*1.08;
   const tot=ws.reduce((x,n)=>x+D.nodes[n][4],0);g.font="400 21px system-ui,-apple-system,sans-serif";g.fillStyle="#9aa4bd";yy+=40;
-  if(nd){let sub=nd[1]+(nd[2]?" · "+nd[2]:"");while(g.measureText(sub+" · "+fmt(nd[4])+" citas").width>TW&&sub.length>8)sub=sub.slice(0,-2);g.fillText((sub!==nd[1]+(nd[2]?" · "+nd[2]:"")?sub.replace(/\s+$/,"")+"…":sub)+" · "+fmt(nd[4])+" citas",M,yy)}
-  else g.fillText(fmt(ws.length)+(ws.length===1?" trabajo":" trabajos")+" · "+fmt(tot)+" citas",M,yy);
+  if(nd){let sub=nd[1]+(nd[2]?" · "+nd[2]:"");while(g.measureText(sub+" · "+fmt(nd[4])+((nd[4])===1?" cita":" citas")+"").width>TW&&sub.length>8)sub=sub.slice(0,-2);g.fillText((sub!==nd[1]+(nd[2]?" · "+nd[2]:"")?sub.replace(/\s+$/,"")+"…":sub)+" · "+fmt(nd[4])+((nd[4])===1?" cita":" citas")+"",M,yy)}
+  else g.fillText(fmt(ws.length)+(ws.length===1?" trabajo":" trabajos")+" · "+fmt(tot)+((tot)===1?" cita":" citas")+"",M,yy);
   const dato=opc.dato||(nd?"":(typeof hdText==="function"?hdText(p0,"su",64):""));g.font="400 29px system-ui,-apple-system,sans-serif";g.fillStyle="#f3e6c4";yy+=58;if(dato)yy+=(envolver(g,dato,M,yy,TW,39,(nl>1?4:5)+(H>650?1:0))-1)*39;
   const url=(siteURL?siteURL():location.origin+"/").replace(/^https?:\/\//,"").replace(/\/$/,"")+(nd?"/t/"+nd[9]:"/a/"+D.auth[D.P[p0][1][0]][0]);
   g.font="500 22px system-ui,-apple-system,sans-serif";g.fillStyle="#c8d0e4";g.fillText(url,M,H-M+8);if(opc.fuente){g.font="400 15px system-ui,-apple-system,sans-serif";g.fillStyle="#8d97ae";envolver(g,opc.fuente,M,H-M-40,TW,19,2)}
@@ -443,7 +443,7 @@ R3.tarjetaPNG=async(W,H,mime,q)=>{await document.fonts.load("500 60px system-ui,
 let rotV=0;function tick(){const t=now(),dt=Math.min(0.05,Math.max(0,t-(lastT||t)));lastT=t;
   if(R3.intro0==null)R3.intro0=t;if(!RM){const u=Math.min(1,(t-R3.intro0)/2.6);R3.uI.value=u;if(u<1&&!flight&&!ptrDown&&!sel&&!foco){const e=1-Math.pow(1-u,3);orbit.dist=zoomT*(1.28-0.28*e)}}
   if(!RM&&!R3.volo&&R3.uI.value>=1&&t-R3.intro0>3.4){R3.volo=true;if(!flight&&!ptrDown&&!sel&&!foco&&!tour&&!filtroOn()&&idleUntil<=now()){
-    let m=0;for(let i=1;i<NN;i++)if(D.nodes[i][4]>D.nodes[m][4])m=i;const fin=orbitaHacia(m,1250);etiq=[{i:m,txt:"el más citado · "+fmt(D.nodes[m][4])+" citas",col:"#f3e6c4"}];volarA(fin,fin.t,()=>{})}}
+    let m=0;for(let i=1;i<NN;i++)if(D.nodes[i][4]>D.nodes[m][4])m=i;const fin=orbitaHacia(m,1250);etiq=[{i:m,txt:"el más citado · "+fmt(D.nodes[m][4])+((D.nodes[m][4])===1?" cita":" citas")+"",col:"#f3e6c4"}];volarA(fin,fin.t,()=>{})}}
   if(flight){const u=Math.max(0,Math.min(1,(t-flight.t0)/flight.dur)),e=ease(u);camera.position.copy(flight.curva.getPointAt(e));
     const ahead=flight.curva.getPointAt(Math.min(1,e+0.06)),w=Math.min(1,Math.max(0,(u-0.45)/0.5)),lk=ahead.lerp(flight.mira,w*w*(3-2*w));camera.lookAt(lk);
     R3.uDof.fz.value=camera.position.distanceTo(flight.mira);R3.uDof.dof.value=RM?0:0.85*Math.sin(Math.PI*u);

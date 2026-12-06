@@ -86,7 +86,7 @@ def card(k,W,H):
         try: f2.set_variation_by_axes([30,420])
         except Exception: pass
         for ln in wrapd("«"+nodes[n][0]+"»",f2,3): dr.text((L,yy),ln,font=f2,fill=(28,29,33));yy+=40
-        meta=f"{g[0]} · {g[1]} · comparado con {fmt(g[3])} trabajos de ese subcampo y año"
+        meta=f"{g[0]} · {g[1]} · percentil frente a n = {fmt(g[3])} trabajos de ese subcampo y año · OpenAlex"
     else:
         t,meta=hd_text(k);f1=F("Literata",42,500)
         for ln in wrapd(t,f1,4): dr.text((L,yy),ln,font=f1,fill=(28,29,33));yy+=54

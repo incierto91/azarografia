@@ -1,0 +1,318 @@
+{
+ "personas": {
+  "personas": 24011,
+  "con_gemelos(Frente a sus gemelos)": 22289,
+  "veredicto_persona(VER.p, 1er perfil)": 2954,
+  "veredicto_persona_e": 307,
+  "alguna_obra_con_veredicto_e/i/b": 17145,
+  "alguna_obra_e": 4002,
+  "VN_alguna_obra": 9827,
+  "VN_alguna_obra_contra": 1732,
+  "VN_alguna_obra_gemelos3": 9827,
+  "mas_de_1_trabajo(Cuándo llegó)": 7018,
+  "un_solo_trabajo": 16993,
+  "VN_persona_clave": 2201,
+  "VN_S_mil_vidas": 589,
+  "VN_contra_autor": 60,
+  "VN_gemelos_con_nombre_perfil": 589,
+  "VN_despertar_mostrado": 1045,
+  "veredicto_persona_b": 288,
+  "cero_citas": 7533
+ },
+ "niveles": {
+  "1 Mil vidas (veredictos VN de autor)": 589,
+  "2 Veredicto persona: Más de lo que se veía venir": 261,
+  "3 Veredicto persona dentro/debajo": 2104,
+  "4 Sin veredicto de persona, pero alguna obra Contra las probabilidades (oculta en el perfil hoy salvo VN)": 893,
+  "5 Alguna obra «Más de lo que se veía venir»": 1819,
+  "6 Alguna obra con veredicto dentro/debajo": 11532,
+  "7 Solo comparación con gemelos (sin veredicto)": 5091,
+  "8 Nada comparativo (solo Otras historias/Arranque)": 1722
+ },
+ "ejemplos": {
+  "2 Veredicto persona: Más de lo que se veía venir": [
+   [
+    "Élisabeth Huybens",
+    "A5052122967",
+    5,
+    830
+   ],
+   [
+    "Kevin B. Grier",
+    "A5078081742",
+    7,
+    560
+   ],
+   [
+    "Mark Huggett",
+    "A5023779707",
+    5,
+    1347
+   ],
+   [
+    "Jesús Seade",
+    "A5024060103",
+    3,
+    357
+   ],
+   [
+    "Fernando Zapatero",
+    "A5005827573",
+    9,
+    609
+   ]
+  ],
+  "4 Sin veredicto de persona, pero alguna obra Contra las probabilidades (oculta en el perfil hoy salvo VN)": [
+   [
+    "Bruce D. Smith",
+    "A5053330088",
+    2,
+    748
+   ],
+   [
+    "Sastry Gouripathi Pantula",
+    "A5034574130",
+    1,
+    499
+   ],
+   [
+    "Wayne Arthur Fuller",
+    "A5053114801",
+    1,
+    499
+   ],
+   [
+    "Michael Ian Cragg",
+    "A5047716704",
+    1,
+    450
+   ],
+   [
+    "Mario Epelbaum",
+    "A5050370168",
+    2,
+    451
+   ]
+  ],
+  "1 Mil vidas (veredictos VN de autor)": [
+   [
+    "Graciela González-Farías",
+    "A5031359396",
+    18,
+    605
+   ],
+   [
+    "Carlos M. Urzúa",
+    "A5015304368",
+    36,
+    753
+   ],
+   [
+    "Gerardo Esquivel",
+    "A5090078931",
+    33,
+    1450
+   ],
+   [
+    "David S. Kaplan",
+    "A5110181144",
+    14,
+    823
+   ],
+   [
+    "Ignacio N. Lobato",
+    "A5049837856",
+    30,
+    1956
+   ]
+  ],
+  "7 Solo comparación con gemelos (sin veredicto)": [
+   [
+    "John Maron Abowd",
+    "A5080934644",
+    1,
+    249
+   ],
+   [
+    "César Sepúlveda",
+    "A5050326157",
+    1,
+    108
+   ],
+   [
+    "Sylvie Méléard",
+    "A5066951967",
+    1,
+    103
+   ],
+   [
+    "Ian R. MacLachlan",
+    "A5080640731",
+    1,
+    101
+   ],
+   [
+    "Alejandro Hernández D.",
+    "A5076395661",
+    2,
+    88
+   ]
+  ],
+  "6 Alguna obra con veredicto dentro/debajo": [
+   [
+    "Felipe B. Larraín",
+    "A5112199804",
+    5,
+    279
+   ],
+   [
+    "Ernesto Beltrán",
+    "A5016523863",
+    1,
+    50
+   ],
+   [
+    "Michel B. C. Sokolowski",
+    "A5060132330",
+    1,
+    43
+   ],
+   [
+    "François Tonneau",
+    "A5085899898",
+    1,
+    43
+   ],
+   [
+    "Esteve Freixa i Baqué",
+    "A5112023182",
+    1,
+    43
+   ]
+  ],
+  "8 Nada comparativo (solo Otras historias/Arranque)": [
+   [
+    "Stanley Fischer",
+    "A5111448825",
+    1,
+    185
+   ],
+   [
+    "Donald Brash",
+    "A5088966555",
+    1,
+    185
+   ],
+   [
+    "Miguel Mancera",
+    "A5017514969",
+    1,
+    185
+   ],
+   [
+    "Josef Tošovský",
+    "A5024176949",
+    1,
+    185
+   ],
+   [
+    "Sebastián Edwards",
+    "A5082479626",
+    1,
+    167
+   ]
+  ],
+  "3 Veredicto persona dentro/debajo": [
+   [
+    "Dipendra Sinha",
+    "A5109337929",
+    7,
+    334
+   ],
+   [
+    "Agustín G. Carstens",
+    "A5063992517",
+    5,
+    118
+   ],
+   [
+    "Luis Rentería Guerrero",
+    "A5087124428",
+    5,
+    91
+   ],
+   [
+    "Teresa Bracho",
+    "A5071932431",
+    3,
+    74
+   ],
+   [
+    "José Julián Sidaoui",
+    "A5071175789",
+    7,
+    101
+   ]
+  ],
+  "5 Alguna obra «Más de lo que se veía venir»": [
+   [
+    "Antonio Ladrón‐de‐Guevara",
+    "A5080777824",
+    1,
+    136
+   ],
+   [
+    "Gustavo E. Sain",
+    "A5069046658",
+    2,
+    51
+   ],
+   [
+    "Omar Guerrero",
+    "A5102998817",
+    1,
+    33
+   ],
+   [
+    "M.P Jimánez Silva",
+    "A5023310542",
+    1,
+    33
+   ],
+   [
+    "Pedro Aspe",
+    "A5081799145",
+    2,
+    53
+   ]
+  ]
+ },
+ "n_trabajos_por_persona(10=10+)": {
+  "1": 16993,
+  "2": 3018,
+  "3": 1273,
+  "4": 723,
+  "5": 455,
+  "6": 290,
+  "7": 191,
+  "8": 146,
+  "9": 144,
+  "10": 778
+ },
+ "trabajos": {
+  "trabajos": 24791,
+  "ver_sin_info": 940,
+  "con_gemelos": 22605,
+  "VN_obra": 11512,
+  "VN_contra": 1161,
+  "ver_encima": 2516,
+  "ver_vacío": 2186,
+  "ver_dentro": 14453,
+  "ver_debajo": 1159,
+  "cero_citas": 9826,
+  "ver_pronto": 3537,
+  "anio>=2024": 3812
+ },
+ "VN_a_claves": 2365,
+ "VN_obras": 11512
+}

@@ -1,0 +1,13 @@
+{
+ "personas": 24011,
+ "comparativo_con_n (gemelos, percentil justo, veredicto o 10k mundos)": 23347,
+ "solo_gemelos_o_percentil (sin veredicto ni 10k)": 19750,
+ "nada_comparativo": 664,
+ "10k_mundos_antes": 1460,
+ "10k_mundos_despues": 10128,
+ "veredicto_persona_o_10k_antes": 3597,
+ "veredicto_persona_o_10k_despues": 10662,
+ "cero_citas (antes: «0 de 100 historias» y «más que el 0 %»; después: conteo amable)": 7533,
+ "gemelos_con_nombre_en_perfil_antes": 589,
+ "gemelos_con_nombre_en_perfil_despues": 9827
+}

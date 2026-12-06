@@ -11,7 +11,7 @@ export async function ficha(env,request,tipo,id){
   try{I=await (await env.ASSETS.fetch(new URL(base+"datos/fichas/indice.json"))).json()}catch(e){}
   const x=F[id];if(!x)return null;const canon=(I.url||base)+tipo+"/"+id+"/";
   let ld,titulo,h1,app,mas="";
-  if(tipo==="a"){titulo=x.ti||(x.n+" · Azarografía");h1=x.n;app=base+"#/a/"+id;mas=(x.w&&x.w.length?"<h2>Trabajos más citados</h2><ul>"+x.w.map(([h,w,c])=>'<li><a href="'+base+"t/"+w+'/">'+esc(h)+"</a> ("+c+" citas)</li>").join("")+"</ul>":"");ld={"@type":"Person","@id":canon,"name":x.n,"url":canon,"sameAs":x.s,"affiliation":x.af.map(n=>({"@type":"Organization","name":n}))}}
+  if(tipo==="a"){titulo=x.ti||(x.n+" · Azarografía");h1=x.n;app=base+"#/a/"+id;mas=(x.w&&x.w.length?"<h2>Trabajos más citados</h2><ul>"+x.w.map(([h,w,c])=>'<li><a href="'+base+"t/"+w+'/">'+esc(h)+"</a> ("+c+(+c===1?" cita)":" citas)")+"</li>").join("")+"</ul>":"");ld={"@type":"Person","@id":canon,"name":x.n,"url":canon,"sameAs":x.s,"affiliation":x.af.map(n=>({"@type":"Organization","name":n}))}}
   else{titulo=x.ti||(x.h.slice(0,90)+" · Azarografía");h1=x.h;app=x.a.length?base+"#/a/"+x.a[0][1]:base;
     ld={"@type":"ScholarlyArticle","@id":canon,"headline":x.h,"name":x.h,"datePublished":String(x.y),"url":canon,"sameAs":["https://openalex.org/"+id].concat(x.d?["https://doi.org/"+x.d]:[]),
       "author":x.a.map(([n,a])=>({"@type":"Person","name":n,"url":(I.url||base)+"a/"+a+"/"})),"interactionStatistic":{"@type":"InteractionCounter","interactionType":"https://schema.org/CiteAction","userInteractionCount":x.c}};

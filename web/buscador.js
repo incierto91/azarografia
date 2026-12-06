@@ -108,9 +108,10 @@ function search(I,query,lim=10){
   const need=q.length>=3?q.length-1:q.length;
   let res=[];
   for(const [p,s] of sc){const h=hits.get(p);if(h<need)continue;
-    const nameT=I.pt[p].length;let bonus=Math.log10(1+P[p][7])*0.35+(h>=q.length?1:0);
-    // bonificación si el orden coincide con el nombre principal
-    const key=nrm(P[p][0]);if(key===q.join(" "))bonus+=1.5;else if(key.startsWith(q.join(" ")))bonus+=0.6;
+    // tamaño del nombre principal (no de todas sus variantes: un perfil con muchas variantes no debe perder contra un duplicado de 1 trabajo)
+    const nameT=toks(P[p][0]).length;let bonus=Math.log10(1+P[p][7])*0.6+(h>=q.length?1:0);
+    // bonificación si el orden coincide con el nombre principal (con una sola palabra no: «Venegas» no debe preferir «Venegas-Martínez Francisco», 1 trabajo)
+    const key=nrm(P[p][0]),qs=q.join(" ");if(key===qs||(q.length>=2&&key.split(" ").sort().join(" ")===q.slice().sort().join(" ")))bonus+=1.5;else if(q.length>=2&&key.startsWith(qs))bonus+=0.6;
     res.push({p,s:s+bonus-0.04*Math.max(0,nameT-q.length)})}
   res.sort((a,b)=>b.s-a.s);res=res.slice(0,lim);
   // títulos

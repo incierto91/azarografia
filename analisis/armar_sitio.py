@@ -131,6 +131,26 @@ for k in ("pj_meta",):
 _vn=os.path.join(os.path.dirname(os.path.abspath(__file__)),"..","datos","vn")
 if os.path.exists(os.path.join(_vn,"a.json")):
     import shutil;shutil.rmtree(os.path.join(OUT,"datos","vn"),ignore_errors=True);shutil.copytree(_vn,os.path.join(OUT,"datos","vn"))
+    # v1.4.1 (nota 3 sellada, prereg-taleb 8eedb6f): «Tus gemelos con nombre» en el perfil de toda persona con alguna obra del conjunto,
+    # sobre su obra más citada del conjunto. Solo si la comprobación C1 pasa (cobertura de la banda 80 % en [75 %, 85 %] y el IC95 la toca).
+    import math as _m
+    _vo={};[_vo.update(json.load(open(f))) for f in glob.glob(os.path.join(OUT,"datos","vn","o","*.json"))]
+    _pw={}
+    for _i,_nd in enumerate(D["nodes"]):
+        if _nd[9] in _vo:
+            for _a in _nd[6]: _pw.setdefault(D["pa"][_a],set()).add(_i)
+    _tp={_p:max(_ws,key=lambda i:(D["nodes"][i][4],-i)) for _p,_ws in _pw.items()}
+    _k=sum(0.1<=_vo[D["nodes"][i][9]]["x"]<=0.9 for i in _tp.values());_n=len(_tp)
+    def _wil(k,n,z=1.96):
+        p=k/n;d=1+z*z/n;c=(p+z*z/(2*n))/d;h=z*_m.sqrt(p*(1-p)/n+z*z/(4*n*n))/d;return [c-h,c+h]
+    _ic=_wil(_k,_n) if _n else [0,0];_pt=_k/_n if _n else 0
+    _A=json.load(open(os.path.join(OUT,"datos","vn","a.json")))
+    if _n and 0.75<=_pt<=0.85 and _ic[0]<=0.85 and _ic[1]>=0.75:
+        _A["tp"]={str(_p):int(D["nodes"][i][9][1:]) for _p,i in _tp.items()}
+        _A["meta"]["cal"]["gemelos_perfil"]={"v":round(_pt,4),"ic":[round(_ic[0],4),round(_ic[1],4)],"meta":0.8,"n":_n,"pasa":True,"nota":"prereg-taleb nota 3 (8eedb6f), C1"}
+        print("gemelos con nombre en perfiles:",_n,"personas; C1",round(100*_pt,1),"%")
+    else: print("AVISO: C1 no pasa; «Tus gemelos con nombre» queda fuera de los perfiles sin datos de autor")
+    json.dump(_A,open(os.path.join(OUT,"datos","vn","a.json"),"w"),ensure_ascii=False,separators=(",",":"))
 # otras obras de cada persona (fuera del mapa): archivos estáticos datos/otras/NNN.json (analisis/otras_obras.py; no cambia ninguna cifra)
 if glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)),"..","datos","otras_obras","lotes","lote_*.json.gz")):
     sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));import otras_obras;otras_obras.armar(OUT)

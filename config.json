@@ -1,5 +1,5 @@
 {
- "version": "1.4.0",
+ "version": "1.4.1",
  "sitio": {
   "nombre": "Azarografía",
   "subtitulo": "el azar en las citas de la {corto} de {pais}",
@@ -23,10 +23,10 @@
  "cf_analytics_token": "",
  "og_max": 5000,
  "imagenes_compartir": {
-  "base": "https://img.azarografia.com/",
+  "base": "",
   "bucket": "azarografia-og",
   "ext": "jpg",
-  "_nota": "marcador: dominio público del bucket R2 (aún no existe; el despliegue espera aprobación de Mauricio). Vacío = imágenes PNG estáticas en Pages como antes."
+  "_nota": "v1.4.1: vacío = tarjetas PNG por persona en Pages (og.py, hasta og_max). Para volver a la ego-red 3D en R2 (img.azarografia.com, aún sin imágenes): poner https://img.azarografia.com/ y subir og_r2/ con subir_r2.py."
  },
  "_dominio_nota": "Dominio en compra: primero azarografia.com (quizá .mx después). Se puede cambiar aquí o con la variable de entorno AZAR_DOMINIO (p. ej. AZAR_DOMINIO=https://otro.mx).",
  "contacto": "montiel.caos@gmail.com",
