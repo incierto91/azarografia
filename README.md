@@ -1,29 +1,38 @@
 # Azarografía: el azar en las citas de la economía de México
 
-En la economía hecha en México, lo que se ve al publicar un trabajo explica apenas un tercio de cuántas citas llega a
-tener (R² = 0.35 en escala log(1 + citas)); el resto lo deciden el azar y lo que nadie puede anticipar al publicar.
+Mapa abierto de 21,763 trabajos de economía con al menos un autor con afiliación en México (OpenAlex, descargado el
+5 de diciembre de 2026). Sitio: **https://azarografia.com/economia/** · Artículo: [`articulo/azarografia.pdf`](articulo/azarografia.pdf)
 
-Sitio: https://azarografia.com/economia/ · Métodos: `/metodos` · Para agentes de IA: `/llms.txt`
+## Qué encontramos
+| Cifra | Valor | IC 95 % | n | Método |
+|---|---|---|---|---|
+| Razón p90/p10 de citas entre gemelos (mediana) | 9.8 | [9.6, 10.3] | 10,635 | gemelos + bootstrap de 1,000 réplicas |
+| R² de lo visible al publicar, en log(1 + citas) | 0.35 | [0.34, 0.37] | 10,635 | promedio de gemelos + recalibración lineal; bootstrap |
+| Proporción de citas del 1 % más citado | 27.2 % | [25.0, 29.4] | 21,763 | cociente sobre citas totales; bootstrap |
+
+Fuente de las tres: OpenAlex (`cited_by_count`). «Gemelos»: trabajos iguales en lo que se ve al publicar (revista, año,
+número de autores, rango de referencias, y niveles más amplios). La parte no explicada mezcla azar con factores que no se
+observan; el análisis es descriptivo, no causal. Límites y pruebas adversarias: [`AUDITORIA.md`](AUDITORIA.md).
 
 ## Qué hay aquí
-- `descarga/` baja de OpenAlex los 21,763 trabajos, sus citas y los datos de comparación (API pública, sin clave).
-- `analisis/` calcula todo: gemelos, R², colas, robustez, auditoría, veredicto del 80 %, pulso del mes; arma el sitio.
-- `web/` el sitio (red 3D con three.js, sin frameworks). `cloudflare/` el Worker (perfiles con ORCID, novedades, buzón) y las Functions.
-- `despliegue/` un solo comando para desplegar en Cloudflare (simula por omisión).
+- `descarga/` baja de OpenAlex los trabajos, sus citas y los datos de comparación (API pública, sin clave).
+- `analisis/` calcula todo: gemelos, R², colas, robustez, auditoría; arma el sitio.
+- `web/` el sitio (red 3D con three.js, sin frameworks). `cloudflare/` el Worker y las Functions. `despliegue/` el despliegue (simula por omisión).
+- `articulo/` el artículo corto (LaTeX, PDF y script de la figura).
 - `datos/referencia/cifras_publicadas.json` las cifras publicadas, contra las que se compara cada reproducción.
+- `datos/derivados/` tablas derivadas (CSV) con su `MANIFIESTO.json`; los CSV grandes van en el depósito de Zenodo.
 
 ## Reproducir
 ```
 pip install -r requirements.txt
-make reproducir        # o ./reproducir.sh   (descarga de OpenAlex → cifras → sitio → validación)
+make reproducir        # descarga de OpenAlex → cifras → sitio → validación
 make cifras            # solo recalcula con los datos ya descargados y compara con las publicadas
 ```
-Semillas fijas; tolerancias en `reproducir.py`. Los datos grandes no van en git: se regeneran o se bajan del release.
+Semillas fijas; tolerancias en `reproducir.py`. Los datos grandes no van en git: se regeneran o se bajan del depósito de Zenodo.
 
 ## Documentos
-`PRERREGISTRO.md` (prueba del resumen, 5 dic 2026 15:50) · `AUDITORIA.md` (todos los ataques, también los que pegaron) ·
-`MANTENIMIENTO.md` · `CHANGELOG.md` · `CONTRIBUTING.md`
+`PRERREGISTRO.md` (prueba del resumen, 5 dic 2026 15:50, hora de Ciudad de México) · `AUDITORIA.md` · `MANTENIMIENTO.md` · `CHANGELOG.md` · `CONTRIBUTING.md`
 
-## Licencias
-Código MIT (`LICENSE`). Datos derivados y textos CC BY 4.0 (`LICENSE-DATOS.md`). Datos de origen OpenAlex, CC0.
-Cómo citar: `CITATION.cff`. Contacto: montiel.caos@gmail.com · Mauricio Montiel, ORCID 0009-0007-3344-6243.
+## Licencias y cita
+Código MIT (`LICENSE`). Datos derivados y textos CC BY 4.0 (`LICENSE-DATOS.md`). Datos de origen: OpenAlex, CC0.
+Cómo citar: `CITATION.cff`. Autor: Mauricio Montiel, ORCID [0009-0007-3344-6243](https://orcid.org/0009-0007-3344-6243). Contacto: montiel.caos@gmail.com

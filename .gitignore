@@ -56,3 +56,7 @@ og_portada/render_*.png
 pwa_check.json
 reproducibilidad.json
 herramientas/
+articulo/*.aux
+articulo/*.log
+articulo/*.out
+articulo/*.png

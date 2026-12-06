@@ -1,6 +1,6 @@
 import sys as _s,os as _o;_s.path.insert(0,_o.path.join(_o.path.dirname(_o.path.abspath(__file__)),".."));import campo as CP
 import json,sys,os,time
-sys.path.insert(0,"/workspace/incierto-ideas/mapa-azar/datos")
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import hist; from hist import api
 OUT="mundo_hist_anual.json"
 R=json.load(open(OUT)) if os.path.exists(OUT) else {}

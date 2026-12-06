@@ -13,7 +13,7 @@ import json,glob,collections,os,sys,numpy as np
 from scipy.special import gammaln
 from scipy.optimize import minimize,minimize_scalar
 from multiprocessing import Pool
-sys.path.insert(0,"/workspace/incierto-ideas/mapa-azar/datos"); import csn
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import csn
 SEED=20261205
 F=json.load(open("../datos/universo.json")); SJ=json.load(open("../datos/series.json")); done=set(SJ["done"])
 N=len(F); Y0,Y1,YE=1950,2026,2025; T=Y1-Y0+1; MAXA=40

@@ -4,7 +4,7 @@ import json,csv,sys,os,collections,urllib.request,numpy as np
 sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),".."));import campo as CP
 SCC=CP.PAIS.get("scielo_coleccion","")
 from scipy.stats import spearmanr
-sys.path.insert(0,"/workspace/incierto-ideas/mapa-azar/datos")
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from csn import analisis
 rng=np.random.default_rng(7)
 U=json.load(open("../datos/universo.json")); SRC={s["id"]:s for s in json.load(open("../datos/fuentes.json"))}

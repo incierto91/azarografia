@@ -1,7 +1,7 @@
 # Auditoría: todos los ataques a la tesis, también los que pegaron
 
 Tesis: en la economía hecha en México, lo que se ve al publicar un trabajo explica apenas un tercio de cuántas citas llega
-a tener (R² = 0.35 en escala log(1 + citas)); el resto lo deciden el azar y lo que nadie puede anticipar al publicar.
+a tener (R² = 0.35 en escala log(1 + citas)); el resto queda sin explicar: mezcla azar con lo que no se ve al publicar.
 
 Aquí está cada prueba que se hizo para tumbarla, con su resultado, aunque haya obligado a corregir algo. Los datos de cada
 fila están en `datos/auditoria.json`, `datos/taleb.json`, `datos/resumen_r2.json` y `datos/robustez.json` (se regeneran con
@@ -26,7 +26,7 @@ Datos: `datos/auditoria.json`, `datos/taleb.json`, `datos/resumen_r2.json`, `dat
 
 **¿Se sostiene «lo visible explica una fracción minoritaria»?** Sí, con todas las medidas que son fracciones (R² en log y en
 niveles, rangos, cuantiles; con gemelos y con el mejor modelo, en 5 pliegues y en el tiempo): ninguna llega a 0.5. Dos
-matices que publicamos y que Mauricio debe conocer antes de tocar la tesis: (1) con el mejor modelo visible el R² sube a
+matices que publicamos y que el lector debe conocer: (1) con el mejor modelo visible el R² sube a
 0.48 en 5 pliegues (0.41 temporal), así que «apenas un tercio» es el borde bajo; (2) el AUC para separar al top 10% o 1%
 es 0.78–0.94: lo visible ordena bien en promedio, aunque solo acierta 12–26% de los trabajos del top 1%. No cambié la tesis.
 
