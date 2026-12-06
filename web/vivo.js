@@ -14,15 +14,15 @@ const aidDe=p=>D.auth[D.P[p][1][0]][0];
 // ---------- veredicto ----------
 function vTrabajo(i){if(!VER)return null;const c=VER.v[i];if(!c||c===" ")return null;const nd=D.nodes[i],g=D.g;
   const pct=g&&g.l[i]>=0?Math.round(100*g.pct[i]):null,n=g&&g.l[i]>=0?g.n[i]:0,lo=VER.lo[i],hi=VER.hi[i];
-  if(c==="s")return {c,txt:"Sin al menos 10 gemelos no hay veredicto para este trabajo."};
-  if(c==="p")return {c,txt:"Todavía es pronto para un veredicto: tiene menos de 3 años."};
-  if(c==="n")return {c,txt:"No hay suficiente información para un veredicto: con lo que se ve al publicar, su rango posible de citas es demasiado amplio."};
+  if(c==="s")return {c,txt:"Sin al menos 10 gemelos no hay veredicto para este trabajo. Con menos, sería anécdota."};
+  if(c==="p")return {c,txt:"Todavía es pronto para un veredicto: tiene menos de 3 años. Opinar antes sería adivinar."};
+  if(c==="n")return {c,txt:"No hay suficiente información para un veredicto: con lo que se ve al publicar, su rango posible de citas es tan amplio que casi cualquier resultado cabría."};
   const rango="rango del 80 %: "+F(lo)+"–"+F(hi)+" citas",gem=pct!=null?" Supera al "+pct+" % de sus "+F(n)+" gemelos.":"";
   if(c==="b"){const pos=pct>0?"Supera al "+pct+" % de sus "+F(n)+" gemelos y lo han citado "+veces(nd[4])+".":"Lo han citado "+veces(nd[4])+".";
     return {c,txt:pos+" Con todo, quedó "+FR.b+" ("+rango+"). Las citas siguen moviéndose con los años; el rango se recalcula cada mes."}}
   return {c,txt:"Con "+F(nd[4])+" citas, quedó "+FR[c]+" ("+rango+")."+gem}}
 function vPersona(ps,tu){if(!VER)return null;const v=VER.p[aidDe(ps[0])];const T=tu?["Tus","tus","Te"]:["Sus","sus","Le"];
-  if(!v)return {c:"p",txt:"Todavía es pronto para un veredicto: hacen falta al menos 3 trabajos con 3 años o más y con gemelos."};
+  if(!v)return {c:"p",txt:"Todavía es pronto para un veredicto: hacen falta al menos 3 trabajos con 3 años o más y con gemelos. Con menos, sería anécdota."};
   const base=T[0]+" "+F(v.n3)+" trabajos con 3 años o más suman "+F(v.obs)+" citas",rango="rango del 80 %: "+F(v.lo)+"–"+F(v.hi),gan=F(v.ganan)+" de "+F(v.n3)+" superan a su gemelo mediano";
   if(v.v==="debajo")return {c:"b",v,pos:(v.ganan>0?gan.charAt(0).toUpperCase()+gan.slice(1)+".":base+"."),txt:(v.ganan>0?gan.charAt(0).toUpperCase()+gan.slice(1)+". ":"")+base+": en conjunto, "+FR.b+" ("+rango+")."};
   const c=v.v==="encima"?"e":"i";return {c,v,txt:base+": "+FR[c]+" ("+rango+"). "+gan.charAt(0).toUpperCase()+gan.slice(1)+"."}}
@@ -30,8 +30,8 @@ const FUENTE_V="Intervalo del 80 % del modelo de lo que se ve al publicar, calib
 // ---------- veredicto a simple vista: insignia en cada resultado y línea grande al inicio de la ficha ----------
 // Solo se muestra si la calibración pasó (el rango del 80 % cubre ~80 % fuera de muestra: VER.ok, calculado al armar el sitio).
 // «Por debajo» se muestra en tono neutro y solo se comparte si la persona lo decide (ver compartir). Nunca causal.
-const ETQ={e:"Por encima de lo esperado",i:"Dentro de lo esperado",b:"Por debajo de lo esperado",p:"Aún es pronto",n:"Sin información suficiente",s:"Sin veredicto"};
-const AYUDA="«Esperado» = lo que se podía anticipar al publicar (intervalo del 80 %, calibrado fuera de muestra).";
+const ETQ={e:"Más de lo que se veía venir",i:"Lo que se veía venir",b:"Menos de lo que se veía venir",p:"Aún es pronto",n:"Sin información suficiente",s:"Sin veredicto"};
+const AYUDA="«Lo que se veía venir» = el intervalo del 80 % que da lo visible al publicar, calibrado fuera de muestra. No es un juicio: es una cuenta.";
 function clase(tipo,x){if(!VER||!VER.ok)return null;
   if(tipo==="t"){const c=VER.v[x];return !c||c===" "?"s":c}
   const v=VER.p[aidDe(Array.isArray(x)?x[0]:x)];return !v||!v.v?"p":(v.v==="encima"?"e":v.v==="debajo"?"b":"i")}
@@ -39,12 +39,19 @@ function insigniaHTML(tipo,x){const c=clase(tipo,x);return c?'<span class="vbadg
 function insignias(root){cargarVer().then(()=>{root.querySelectorAll("[data-vt]").forEach(e=>{if(e.dataset.vok)return;e.dataset.vok="1";e.innerHTML=insigniaHTML(e.dataset.vt,e.dataset.vt==="t"?+e.dataset.vx:+e.dataset.vx)})})}
 function subtitulo(tipo,x,c){const ps=Array.isArray(x)?x:null;
   if(tipo==="t"){const g=D.g,n=g&&g.l[x]>=0?g.n[x]:0;
-    if(c==="s")return "Hacen falta al menos 10 gemelos para dar un veredicto.";if(c==="p")return "Tiene menos de 3 años; el veredicto llega a partir del tercer año.";if(c==="n")return "No hay suficiente información para un veredicto: su rango posible de citas es demasiado amplio.";
+    if(c==="s")return "Hacen falta al menos 10 gemelos para dar un veredicto. Con menos, sería anécdota.";if(c==="p")return "Tiene menos de 3 años. Opinar antes sería adivinar.";if(c==="n")return "No hay suficiente información para un veredicto: su rango posible de citas es tan amplio que casi cualquier resultado cabría.";
     return "rango del 80\u00a0%: "+F(VER.lo[x])+"–"+F(VER.hi[x])+" citas · "+F(D.nodes[x][4])+" citas hasta hoy"+(n?" · "+F(n)+" gemelos":"")}
-  const v=VER.p[aidDe(ps[0])];if(c==="p")return "Hacen falta al menos 3 trabajos con 3 años o más y con gemelos.";
+  const v=VER.p[aidDe(ps[0])];if(c==="p")return "Hacen falta al menos 3 trabajos con 3 años o más y con gemelos. Con menos, sería anécdota.";
   return F(v.n3)+" trabajos con 3 años o más · "+F(v.obs)+" citas · rango del 80\u00a0%: "+F(v.lo)+"–"+F(v.hi)+" citas"+(c==="b"&&v.ganan>0?" · "+F(v.ganan)+" de "+F(v.n3)+" superan a su gemelo mediano":"")}
+// «A muchos de tus casi gemelos, con lo mismo, les fue muy distinto.» Solo si la dispersión de sus gemelos lo sostiene:
+// un trabajo la sostiene si tiene al menos 10 gemelos, su p90 es al menos 3 veces su p10 (p10 mínimo 1) y la diferencia es de 10 citas o más;
+// una persona, si al menos la mitad de sus trabajos con gemelos la sostiene. Sin datos, se omite.
+function dispersa(i){const g=D.g;return !!(g&&g.l[i]>=0&&g.p90[i]>=3*Math.max(g.p10[i],1)&&g.p90[i]-g.p10[i]>=10)}
+function frGemelos(tipo,x){if(tipo==="t")return dispersa(x)?"A muchos de sus casi gemelos, con lo mismo, les fue muy distinto.":"";
+  if(typeof PW==="undefined"||!PW)return "";const ws=[...new Set(x.flatMap(p=>PW[p]||[]))].filter(i=>D.g&&D.g.l[i]>=0);if(!ws.length)return "";
+  return ws.filter(dispersa).length*2>=ws.length?"A muchos de tus casi gemelos, con lo mismo, les fue muy distinto.":""}
 function cabecera(tipo,x){const k=(tipo==="t"?"t":"p")+(Array.isArray(x)?x.join(","):x);
-  const pinta=()=>{const c=clase(tipo,x);if(!c)return "";return '<div class="vbig vb-'+c+'" data-vk="'+k+'" title="'+E(AYUDA)+'"><div class="vb1">'+ETQ[c]+'</div><div class="vb2">'+E(subtitulo(tipo,x,c))+'</div>'+(c==="p"||c==="s"||c==="n"?'':'<div class="vb3">Intervalo del 80\u00a0% calibrado fuera de muestra · Fuente: OpenAlex · <a href="'+R+'metodos/#veredicto">Cómo se calcula</a></div>')+'</div>'};
+  const pinta=()=>{const c=clase(tipo,x);if(!c)return "";return '<div class="vbig vb-'+c+'" data-vk="'+k+'" title="'+E(AYUDA)+'"><div class="vb1">'+ETQ[c]+'</div><div class="vb2">'+E(subtitulo(tipo,x,c))+'</div>'+(frGemelos(tipo,x)?'<div class="vb2 vbg">'+E(frGemelos(tipo,x))+'</div>':'')+(c==="p"||c==="s"||c==="n"?'':'<div class="vb3">Intervalo del 80\u00a0% calibrado fuera de muestra · Fuente: OpenAlex · <a href="'+R+'metodos/#veredicto">Cómo se calcula</a></div>')+'</div>'};
   if(VER)return pinta();
   cargarVer().then(()=>{document.querySelectorAll('[data-vk="'+k+'"]').forEach(e=>{e.outerHTML=pinta()})});
   return '<div class="vbig vbig-pend" data-vk="'+k+'"><div class="vb1">Veredicto…</div></div>'}
@@ -74,7 +81,7 @@ function enlazar(b){b.querySelectorAll("[data-sig]").forEach(x=>x.onclick=()=>{c
   b.querySelectorAll("[data-avisos]").forEach(x=>x.onclick=()=>abrir("novedades",{citas:true}))}
 // ---------- un solo «Compartir» (perfil y trabajo): tarjeta 1200×630 con la ego-red 3D, texto para X ≤ 280, imagen y ficha PDF ----------
 // Tacto: si el veredicto es «por debajo», la tarjeta y el texto usan el dato positivo más fuerte, salvo que la persona elija incluirlo.
-const CIERRE_X="Lo visible al publicar solo anticipa un tercio de las citas";
+const CIERRE_X="Lo visible al publicar atina a un tercio de las citas. El resto llega sin avisar";
 const xLargo=t=>t.replace(/https?:\/\/\S+/g,"x".repeat(23)).length;   // X cuenta cada enlace como 23 caracteres
 const conRef=u=>u+(u.includes("?")?"&":"?")+"ref=x";
 const veces=n=>n===1?"1 vez":F(n)+" veces";
@@ -95,7 +102,7 @@ function textoX(tipo,x,inc){if(Array.isArray(tipo)){inc=x;x=tipo;tipo="p"}
   const arma=mx=>{let ver;
     if(tipo==="t"){const v=vTrabajo(x),nd=D.nodes[x];let ti=nd[0];if(ti.length>mx)ti=ti.slice(0,mx-1).replace(/\s+\S*$/,"")+"…";
       ver=(!v||v.c==="s"||v.c==="p"||v.c==="n")?"lo han citado "+veces(nd[4])+"":(v.c==="b"&&!inc?posT(x).replace(/\.$/,"").replace(/^S/,"s").replace(/^L/,"l"):"quedó "+FR[v.c]);
-      return "Un trabajo en el mapa de la economía hecha en México: «"+ti+"», "+ver+". "+CIERRE_X+": "+u}
+      return "Un trabajo de la economía hecha en México: «"+ti+"», "+ver+". "+CIERRE_X+": "+u}
     const v=vPersona(x,false),hd=typeof hdText==="function"?hdText(x[0],"mi",mx):"";
     ver=(!v||!v.v)?(hd||"Todavía es pronto para un veredicto."):(v.c==="b"&&!inc?(hd||v.pos):"Mis citas quedaron "+FR[v.c]+".");
     return "Me busqué en el mapa de la economía hecha en México. "+ver+" "+CIERRE_X+": "+u};
@@ -148,12 +155,12 @@ let tsP=null;function turnstile(el){if(!tsP)tsP=new Promise(r=>{const s=document
 const PRIV=R+"metodos/#privacidad";
 async function abrir(cual,o={}){modal();const d=ge("vvM"),c=d.querySelector(".vvmc"),A=api();let yo={sesion:false};
   if(A&&cual==="novedades"){try{yo=await (await fetch(A+"/yo",{credentials:"include"})).json()}catch(e){}}
-  if(cual==="novedades")c.innerHTML='<h3>Recibe las novedades de Azarografía</h3><form id="vvF" class="vvf"><input type="email" name="correo" required placeholder="tu@correo.mx" autocomplete="email" aria-label="Correo">'+
+  if(cual==="novedades")c.innerHTML='<h3>Novedades, sin ruido</h3><p class="vvs">Breve y poco frecuente. Si no hay nada que decir, no decimos nada.</p><form id="vvF" class="vvf"><input type="email" name="correo" required placeholder="tu@correo.mx" autocomplete="email" aria-label="Correo">'+
     '<label class="vvl"><input type="checkbox" name="novedades" '+(o.citas?'':'checked')+'> Novedades del sitio (breve, como mucho una vez por semana)</label>'+
     '<label class="vvl"><input type="checkbox" name="citas" '+(o.citas?'checked':'')+(yo.sesion?'':' disabled')+'> Avisos mensuales de quién cita mis trabajos'+(yo.sesion?'':' <span class="vvs">(primero reclama tu perfil con ORCID desde tu ficha)</span>')+'</label>'+
     '<label class="vvl"><input type="checkbox" name="ok" required> Acepto el <a href="'+PRIV+'" target="_blank">aviso de privacidad</a> (LFPDPPP). Solo guardamos tu correo y lo que elijas; baja en un clic en cada correo.</label>'+
     '<div class="vvts"></div><button class="vvbtn vvgo">Suscribirme</button><p class="vvs vvmsg" role="status"></p></form>';
-  else c.innerHTML='<h3>Buzón: quejas e ideas</h3><form id="vvF" class="vvf"><select name="tipo" aria-label="Tipo"><option value="idea">Idea de mejora</option><option value="queja">Queja</option><option value="error_datos">Error en datos</option><option value="otro">Otro</option></select>'+
+  else c.innerHTML='<h3>Buzón: quejas e ideas</h3><p class="vvs">Las críticas sirven más que los elogios. Las dos se leen.</p><form id="vvF" class="vvf"><select name="tipo" aria-label="Tipo"><option value="idea">Idea de mejora</option><option value="queja">Queja</option><option value="error_datos">Error en datos</option><option value="otro">Otro</option></select>'+
     '<textarea name="texto" maxlength="1000" required rows="5" placeholder="Cuéntanos (hasta 1,000 caracteres)"></textarea><p class="vvs vvcnt">0/1000</p><input type="email" name="correo" placeholder="Correo (opcional, solo para responderte)" autocomplete="email">'+
     '<label class="vvl"><input type="checkbox" name="ok" required> Acepto el <a href="'+PRIV+'" target="_blank">aviso de privacidad</a>.</label><div class="vvts"></div><button class="vvbtn vvgo">Enviar</button>'+
     '<p class="vvs">Para errores en un perfil usa «Reportar un error» en la ficha. También puedes abrir un <i>issue</i> público en el repositorio («Código y datos»).</p><p class="vvs vvmsg" role="status"></p></form>';

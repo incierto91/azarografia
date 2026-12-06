@@ -113,12 +113,13 @@ usadas=set(re.findall(r'AM\("([a-z]+)"\)',aj));R["anclas_metodos"]=sorted(usadas
 falt=[k for k in usadas if not re.search(r'id=\\?"'+k+r'\\?"',aj)]
 ok(not falt,f"anclas de /metodos usadas pero inexistentes: {falt}")
 # textos: el azar siempre junto a «lo que nadie puede anticipar al publicar»; gemelos con UNA definición
-PROHIBIDO=[r"lo deciden el azar",r"el resto es azar",r"pura suerte",r"puro azar",r"s[oó]lo azar",r"casi id[eé]ntic",r"casi iguales al",r"se ve[ií]an casi iguales",r"al tuyo el azar le dio",r"referencias parecidas:",r"suerte",r"ley de potencia",r"en manos del azar",r"se debe al azar",r"queda para el azar",r"el azar decide",r"el azar lo favoreci",r"\bmerece"]   # causales o prohibidos (Mauricio, 5 dic 2026)
+PROHIBIDO=[r"lo deciden el azar",r"el resto es azar",r"pura suerte",r"puro azar",r"s[oó]lo azar",r"casi id[eé]ntic",r"casi iguales al",r"se ve[ií]an casi iguales",r"al tuyo el azar le dio",r"referencias parecidas:",r"suerte",r"ley de potencia",r"en manos del azar",r"se debe al azar",r"queda para el azar",r"el azar decide",r"el azar lo favoreci",r"\bmerece",r"fue azar",r"extremist",r"mediocrist",r"cisne negro",r"antifr[aá]gil",r"fooled by randomness",r"skin in the game"]   # + términos de Taleb tal cual (v1.2.0)   # causales o prohibidos (Mauricio, 5 dic 2026)
 mal_txt=[]
 for fn in ["index.html","app.js","red3d.js","textos.js","tarjeta.js","extra.js","vivo.js","llms.txt","llms-full.txt",os.path.join("metodos","index.html"),os.path.join("og","sitio.json")]:
     fp=os.path.join(S,fn)
     if not os.path.exists(fp): continue
     t=open(fp).read()
+    for ref in ("Fooled by Randomness: The Hidden Role of Chance in Life and in the Markets","The Black Swan"): t=t.replace(ref,"")   # títulos citados en las referencias: se conservan
     for pt in PROHIBIDO:
         for m in re.finditer(pt,t,re.I): mal_txt.append(f"{fn}: «{t[max(0,m.start()-40):m.end()+40]}»")
 R["textos_prohibidos"]=mal_txt[:10];ok(not mal_txt,f"{len(mal_txt)} textos dicen o insinúan que el resto es solo azar, o describen mal a los gemelos")
@@ -154,13 +155,14 @@ vj=open(os.path.join(S,"vivo.js")).read() if os.path.exists(os.path.join(S,"vivo
 ok(bool(vj),"falta vivo.js (veredicto, seguir, novedades, buzón)")
 FRj=dict(re.findall(r'([eib]):"([^"]+)"',(re.search(r"FR=\{([^}]*)\}",vj) or re.search("()","")).group(1) or ""))
 peor_url=BASE+"a/A"+"9"*10+"/";verS=["mis citas quedaron "+f for f in FRj.values()]+["todavía es pronto para un veredicto","99,999 de 99,999 superan a su gemelo mediano"]
-CIERRE_X="Lo visible al publicar solo anticipa un tercio de las citas"
+CIERRE_X="Lo visible al publicar atina a un tercio de las citas. El resto llega sin avisar"
 ok(CIERRE_X in vj and "pesa más de lo que creemos" not in vj,"vivo.js: el texto para X debe cerrar con «"+CIERRE_X+"» (sin «El azar pesa más de lo que creemos»)")
 ok("pesa más de lo que creemos" not in open(os.path.join(S,"textos.js")).read(),"textos.js aún dice «El azar pesa más de lo que creemos»")
 _xl=lambda t:len(re.sub(r"https?://\S+","x"*23,t))   # X cuenta cada enlace como 23 caracteres
 verS=["Mis citas quedaron "+f+"." for f in FRj.values()]+["Todavía es pronto para un veredicto.","M"*110]
 tx=max([_xl("Me busqué en el mapa de la economía hecha en México. "+v+" "+CIERRE_X+": "+peor_url+"?ref=x") for v in verS]+
-       [_xl(next((t for t in ("Un trabajo en el mapa de la economía hecha en México: «"+"T"*(mx-1)+"…», quedó "+f+". "+CIERRE_X+": "+BASE+"t/W9999999999/?ref=x" for mx in range(110,29,-10)) if _xl(t)<=280),"x"*999)) for f in FRj.values()]) if FRj else 999   # vivo.js acorta el título de 10 en 10 (110 → 30) hasta caber
+       [_xl(next((t for t in ("Un trabajo de la economía hecha en México: «"+"T"*(mx-1)+"…», quedó "+f+". "+CIERRE_X+": "+BASE+"t/W9999999999/?ref=x" for mx in range(110,29,-10)) if _xl(t)<=280),"x"*999)) for f in FRj.values()]) if FRj else 999   # vivo.js acorta el título de 10 en 10 (110 → 30) hasta caber
+ok("function dispersa(" in vj and "p90[i]>=3*Math.max(g.p10[i],1)" in vj and "p90[i]-g.p10[i]>=10" in vj,"vivo.js: la frase de casi gemelos debe depender del criterio de dispersión (p90 ≥ 3·máx(p10,1) y p90−p10 ≥ 10)")
 R["texto_X_peor_caso"]=tx;ok(tx<=280,f"el texto para compartir en X puede llegar a {tx} caracteres (>280)")
 hil=sorted(glob.glob(os.path.join(B,"borradores","hilo_pulso_*.md")))
 if hil:

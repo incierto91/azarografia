@@ -15,7 +15,7 @@ vm.runInContext("function siteURL(){return (D.meta&&D.meta.url)||''}",ctx);
 vm.runInContext(fs.readFileSync(path.join(dir,"extra.js"),"utf8").replace(/^const /gm,"var ").replace(/^let /gm,"var "),ctx);
 vm.runInContext(fs.readFileSync(path.join(dir,"vivo.js"),"utf8").replace(/^const VIVO/m,"var VIVO"),ctx);
 (async()=>{await vm.runInContext("VIVO.cargarVer()",ctx);
-  const CIERRE="Lo visible al publicar solo anticipa un tercio de las citas";let bad=0,max=0,n=0,ej=[],tacto=0;
+  const CIERRE="Lo visible al publicar atina a un tercio de las citas. El resto llega sin avisar";let bad=0,max=0,n=0,ej=[],tacto=0;
   const mira=(t,debajo,inc,url)=>{n++;const L=vm.runInContext("xLen("+JSON.stringify(t)+")",ctx);max=Math.max(max,L);
     if(L>280||!t.includes(url)||!t.includes("?ref=x")||!t.includes(CIERRE)||/azar pesa|suerte|merece/i.test(t))bad++;if(debajo&&!inc&&/por debajo/.test(t))tacto++};
   for(let p=0;p<D.P.length;p++){const c=vm.runInContext("(VIVO.vPersona(["+p+"],false)||{}).c",ctx);for(const inc of c==="b"?[false,true]:[false]){const t=vm.runInContext("VIVO.textoX('p',["+p+"],"+inc+")",ctx);mira(t,c==="b",inc,"/a/");if(ej.length<4&&p%5000===0)ej.push(t)}}

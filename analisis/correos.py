@@ -31,7 +31,7 @@ def aviso(aid):
     cuerpo=(f'<p style="font-size:22px;line-height:1.3;margin:0 0 14px">Te citaron {F(P["n"])} {"vez" if P["n"]==1 else "veces"} en {nm(m)}</p><p>Hola, {E(P["nombre"].split()[0])}. Estas son las citas nuevas a tus trabajos que aparecieron en OpenAlex con fecha de {nm(m)}{" (mes provisional: pueden llegar más)" if A.get("provisional") else ""}:</p>'
             f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0">{filas}</table>{"<p style=\"font-size:13px;color:#6b6e78\">y "+F(P["n"]-12)+" más.</p>" if P["n"]>12 else ""}'
             f'{ver}{col}<p><a href="{URL}a/{aid}/" style="display:inline-block;background:#1c1d21;color:#fff;padding:10px 18px;border-radius:6px;text-decoration:none;font:600 14px Helvetica,Arial,sans-serif">Ver tu red y tu perfil</a></p>'
-            '<p style="font-size:14px;color:#4a4d57">Recuerda: lo que se sabe al publicar solo deja adivinar un tercio de las citas; los otros dos tercios no los ve venir nadie.</p>')
+            '<p style="font-size:14px;color:#4a4d57">Recuerda: con lo que se sabe al publicar se atina a un tercio de las citas. El resto llega sin avisar.</p>')
     h=marco(f"Te citaron en {nm(m)} · Azarografía",f"{P['n']} citas nuevas a tus trabajos en {nm(m)}",cuerpo,"citas")
     f=os.path.join(OUT,f"te_citaron_{aid}.html");open(f,"w").write(h);return f
 def boletin():

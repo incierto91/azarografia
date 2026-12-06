@@ -1,5 +1,10 @@
 [
  {
+  "version": "1.2.0",
+  "fecha": "2026-12-05",
+  "cambios": "Todo el sitio en una voz más seca y sin reverencia por los expertos: nueva tesis en la portada, etiquetas «Lo que se veía venir», frase de casi gemelos solo cuando los datos la sostienen. Las cifras, el modelo y las notas no cambian."
+ },
+ {
   "version": "1.1.0",
   "fecha": "2026-12-05",
   "cambios": "Un solo botón «Compartir» con tarjeta en perfiles y trabajos, veredicto arriba del perfil, «Sin información suficiente» cuando el rango es demasiado amplio y lenguaje sin causalidad en todo el sitio."

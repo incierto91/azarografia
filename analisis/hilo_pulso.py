@@ -10,7 +10,7 @@ t=m["temas"][:3];pz=[p for p in m["paises_citantes"] if p[0]!="sin dato"][:3]
 posts=[f"El pulso de {nm} en la economía hecha en México: {F(m['trabajos_nuevos'])} trabajos nuevos, {F(m['personas_nuevas'])} personas nuevas en la red y {F(m['citas'])} citas a trabajos del mapa. 🧵",
  f"Los temas con más actividad (trabajos nuevos + citas recibidas): "+"; ".join(f"{x['tema']} ({F(x['actividad'])})" for x in t)+".",
  f"¿Desde dónde los citaron? "+", ".join(f"{p[0]} ({F(p[1])})" for p in pz)+f". {F(m['citas_desde_mx'])} de los {F(m['trabajos_citantes'])} trabajos citantes tienen a México como país principal de sus autores.",
- "Es solo descripción: no anticipa quién será citado. Lo que se sabe al publicar solo deja adivinar un tercio de las citas; los otros dos tercios no los ve venir nadie.",
+ "Es solo descripción; no adivina quién será citado. Con lo que se sabe al publicar se atina a un tercio de las citas. El resto llega sin avisar.",
  f"Cada cifra con n y fuente (OpenAlex, CC0) y el historial por mes: {URL}pulso/"]
 for p in posts: assert len(p)<=280,(len(p),p)
 os.makedirs(os.path.join(B,"borradores"),exist_ok=True);base=os.path.join(B,"borradores",f"hilo_pulso_{m['mes']}")

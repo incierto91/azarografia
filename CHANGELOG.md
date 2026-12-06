@@ -12,6 +12,22 @@ El artículo tiene su propia versión (la de su registro en Zenodo, hoy v1.1); e
 
 ## [Sin publicar]
 
+## [1.2.0] - 2026-12-05
+
+Versión menor: todo el sitio cambia de voz. Frases cortas y secas, sin reverencia por los expertos y con desconfianza hacia las historias que se cuentan después. No cambian la tesis, los datos, el modelo ni ninguna cifra; las notas con n, intervalo, método y fuente quedan igual.
+
+### Cambiado
+- Portada: nueva tesis («Cuando sale un artículo de economía en México ya sabes el tema, la revista y quién lo firma… atina a un tercio. Los otros dos tercios llegan sin avisar.») y nuevas frases para las cifras de 9.8×, 65 % y 27 %. También en la versión sin JavaScript, llms.txt, JSON-LD y descripciones.
+- Etiquetas del veredicto: «Más de lo que se veía venir», «Lo que se veía venir» y «Menos de lo que se veía venir»; «Aún es pronto» y «Sin información suficiente» siguen igual. La ayuda aclara que es una cuenta, no un juicio.
+- Leyendas de las figuras, perfil, ficha de trabajo, recorrido 3D, textos de gemelos, cierres, textos para X y LinkedIn, novedades, buzón, /pulso, página sin conexión, 404, manifiesto y metadatos (description, Open Graph, Twitter) en la nueva voz.
+- Métodos: carta a colegas, introducciones de cada sección y pilares con el mismo filo; el detalle técnico no cambia. Los modos de la Figura 3 se llaman «Solo apego» y «Sin apego».
+- El texto para X cierra con «Lo visible al publicar atina a un tercio de las citas. El resto llega sin avisar» (≤ 280, `?ref=x`, regla de tacto intacta).
+- La imagen descargable de la tarjeta se llama `azarografia-….png`.
+
+### Agregado
+- Bajo el veredicto, «A muchos de tus casi gemelos, con lo mismo, les fue muy distinto», solo si la dispersión de sus gemelos lo sostiene (p90 ≥ 3 × máx(p10, 1) y p90 − p10 ≥ 10; para una persona, en al menos la mitad de sus trabajos con gemelos). El criterio está en Métodos §15.
+- El validador rechaza los términos de Taleb tal cual (salvo los títulos citados en las referencias) y revisa que la frase de casi gemelos dependa del criterio.
+
 ## [1.1.0] - 2026-12-05
 
 Versión menor: un solo «Compartir» con tarjeta, compartir trabajos, veredicto arriba y lenguaje sin causalidad en todo el sitio. No cambian la tesis, los datos ni el modelo.
