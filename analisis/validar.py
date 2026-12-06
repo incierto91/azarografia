@@ -301,6 +301,12 @@ for pg in ["index.html",os.path.join("metodos","index.html")]:
 ok("SearchAction" in ix,"la portada no declara SearchAction en WebSite")
 if st: ok("BreadcrumbList" in open(st[0]).read(),"las páginas de persona no tienen BreadcrumbList")
 ok("BreadcrumbList" in open(os.path.join(S,"metodos","index.html")).read(),"/metodos sin BreadcrumbList")
+# DOIs de Zenodo enlazados y en JSON-LD
+_aj=open(os.path.join(S,"app.js")).read();_ix=open(os.path.join(S,"index.html")).read()
+_sj=json.load(open(os.path.join(S,"datos","sitio.json")))["meta"]
+ok(_sj.get("doi")=="10.5281/zenodo.24880516" and _sj.get("doi_articulo")=="10.5281/zenodo.24880514","meta.doi y meta.doi_articulo no son los de Zenodo")
+ok("doi_articulo" in _aj,"app.js no enlaza el DOI del artículo")
+ok("zenodo.24880514" in _ix and "zenodo.24880514" in open(os.path.join(S,"metodos","index.html")).read(),"el JSON-LD de portada y /metodos no cita el DOI del artículo")
 # ---------- regla de diseño: la portada ≤ 1.5 pantallas en escritorio (se mide con Chrome si está) ----------
 if os.environ.get("AZAR_SIN_NAVEGADOR")!="1":
     try:

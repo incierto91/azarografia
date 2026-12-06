@@ -37,7 +37,10 @@ DATASET={"@type":"Dataset","@id":URL+"#datos","name":"Azarografía: citas de la 
  "variableMeasured":[{"@type":"PropertyValue","name":n,"description":d} for n,d in [("citas","citas recibidas según OpenAlex (máximo entre versiones fusionadas)"),("R2_gemelos","varianza de log(1+citas) explicada por la media de los gemelos"),("intervalo_80","intervalo de predicción del 80 % de las citas de cada trabajo"),("veredicto","por encima, dentro o por debajo de lo que se podía anticipar al publicar"),("percentil_justo","posición frente a trabajos del mismo subcampo y año en todo OpenAlex")]],
  "distribution":[{"@type":"DataDownload","encodingFormat":f,"contentUrl":URL+u} for f,u in [("application/json","datos/resumen.json"),("text/csv","datos/trabajos.csv"),("text/csv","datos/autores.csv"),("application/json","datos/sitio.json"),("text/markdown","datos/diccionario.md")]]}
 if M.get("doi"): DATASET["identifier"]="https://doi.org/"+M["doi"]
+if M.get("doi_articulo"):
+    _art="https://doi.org/"+M["doi_articulo"];DATASET["isBasedOn"]=["https://openalex.org",_art];DATASET["citation"]=_art
 WEBSITE={"@type":"WebSite","@id":URL+"#web","name":"Azarografía","url":URL,"inLanguage":"es-MX","publisher":{"@id":URL+"#org"},"description":TESIS,"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":URL+"?q={search_term_string}"},"query-input":"required name=search_term_string"}}
+if M.get("doi_articulo"): WEBSITE["citation"]="https://doi.org/"+M["doi_articulo"]
 def migas(*items):   # BreadcrumbList: [(nombre,url),...]
     return {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":i+1,"name":n,"item":u} for i,(n,u) in enumerate(items)]}
 def ld(*objs): return '<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@graph":list(objs)},ensure_ascii=False).replace("</","<\\/")+'</script>'

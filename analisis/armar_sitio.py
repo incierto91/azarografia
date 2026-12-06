@@ -17,7 +17,7 @@ fa=J("fuentes_alternativas.json")
 if fa: D["fuentes_alt"]=fa.get("tabla_sitio")
 meta=J("meta.json") or {}
 meta.setdefault("version",CFG.get("version","1.0")); meta.setdefault("fecha",datetime.date.today().isoformat()); meta["anio"]=int(meta["fecha"][:4])
-meta["url"]=CP.URL;meta["campo"]={"id":CP.CAMPO_ID,"nombre":CP.CAMPO["nombre"],"corto":CP.CAMPO["corto"],"subcampos_cortos":{v[0]:v[1] for v in CP.CAMPO.get("subcampos",{}).values()}|{CP.CAMPO["campo_completo"][0]:CP.CAMPO["campo_completo"][1]},"pais":CP.PAIS["codigo"],"nombres_es":CP.PAIS.get("nombres_es",{}),"sitio":CP.SITIO.get("nombre",""),"titulo":CP.SITIO["titulo"],"nombre_confirmado":bool(CP.SITIO.get("nombre_confirmado"))}; meta["doi"]=CFG.get("doi_zenodo","")
+meta["url"]=CP.URL;meta["campo"]={"id":CP.CAMPO_ID,"nombre":CP.CAMPO["nombre"],"corto":CP.CAMPO["corto"],"subcampos_cortos":{v[0]:v[1] for v in CP.CAMPO.get("subcampos",{}).values()}|{CP.CAMPO["campo_completo"][0]:CP.CAMPO["campo_completo"][1]},"pais":CP.PAIS["codigo"],"nombres_es":CP.PAIS.get("nombres_es",{}),"sitio":CP.SITIO.get("nombre",""),"titulo":CP.SITIO["titulo"],"nombre_confirmado":bool(CP.SITIO.get("nombre_confirmado"))}; meta["doi"]=CFG.get("doi_zenodo",""); meta["doi_articulo"]=CFG.get("doi_articulo","")
 meta["donativos"]=CFG.get("donativos_url","")
 meta["api"]=os.environ.get("EXT_API",CFG.get("api_perfiles",""))  # vacío = reclamar perfil oculto
 meta["privacidad"]=CFG.get("contacto_privacidad","")
