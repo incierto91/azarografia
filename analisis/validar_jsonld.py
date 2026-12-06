@@ -5,7 +5,7 @@ Uso: python3 validar_jsonld.py archivo.html [...]   (o importar validar_html)"""
 import json,re,sys
 REQ={"WebSite":["name","url"],"Organization":["name","url"],"Dataset":["name","description","url","license","creator","variableMeasured","temporalCoverage","distribution","dateModified","inLanguage"],
      "Person":["name","url","sameAs"],"ScholarlyArticle":["headline","url","datePublished","author","sameAs"],"DataDownload":["contentUrl","encodingFormat"],
-     "PropertyValue":["name"],"WebPage":["name","url"],"Periodical":["name"],"InteractionCounter":["interactionType","userInteractionCount"],"CreativeWork":["name"],"Place":["name"]}
+     "PropertyValue":["name"],"WebPage":["name","url"],"Periodical":["name"],"InteractionCounter":["interactionType","userInteractionCount"],"CreativeWork":["name"],"Place":["name"],"BreadcrumbList":["itemListElement"],"ListItem":["position","name","item"],"SearchAction":["target"],"EntryPoint":["urlTemplate"]}
 def _urls(o,path=""):
     if isinstance(o,dict):
         for k,v in o.items():
@@ -29,8 +29,8 @@ def validar_obj(d):
         t=n["@type"];t=t[0] if isinstance(t,list) else t;tipos.append(t)
         if t not in REQ: E.append(f"tipo desconocido {t}");continue
         if id(n) not in raiz:   # nodos anidados (autor, afiliación, creador): basta el nombre
-            if not n.get("name") and t not in("DataDownload","InteractionCounter"): E.append(f"{t} anidado sin «name»")
-            for k in (REQ[t] if t in("DataDownload","InteractionCounter","PropertyValue") else []):
+            if not n.get("name") and t not in("DataDownload","InteractionCounter","SearchAction","EntryPoint"): E.append(f"{t} anidado sin «name»")
+            for k in (REQ[t] if t in("DataDownload","InteractionCounter","PropertyValue","SearchAction","EntryPoint") else []):
                 if n.get(k) in (None,"",[]): E.append(f"{t} sin «{k}»")
             continue
         for k in REQ[t]:

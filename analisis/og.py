@@ -99,7 +99,9 @@ def card(k,W,H):
     return im
 def img(pid,x):
     """URL de la imagen para compartir: en R2 (imagenes_compartir.base, ego-red 3D de og3d.py, ?v= versión de datos) o PNG en Pages"""
-    if IMGB: return f"{IMGB}og/{'x/' if x else ''}{pid}.{IMGX}?v={VER}"
+    if IMGB:   # tarjeta 3D en R2 solo si ya se renderizó y subió (og_r2/og/<id>.jpg); si no, la imagen de la portada
+        if os.path.exists(os.path.join(R,"og_r2","og",f"{pid}.{IMGX}")): return f"{IMGB}og/{'x/' if x else ''}{pid}.{IMGX}?v={VER}"
+        return f"{BASE}og/portada.jpg"
     return f"{BASE}og/{'x/' if x else ''}{pid}.png"
 import time as _t;VER=_t.strftime("%Y%m",_t.localtime(os.path.getmtime(os.path.join(R,"datos","universo.json"))))  # cambia con cada descarga mensual: X vuelve a pedir la imagen
 def stub(k,pid,desc):
@@ -129,7 +131,7 @@ def portada(W,H):
     return im
 def main():
     os.makedirs(os.path.join(OUT,"og","x"),exist_ok=True)
-    json.dump({"img_base":IMGB,"img_ext":IMGX,"img_v":VER,"titulo":TIT,"sitio":SN,"descripcion":f"Su lugar en el mapa abierto de {RED}, donde lo que se ve al publicar explica apenas un tercio de las citas (en escala logarítmica); el resto lo deciden el azar y lo que nadie puede anticipar al publicar.","locale":CP.PAIS.get("locale","es")},open(os.path.join(OUT,"og","sitio.json"),"w"),ensure_ascii=False)
+    json.dump({"img_base":"","img_base_r2":IMGB,"img_ext":IMGX,"img_v":VER,"titulo":TIT,"sitio":SN,"descripcion":f"Su lugar en el mapa abierto de {RED}, donde lo que se ve al publicar explica apenas un tercio de las citas (en escala logarítmica); el resto lo deciden el azar y lo que nadie puede anticipar al publicar.","locale":CP.PAIS.get("locale","es")},open(os.path.join(OUT,"og","sitio.json"),"w"),ensure_ascii=False)
     portada(1200,630).save(os.path.join(OUT,"og","portada.png"),optimize=True);portada(1200,675).save(os.path.join(OUT,"og","x","portada.png"),optimize=True)
     tot=[sum(nodes[n][4] for n in w) for w in pw]
     cand=[k for k in range(len(P)) if len(pw[k])>=3 or hd[k][0]==1]

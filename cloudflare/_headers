@@ -1,6 +1,20 @@
-/datos/*
-  Cache-Control: public, max-age=3600
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+/*.css
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+/*.js
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
 /fuentes/*
   Cache-Control: public, max-age=31536000, immutable
+/vendor/*
+  Cache-Control: public, max-age=604800
+/iconos/*
+  Cache-Control: public, max-age=604800
+/datos/*
+  Cache-Control: public, max-age=3600
 /og/*
   Cache-Control: public, max-age=86400
+/a/*
+  Cache-Control: public, max-age=3600

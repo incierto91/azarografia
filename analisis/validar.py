@@ -246,6 +246,61 @@ if os.path.exists(mf):
     ok('rel="manifest"' in ix and 'apple-touch-icon' in ix and 'favicon.svg' in ix,"la portada no enlaza manifest, apple-touch-icon y favicon")
     ok('id="vvInst"' not in ix,"la portada muestra un botón de instalar fijo (solo debe aparecer con beforeinstallprompt)")
 else: ok(False,"falta manifest.webmanifest (app instalable)")
+
+# ---------- SEO: en la página, estructura, sitemaps, 404, caché ----------
+import collections as _co
+def _t(h,pat): m=re.search(pat,h,re.S);return m.group(1).strip() if m else ""
+seo_mal=[];titulos=_co.Counter();descs=_co.Counter()
+muestra=[os.path.join(S,"index.html"),os.path.join(S,"metodos","index.html"),os.path.join(S,"pulso","index.html")]+sorted(glob.glob(os.path.join(S,"a","*","index.html")))[:400]
+for fp in muestra:
+    if not os.path.exists(fp): seo_mal.append((os.path.relpath(fp,S),"no existe"));continue
+    h=open(fp).read();e=[]
+    ti=_t(h,r"<title>(.*?)</title>");de=_t(h,r'<meta name="description" content="([^"]*)"')
+    if not ti or len(ti)>110: e.append(f"title ausente o largo ({len(ti)})")
+    if len(de)<50 or len(de)>320: e.append(f"description fuera de 50–320 ({len(de)})")
+    if len(re.findall(r"<h1[ >]",re.sub(r"<script.*?</script>","",h,flags=re.S)))!=1 and "pulso" not in fp: e.append("no tiene exactamente un h1")
+    if not re.search(r'<html lang="es-MX"',h): e.append("lang distinto de es-MX")
+    cn=_t(h,r'<link rel="canonical" href="([^"]+)"')
+    if not cn.startswith(BASE): e.append("canonical ausente o no absoluta/https del dominio")
+    if re.search(r"location\.replace",h) and "/a/" in fp.replace(S,""): e.append("la página de persona redirige por JS (no indexable como contenido)")
+    for im in re.findall(r"<img\b[^>]*>",h):
+        if 'alt=' not in im: e.append("img sin alt")
+    if "/a/" in fp.replace(S,""):
+        if 'href="'+BASE+'metodos/' not in h or "/t/" not in h and "trabajo" not in h: e.append("sin enlaces internos a /metodos o a los trabajos")
+        titulos[ti]+=1;descs[de]+=1
+    if e: seo_mal.append((os.path.relpath(fp,S),e))
+R["seo_paginas_con_error"]=seo_mal[:10];ok(not seo_mal,f"SEO en {len(seo_mal)} páginas de la muestra: {seo_mal[:2]}")
+dup=[t for t,c in titulos.items() if c>1];ok(not dup,f"títulos repetidos en páginas de persona: {dup[:2]}")
+# fragmentos para las Functions: título único y noindex coherente con el umbral
+fr_t=_co.Counter();ni_p=ni_t=tot_p=tot_t=0
+for fp in glob.glob(os.path.join(S,"datos","fichas","[pt]_*.json")):
+    for k,x in json.load(open(fp)).items():
+        fr_t[x.get("ti","")]+=1
+        if os.path.basename(fp)[0]=="p": tot_p+=1;ni_p+=bool(x.get("ni"))
+        else: tot_t+=1;ni_t+=bool(x.get("ni"))
+ok(all(t for t in fr_t) and not any(c>1 for c in fr_t.values()),"fichas de personas/trabajos sin título o con títulos repetidos")
+R["seo_indexables"]={"personas":[tot_p-ni_p,tot_p],"trabajos":[tot_t-ni_t,tot_t],"umbral":"persona: ≥2 trabajos o ≥5 citas; trabajo: ≥1 cita; el resto noindex,follow y fuera del sitemap"}
+sm_p=open(os.path.join(S,"sitemap-personas-1.xml")).read().count("<url>") if os.path.exists(os.path.join(S,"sitemap-personas-1.xml")) else 0
+ok(sm_p==tot_p-ni_p,f"el sitemap de personas ({sm_p}) no coincide con las páginas indexables ({tot_p-ni_p})")
+# sitemap bien formado: índice con lastmod, URL https del dominio, sin archivos que no sean páginas
+smi=open(os.path.join(S,"sitemap.xml")).read()
+ok("<sitemapindex" in smi and smi.count("<lastmod>")==smi.count("<sitemap>") and BASE in smi,"sitemap.xml no es un índice con lastmod")
+for f_ in glob.glob(os.path.join(S,"sitemap-*.xml")):
+    t=open(f_).read();ok(all(u.startswith(BASE) for u in re.findall(r"<loc>([^<]+)</loc>",t)) and not re.search(r"<loc>[^<]+\.(txt|md|json)</loc>",t),f"{os.path.basename(f_)} tiene URL ajenas al dominio o que no son páginas")
+ok("Sitemap: "+BASE+"sitemap.xml" in open(os.path.join(S,"robots.txt")).read(),"robots.txt no apunta al sitemap")
+# 404 real y redirecciones
+f4=os.path.join(S,"404.html");ok(os.path.exists(f4) and "noindex" in open(f4).read(),"falta 404.html (con noindex): sin él Pages sirve la portada con 200 en URL inexistentes (soft 404)")
+# encabezados de caché y compresión (Pages comprime en la red; aquí se exigen las reglas de caché)
+hd=open(os.path.join(B,"cloudflare","_headers")).read()
+ok(all(k in hd for k in ["/*.css","/*.js","/fuentes/*","/iconos/*","/og/*","nosniff"]),"cloudflare/_headers sin reglas de caché para css, js, fuentes, íconos y og")
+# scripts clásicos con defer en la portada y /metodos (no bloquean el pintado)
+for pg in ["index.html",os.path.join("metodos","index.html")]:
+    t=open(os.path.join(S,pg)).read();bl=[x for x in re.findall(r"<script\b[^>]*\bsrc=[^>]*>",t) if "defer" not in x and 'type="module"' not in x]
+    ok(not bl,f"{pg}: scripts que bloquean el pintado: {bl[:2]}")
+# JSON-LD de la portada: SearchAction; de las fichas: BreadcrumbList
+ok("SearchAction" in ix,"la portada no declara SearchAction en WebSite")
+if st: ok("BreadcrumbList" in open(st[0]).read(),"las páginas de persona no tienen BreadcrumbList")
+ok("BreadcrumbList" in open(os.path.join(S,"metodos","index.html")).read(),"/metodos sin BreadcrumbList")
 # ---------- regla de diseño: la portada ≤ 1.5 pantallas en escritorio (se mide con Chrome si está) ----------
 if os.environ.get("AZAR_SIN_NAVEGADOR")!="1":
     try:

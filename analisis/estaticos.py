@@ -37,11 +37,16 @@ DATASET={"@type":"Dataset","@id":URL+"#datos","name":"Azarografía: citas de la 
  "variableMeasured":[{"@type":"PropertyValue","name":n,"description":d} for n,d in [("citas","citas recibidas según OpenAlex (máximo entre versiones fusionadas)"),("R2_gemelos","varianza de log(1+citas) explicada por la media de los gemelos"),("intervalo_80","intervalo de predicción del 80 % de las citas de cada trabajo"),("veredicto","por encima, dentro o por debajo de lo que se podía anticipar al publicar"),("percentil_justo","posición frente a trabajos del mismo subcampo y año en todo OpenAlex")]],
  "distribution":[{"@type":"DataDownload","encodingFormat":f,"contentUrl":URL+u} for f,u in [("application/json","datos/resumen.json"),("text/csv","datos/trabajos.csv"),("text/csv","datos/autores.csv"),("application/json","datos/sitio.json"),("text/markdown","datos/diccionario.md")]]}
 if M.get("doi"): DATASET["identifier"]="https://doi.org/"+M["doi"]
-WEBSITE={"@type":"WebSite","@id":URL+"#web","name":"Azarografía","url":URL,"inLanguage":"es-MX","publisher":{"@id":URL+"#org"},"description":TESIS}
+WEBSITE={"@type":"WebSite","@id":URL+"#web","name":"Azarografía","url":URL,"inLanguage":"es-MX","publisher":{"@id":URL+"#org"},"description":TESIS,"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":URL+"?q={search_term_string}"},"query-input":"required name=search_term_string"}}
+def migas(*items):   # BreadcrumbList: [(nombre,url),...]
+    return {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":i+1,"name":n,"item":u} for i,(n,u) in enumerate(items)]}
 def ld(*objs): return '<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@graph":list(objs)},ensure_ascii=False).replace("</","<\\/")+'</script>'
 SR='<style>.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}</style>'
 def resumen_html(extra=""):
     return '<section class="sr" id="resumen-texto" aria-label="Resumen en texto"><h2>Azarografía en una frase</h2><p>'+E(TESIS)+'</p><ul>'+"".join("<li>"+E(c)+"</li>" for c in CIFRAS)+'</ul><p>'+E(extra)+'Fuente: '+E(FUENTE)+'. Métodos: '+E(URL)+'metodos/ · Datos: '+E(URL)+'datos/resumen.json · Para agentes: '+E(URL)+'llms.txt</p></section>'
+def corta(t,n=200):
+    if len(t)<=n: return t
+    c=t[:n].rsplit(' ',1)[0].rstrip(' ,;:.«»"');return c+'…'
 def cabeza(s,canon,desc=None):
     add='<link rel="alternate" hreflang="es-MX" href="'+canon+'"><link rel="alternate" hreflang="x-default" href="'+canon+'"><link rel="alternate" type="text/markdown" href="'+URL+'llms.txt" title="llms.txt">'
     if 'rel="canonical"' not in s: add='<link rel="canonical" href="'+canon+'">'+add
@@ -68,12 +73,34 @@ mh=os.path.join(OUT,"metodos","index.html");s=open(mh).read()
 if 'id="resumen-texto"' not in s:
     s=cabeza(s,URL+"metodos/","Métodos, pruebas, objeciones y calibración de Azarografía. "+TESIS);s=re.sub(r"<body([^>]*)>",lambda m:m.group(0)+resumen_html("Versión en Markdown: "+URL+"metodos.md. "),s,count=1)
     s=s.replace('<footer class="col" id="pie"></footer>','<footer class="col" id="pie">'+pie_estatico("../")+'</footer>')
-    s=s.replace("</head>",ld(WEBSITE,ORG,DATASET)+"</head>",1);open(mh,"w").write(s)
+    s=s.replace("</head>",ld(WEBSITE,ORG,DATASET,migas(("Azarografía",URL),("Métodos",URL+"metodos/")))+"</head>",1);open(mh,"w").write(s)
 # ---------- personas y trabajos: resúmenes ----------
 aw={};
 for n,nd in enumerate(D["nodes"]):
     for a in nd[6]: aw.setdefault(D["pa"][a],[]).append(n)
 AID=[D["auth"][p[1][0]][0] for p in D["P"]];g=D["g"]
+# Umbral de «página con poco contenido» (se marca noindex,follow y no entra al sitemap):
+#   persona: indexable si tiene ≥ 2 trabajos o ≥ 5 citas; trabajo: indexable si tiene ≥ 1 cita.
+UMBRAL_P_TRABAJOS,UMBRAL_P_CITAS,UMBRAL_T_CITAS=2,5,1
+def persona_ok(p):
+    ws=aw.get(p,[]);return bool(ws) and (len(ws)>=UMBRAL_P_TRABAJOS or sum(D["nodes"][n][4] for n in ws)>=UMBRAL_P_CITAS)
+def trabajo_ok(n): return D["nodes"][n][4]>=UMBRAL_T_CITAS
+_TP={};_vistos=set()
+def titulo_persona(p):
+    if p not in _TP:
+        ws=aw.get(p,[]);t=f"{D['P'][p][0]}: {F(len(ws))} trabajo{'s' if len(ws)!=1 else ''} y {F(sum(D['nodes'][n][4] for n in ws))} citas · Azarografía"
+        if t in _vistos: t=t.replace(" · Azarografía",f" [{AID[p]}] · Azarografía")   # títulos únicos
+        _vistos.add(t);_TP[p]=t
+    return _TP[p]
+_TW={};_vw=set()
+def titulo_trabajo(n):
+    if n not in _TW:
+        nd=D["nodes"][n];t=nd[0][:80]+" ("+str(nd[1])+") · "+F(nd[4])+" citas · Azarografía"
+        if t in _vw: t=t.replace(" · Azarografía",f" [{nd[9]}] · Azarografía")
+        _vw.add(t);_TW[n]=t
+    return _TW[n]
+def top_trabajos(p,k=5):
+    return sorted(aw.get(p,[]),key=lambda n:-D["nodes"][n][4])[:k]
 FR={"encima":"por encima de lo que se podía anticipar al publicar","dentro":"dentro de lo que se podía anticipar al publicar","debajo":"por debajo de lo que se podía anticipar al publicar"}
 COD={"e":"encima","i":"dentro","b":"debajo"}
 def txt_trabajo(n):
@@ -84,7 +111,7 @@ def txt_trabajo(n):
     return s+f" Datos al {HOY}; fuente: OpenAlex."
 def txt_persona(p):
     ws=aw.get(p,[]);tot=sum(D["nodes"][n][4] for n in ws);aid=AID[p];v=VT["p"].get(aid);nom=D["P"][p][0]
-    s=f"{nom}: {F(len(ws))} trabajos de economía con autoría en México en el mapa y {F(tot)} citas en OpenAlex."
+    s=f"{nom}: {F(len(ws))} trabajo{"s" if len(ws)!=1 else ""} de economía con autoría en México en el mapa y {F(tot)} citas en OpenAlex."
     if v and v.get("v") in FR: s+=f" Veredicto: la suma de citas de sus {v['n3']} trabajos con 3 años o más ({F(v['obs'])}) quedó {FR[v['v']]} (intervalo del 80 %: {F(v['lo'])}–{F(v['hi'])}); {v['ganan']} de {v['n3']} superan a su gemelo mediano."
     else: s+=" Veredicto: todavía es pronto (hacen falta 3 trabajos con 3 años o más)."
     if ws: t=max(ws,key=lambda n:D["nodes"][n][4]);s+=f" Trabajo más citado: «{D['nodes'][t][0]}» ({F(D['nodes'][t][4])} citas)."
@@ -98,6 +125,9 @@ def ld_trabajo(n):
        "interactionStatistic":{"@type":"InteractionCounter","interactionType":"https://schema.org/CiteAction","userInteractionCount":nd[4]}}
     if nd[8]: o["identifier"]="https://doi.org/"+nd[8];o["sameAs"].append("https://doi.org/"+nd[8])
     return {k:v for k,v in o.items() if v is not None}
+for _p in range(NP):
+    if aw.get(_p): titulo_persona(_p)
+for _n in range(N): titulo_trabajo(_n)
 # páginas estáticas existentes de /a/: resumen al inicio + JSON-LD
 ix={a:k for k,a in enumerate(AID)};n_a=0
 for f in glob.glob(os.path.join(OUT,"a","*","index.html")):
@@ -105,18 +135,27 @@ for f in glob.glob(os.path.join(OUT,"a","*","index.html")):
     if p is None: continue
     s=open(f).read()
     if 'id="resumen-texto"' in s: continue
-    t=txt_persona(p);s=cabeza(s,URL+"a/"+aid+"/")
-    s=s.replace("</head>",ld(ld_persona(p),ORG)+"</head>",1)
-    s=re.sub(r"<body([^>]*)>.*</body>",lambda m:'<body'+m.group(1)+'><main id="resumen-texto"><h1>'+E(D["P"][p][0])+'</h1><p>'+E(t)+'</p><p><a href="../../#/a/'+aid+'">Ver su red en el mapa</a> · <a href="'+URL+'metodos/#veredicto">Cómo se calcula el veredicto</a></p><p>'+E(TESIS)+'</p></main></body>',s,count=1,flags=re.S)
+    t=txt_persona(p);ti=titulo_persona(p);s=cabeza(s,URL+"a/"+aid+"/")
+    s=re.sub(r"<title>.*?</title>","<title>"+E(ti)+"</title>",s,count=1,flags=re.S);s=re.sub(r'(<meta (?:property|name)="(?:og|twitter):title" content=")[^"]*',lambda m:m.group(1)+E(ti),s)
+    s=re.sub(r'<meta name="description" content="[^"]*"','<meta name="description" content="'+E(corta(t))+'"',s,count=1)
+    s=re.sub(r'(<meta (?:property|name)="(?:og|twitter):description" content=")[^"]*',lambda m:m.group(1)+E(corta(t)),s)
+    s=re.sub(r"<script>location\.replace\([^<]*</script>","",s)                       # sin redirección por JS: la página es el contenido
+    s=s.replace('<html lang="es">','<html lang="es-MX">')
+    if not persona_ok(p): s=s.replace("</head>",'<meta name="robots" content="noindex,follow"></head>',1)
+    s=s.replace("</head>",ld(ld_persona(p),ORG,migas(("Azarografía",URL),(D["P"][p][0],URL+"a/"+aid+"/")))+'<link rel="stylesheet" href="'+URL+'estilos.css"></head>',1)
+    tw="".join('<li><a href="'+URL+'t/'+D["nodes"][n][9]+'/">'+E(D["nodes"][n][0][:140])+'</a> ('+str(D["nodes"][n][1])+', '+F(D["nodes"][n][4])+' citas)</li>' for n in top_trabajos(p))
+    s=re.sub(r"<body([^>]*)>.*</body>",lambda m:'<body class="pgFicha"><nav class="col small" aria-label="Ruta"><a href="'+URL+'">Azarografía</a> › '+E(D["P"][p][0])+'</nav><main class="col" id="resumen-texto"><h1>'+E(D["P"][p][0])+'</h1><p>'+E(t)+'</p><p><a class="vvbtn" href="'+URL+'#/a/'+aid+'">Ver su red en el mapa 3D</a></p>'+('<h2>Trabajos más citados</h2><ul>'+tw+'</ul>' if tw else '')+'<p><a href="'+URL+'metodos/#veredicto">Cómo se calcula el veredicto</a> · <a href="'+URL+'metodos/">Métodos</a> · <a href="'+URL+'pulso/">Pulso del mes</a> · <a href="'+URL+'">Inicio</a></p><p class="small">'+E(TESIS)+'</p></main></body>',s,count=1,flags=re.S)
     open(f,"w").write(s);n_a+=1
 # fragmentos para las Pages Functions (personas y trabajos sin página estática): 64 archivos cada uno
 NSH=64;sh=lambda k:zlib.crc32(k.encode())%NSH
 FP=[{} for _ in range(NSH)];FT=[{} for _ in range(NSH)]
 for p in range(NP):
     if not aw.get(p): continue
-    o=ld_persona(p);FP[sh(AID[p])][AID[p]]={"n":D["P"][p][0],"t":txt_persona(p),"s":o["sameAs"],"af":[a["name"] for a in o["affiliation"]]}
+    o=ld_persona(p);FP[sh(AID[p])][AID[p]]={"n":D["P"][p][0],"ti":titulo_persona(p),"t":txt_persona(p),"s":o["sameAs"],"af":[a["name"] for a in o["affiliation"]],"w":[[D["nodes"][n][0][:110],D["nodes"][n][9],D["nodes"][n][4]] for n in top_trabajos(p)]}
+    if not persona_ok(p): FP[sh(AID[p])][AID[p]]["ni"]=1
 for n in range(N):
-    nd=D["nodes"][n];FT[sh(nd[9])][nd[9]]={"h":nd[0][:300],"y":nd[1],"j":nd[2] or "","d":nd[8] or "","c":nd[4],"t":txt_trabajo(n),"a":[[D["P"][D["pa"][a]][0],AID[D["pa"][a]]] for a in nd[6][:20]]}
+    nd=D["nodes"][n];FT[sh(nd[9])][nd[9]]={"h":nd[0][:300],"y":nd[1],"j":nd[2] or "","d":nd[8] or "","c":nd[4],"ti":titulo_trabajo(n),"t":txt_trabajo(n),"a":[[D["P"][D["pa"][a]][0],AID[D["pa"][a]]] for a in nd[6][:20]]}
+    if not trabajo_ok(n): FT[sh(nd[9])][nd[9]]["ni"]=1
 os.makedirs(os.path.join(OUT,"datos","fichas"),exist_ok=True)
 for k in range(NSH):
     json.dump(FP[k],open(os.path.join(OUT,"datos","fichas",f"p_{k:02d}.json"),"w"),ensure_ascii=False,separators=(",",":"))
@@ -147,7 +186,7 @@ def pulso():
         '<meta name="theme-color" content="#0a1120"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="../iconos/favicon.svg" type="image/svg+xml"><link rel="icon" href="../iconos/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="../iconos/apple-touch-icon-180.png">'
         '<link rel="stylesheet" href="../estilos.css">'
         '<script>window.PAGINA="pulso";window.RAIZ="../";</script></head><body class="pgPulso">'+cuerpo+'<footer class="col" id="pie">'+pie_estatico("../")+'</footer><script src="../vivo.js"></script></body></html>')
-    pg=cabeza(pg,URL+"pulso/");pg=pg.replace("</head>",ld({"@type":"WebPage","@id":URL+"pulso/","name":"El pulso del mes","isPartOf":{"@id":URL+"#web"},"about":{"@id":URL+"#datos"},"dateModified":HOY,"inLanguage":"es-MX"},WEBSITE,ORG)+"</head>",1)
+    pg=cabeza(pg,URL+"pulso/");pg=pg.replace("</head>",ld({"@type":"WebPage","@id":URL+"pulso/","name":"El pulso del mes","isPartOf":{"@id":URL+"#web"},"about":{"@id":URL+"#datos"},"dateModified":HOY,"inLanguage":"es-MX"},WEBSITE,ORG,migas(("Azarografía",URL),("Pulso del mes",URL+"pulso/")))+"</head>",1)
     os.makedirs(os.path.join(OUT,"pulso"),exist_ok=True);open(os.path.join(OUT,"pulso","index.html"),"w").write(pg)
     md=f"# El pulso del mes · Azarografía\n\n{t_ul}\n\n| Mes | Trabajos nuevos | Personas nuevas | Citas | Temas más activos |\n|---|---|---|---|---|\n"+"".join(f"| {m['mes']}{' (provisional)' if m['provisional'] else ''} | {m['trabajos_nuevos']} | {m['personas_nuevas']} | {m['citas']} | {', '.join(t['tema'] for t in m['temas'][:2])} |\n" for m in reversed(ms))+f"\nFuente: {PUL['fuente']}. Descriptivo; no predice.\n"
     open(os.path.join(OUT,"pulso.md"),"w").write(md)
@@ -228,7 +267,7 @@ rob="# Azarografía: datos abiertos. Bienvenidos buscadores y agentes de IA (ver
 open(os.path.join(OUT,"robots.txt"),"w").write(rob)
 def smap(urls):
     return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'+"".join(f'<url><loc>{E(u)}</loc><lastmod>{HOY}</lastmod><xhtml:link rel="alternate" hreflang="es-MX" href="{E(u)}"/></url>\n' for u in urls)+'</urlset>\n'
-grupos={"paginas":[URL,URL+"metodos/",URL+"pulso/",URL+"llms.txt",URL+"metodos.md",URL+"datos/resumen.json"],"personas":[URL+"a/"+AID[p]+"/" for p in range(NP) if aw.get(p)],"trabajos":[URL+"t/"+nd[9]+"/" for nd in D["nodes"]]}
+grupos={"paginas":[URL,URL+"metodos/",URL+"pulso/"],"personas":[URL+"a/"+AID[p]+"/" for p in range(NP) if persona_ok(p)],"trabajos":[URL+"t/"+D["nodes"][n][9]+"/" for n in range(N) if trabajo_ok(n)]}
 for f in glob.glob(os.path.join(OUT,"sitemap*.xml")): os.remove(f)
 partes=[]
 for nm_,us in grupos.items():

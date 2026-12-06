@@ -127,3 +127,6 @@ window.VIVO=VIVO;
   addEventListener("appinstalled",()=>{const a=document.getElementById("vvInst");if(a)a.remove()});
   if(new URLSearchParams(location.search).get("buscar")==="1"){const t=setInterval(()=>{const q=document.getElementById("q");if(q&&q.offsetParent!==null){clearInterval(t);q.focus()}},300);setTimeout(()=>clearInterval(t),15000)}
 })();
+
+// ?q=nombre (SearchAction de schema.org): rellena el buscador de la portada y lo dispara
+(function(){const q=new URLSearchParams(location.search).get("q");if(!q)return;const t=setInterval(()=>{const i=document.getElementById("q");if(i&&i.offsetParent!==null){clearInterval(t);i.value=q;i.dispatchEvent(new Event("input",{bubbles:true}));i.focus()}},300);setTimeout(()=>clearInterval(t),15000)})();
