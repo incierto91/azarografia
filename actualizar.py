@@ -93,7 +93,7 @@ try:
     cj=os.path.join(B,"cambios.json");C=J(cj,[])
     C.insert(0,{"version":meta["version"],"fecha":HOY,"cambios":f"Actualización de datos: +{n1-n0:,} trabajos y +{c1-c0:,} citas respecto al {est['fecha']}."})
     json.dump(C,open(cj,"w"),ensure_ascii=False,indent=1)
-    run(AN,"python3","changelog.py")   # CHANGELOG.md del repositorio, generado desde cambios.json
+    run(AN,"python3","changelog.py")   # anota las actualizaciones de datos en «Sin publicar» de CHANGELOG.md (a mano; ver MANTENIMIENTO)
     # ---------- 5. sitio ----------
     CAND=os.path.join(B,"sitio_candidato");shutil.rmtree(CAND,ignore_errors=True)
     run(AN,"python3","armar_sitio.py",env={"SITIO_OUT":CAND})

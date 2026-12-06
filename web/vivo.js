@@ -7,7 +7,7 @@ const F=n=>Number(n).toLocaleString("es-MX");
 const api=()=>(window.EXT_API||(typeof D!=="undefined"&&D&&D.meta&&D.meta.api)||"").replace(/\/$/,"");
 const SITEKEY=()=>(typeof D!=="undefined"&&D&&D.meta&&D.meta.turnstile)||"1x00000000000000000000AA";
 let VER=null,verP=null,NOV=null,novP=null;
-function cargarVer(){if(!verP)verP=fetch(R+"datos/veredicto.json").then(r=>r.ok?r.json():null).catch(()=>null).then(j=>VER=j||{v:"",lo:[],hi:[],p:{}});return verP}
+function cargarVer(){if(!verP)verP=fetch(R+"datos/veredicto.json").then(r=>r.ok?r.json():null).catch(()=>null).then(j=>VER=j&&j.ok?j:{v:"",lo:[],hi:[],p:{},ok:false});return verP}
 function cargarNov(){if(!novP)novP=fetch(R+"datos/novedades.json").then(r=>r.ok?r.json():null).catch(()=>null).then(j=>NOV=j);return novP}
 const FR={e:"por encima de lo que se podía anticipar al publicar",i:"dentro de lo que se podía anticipar al publicar",b:"por debajo de lo que se podía anticipar al publicar"};
 const aidDe=p=>D.auth[D.P[p][1][0]][0];
@@ -26,6 +26,27 @@ function vPersona(ps,tu){if(!VER)return null;const v=VER.p[aidDe(ps[0])];const T
   if(v.v==="debajo")return {c:"b",v,pos:(v.ganan>0?gan.charAt(0).toUpperCase()+gan.slice(1)+".":base+"."),txt:(v.ganan>0?gan.charAt(0).toUpperCase()+gan.slice(1)+". ":"")+base+": en conjunto, "+FR.b+" ("+rango+")."};
   const c=v.v==="encima"?"e":"i";return {c,v,txt:base+": "+FR[c]+" ("+rango+"). "+gan.charAt(0).toUpperCase()+gan.slice(1)+"."}}
 const FUENTE_V="Intervalo del 80 % del modelo de lo que se ve al publicar, calibrado fuera de muestra. Fuente: OpenAlex.";
+// ---------- veredicto a simple vista: insignia en cada resultado y línea grande al inicio de la ficha ----------
+// Solo se muestra si la calibración pasó (el rango del 80 % cubre ~80 % fuera de muestra: VER.ok, calculado al armar el sitio).
+// «Por debajo» se muestra en tono neutro y solo se comparte si la persona lo decide (ver compartir). Nunca «suerte», nunca causal.
+const ETQ={e:"Por encima de lo esperado",i:"Dentro de lo esperado",b:"Por debajo de lo esperado",p:"Aún es pronto",s:"Sin veredicto"};
+const AYUDA="«Esperado» = lo que se podía anticipar al publicar (intervalo del 80 %, calibrado fuera de muestra).";
+function clase(tipo,x){if(!VER||!VER.ok)return null;
+  if(tipo==="t"){const c=VER.v[x];return !c||c===" "?"s":c}
+  const v=VER.p[aidDe(Array.isArray(x)?x[0]:x)];return !v||!v.v?"p":(v.v==="encima"?"e":v.v==="debajo"?"b":"i")}
+function insigniaHTML(tipo,x){const c=clase(tipo,x);return c?'<span class="vbadge vb-'+c+'" title="'+E(AYUDA)+'">'+ETQ[c]+'</span>':""}
+function insignias(root){cargarVer().then(()=>{root.querySelectorAll("[data-vt]").forEach(e=>{if(e.dataset.vok)return;e.dataset.vok="1";e.innerHTML=insigniaHTML(e.dataset.vt,e.dataset.vt==="t"?+e.dataset.vx:+e.dataset.vx)})})}
+function subtitulo(tipo,x,c){const ps=Array.isArray(x)?x:null;
+  if(tipo==="t"){const g=D.g,n=g&&g.l[x]>=0?g.n[x]:0;
+    if(c==="s")return "Hacen falta al menos 10 gemelos para dar un veredicto.";if(c==="p")return "Tiene menos de 3 años o su rango posible es demasiado amplio.";
+    return "rango del 80\u00a0%: "+F(VER.lo[x])+"–"+F(VER.hi[x])+" citas · "+F(D.nodes[x][4])+" citas hasta hoy"+(n?" · "+F(n)+" gemelos":"")}
+  const v=VER.p[aidDe(ps[0])];if(c==="p")return "Hacen falta al menos 3 trabajos con 3 años o más y con gemelos.";
+  return F(v.n3)+" trabajos con 3 años o más · "+F(v.obs)+" citas · rango del 80\u00a0%: "+F(v.lo)+"–"+F(v.hi)+" citas"+(c==="b"&&v.ganan>0?" · "+F(v.ganan)+" de "+F(v.n3)+" superan a su gemelo mediano":"")}
+function cabecera(tipo,x){const k=(tipo==="t"?"t":"p")+(Array.isArray(x)?x.join(","):x);
+  const pinta=()=>{const c=clase(tipo,x);if(!c)return "";return '<div class="vbig vb-'+c+'" data-vk="'+k+'" title="'+E(AYUDA)+'"><div class="vb1">'+ETQ[c]+'</div><div class="vb2">'+E(subtitulo(tipo,x,c))+'</div></div>'};
+  if(VER)return pinta();
+  cargarVer().then(()=>{document.querySelectorAll('[data-vk="'+k+'"]').forEach(e=>{e.outerHTML=pinta()})});
+  return '<div class="vbig vbig-pend" data-vk="'+k+'"><div class="vb1">Veredicto…</div></div>'}
 // ---------- seguir (localStorage, sin cuenta) ----------
 const LS="azr_sigue";
 function sig(){try{return JSON.parse(localStorage.getItem(LS))||{p:[],t:[],visto:null}}catch(e){return {p:[],t:[],visto:null}}}
@@ -114,11 +135,11 @@ function enlacesPie(){document.querySelectorAll('a[href$="#novedades"],a[href$="
   if(location.hash==="#novedades"||location.hash==="#buzon")abrir(location.hash.slice(1))}
 function iniciar(){enlacesPie();barra();const t=setInterval(()=>{if(document.querySelector(".r3bar")){barra();clearInterval(t)}},800);setTimeout(()=>clearInterval(t),20000)}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",iniciar);else iniciar();
-return {fichaHTML,ganchos,abrir,panel,textoX,vPersona,vTrabajo,cargarVer,sig,alternar,enlacesPie,barra}})();
+return {cabecera,insignias,fichaHTML,ganchos,abrir,panel,textoX,vPersona,vTrabajo,cargarVer,sig,alternar,enlacesPie,barra}})();
 window.VIVO=VIVO;
 // ---------- app instalable (PWA): service worker, enlace discreto «Instalar app» solo si el navegador lo ofrece, atajo Buscar ----------
 (function(){
-  if("serviceWorker" in navigator&&location.protocol!=="file:")addEventListener("load",()=>navigator.serviceWorker.register("/sw.js",{scope:"/"}).catch(()=>{}));
+  if("serviceWorker" in navigator&&location.protocol!=="file:")addEventListener("load",()=>navigator.serviceWorker.register("/sw.js?v={{VERSION_SW}}",{scope:"/"}).catch(()=>{}));
   let diferido=null;
   addEventListener("beforeinstallprompt",e=>{e.preventDefault();diferido=e;const pie=document.querySelector(".pieN");if(!pie||document.getElementById("vvInst"))return;
     const a=document.createElement("a");a.id="vvInst";a.href="#instalar";a.textContent="Instalar app";

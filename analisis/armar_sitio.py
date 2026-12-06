@@ -116,7 +116,7 @@ if _vt:
     _v=[];_lo=[];_hi=[]
     for nd in D["nodes"]:
         x=_vt["w"].get(nd[9]);_v.append(x[0] if x else " ");_lo.append(x[1] if x else -1);_hi.append(x[2] if x else -1)
-    json.dump({"v":"".join(_v),"lo":_lo,"hi":_hi,"p":{a:v for a,v in _vt["p"].items() if v["v"]!="pronto"},"fecha":_vt["fecha"]},open(os.path.join(OUT,"datos","veredicto.json"),"w"),separators=(",",":"))
+    json.dump({"v":"".join(_v),"lo":_lo,"hi":_hi,"p":{a:v for a,v in _vt["p"].items() if v["v"]!="pronto"},"fecha":_vt["fecha"],"ok":bool(_vr and 0.78<=_vr["calibracion"]["global"]["cobertura"]<=0.82 and 0.78<=_vr["calibracion"]["personas"]["cobertura"]<=0.82)},open(os.path.join(OUT,"datos","veredicto.json"),"w"),separators=(",",":"))
 for _f in ("novedades.json","pulso.json"):
     if os.path.exists(os.path.join(DAT,_f)): shutil.copy2(os.path.join(DAT,_f),os.path.join(OUT,"datos",_f))
 if os.path.isdir(os.path.join(DAT,"pulso_img")): shutil.copytree(os.path.join(DAT,"pulso_img"),os.path.join(OUT,"datos","pulso_img"),dirs_exist_ok=True)

@@ -189,7 +189,7 @@ def sinjs(h):
 tes=json.load(open(os.path.join(S,"datos","resumen.json"))) if os.path.exists(os.path.join(S,"datos","resumen.json")) else {}
 ok(bool(tes),"falta datos/resumen.json")
 fl=[]
-for pag,need in [("index.html",["R² = 0.35","9.8","27%","OpenAlex"]),(os.path.join("metodos","index.html"),["R² = 0.35","OpenAlex"]),(os.path.join("pulso","index.html"),["OpenAlex"])]:
+for pag,need in [("index.html",["65%","9.8","27%","OpenAlex"]),(os.path.join("metodos","index.html"),["9.8","65%","OpenAlex"]),(os.path.join("pulso","index.html"),["OpenAlex"])]:
     fp=os.path.join(S,pag)
     if not os.path.exists(fp): fl.append(pag+": no existe");continue
     t=sinjs(open(fp).read())[:1500]
@@ -203,7 +203,7 @@ R["sin_js"]=fl;ok(not fl,f"un agente sin JS no ve la tesis y las cifras al inici
 for f_ in ["llms.txt","llms-full.txt","robots.txt","sitemap.xml","index.md","metodos.md",os.path.join("datos","trabajos.csv"),os.path.join("datos","autores.csv"),os.path.join("datos","diccionario.md")]:
     ok(os.path.exists(os.path.join(S,f_)),f"falta {f_}")
 if os.path.exists(os.path.join(S,"llms.txt")):
-    L=open(os.path.join(S,"llms.txt")).read();ok(L.startswith("# ") and "> " in L[:600] and "0.35" in L[:900],"llms.txt no abre con título, tesis y cifras")
+    L=open(os.path.join(S,"llms.txt")).read();ok(L.startswith("# ") and "> " in L[:600] and "65%" in L[:900] or "0.35" in L[:900],"llms.txt no abre con título, tesis y cifras")
     ok(CFG.get("contacto","@") in L,"llms.txt sin contacto")
 if os.path.exists(os.path.join(S,"robots.txt")):
     rb=open(os.path.join(S,"robots.txt")).read();falt_b=[b for b in ["GPTBot","ClaudeBot","PerplexityBot","Google-Extended","OAI-SearchBot"] if b not in rb]
@@ -251,7 +251,7 @@ else: ok(False,"falta manifest.webmanifest (app instalable)")
 import collections as _co
 def _t(h,pat): m=re.search(pat,h,re.S);return m.group(1).strip() if m else ""
 seo_mal=[];titulos=_co.Counter();descs=_co.Counter()
-muestra=[os.path.join(S,"index.html"),os.path.join(S,"metodos","index.html"),os.path.join(S,"pulso","index.html")]+sorted(glob.glob(os.path.join(S,"a","*","index.html")))[:400]
+muestra=[os.path.join(S,"index.html"),os.path.join(S,"metodos","index.html"),os.path.join(S,"pulso","index.html"),os.path.join(S,"cambios","index.html")]+sorted(glob.glob(os.path.join(S,"a","*","index.html")))[:400]
 for fp in muestra:
     if not os.path.exists(fp): seo_mal.append((os.path.relpath(fp,S),"no existe"));continue
     h=open(fp).read();e=[]
@@ -292,7 +292,7 @@ ok("Sitemap: "+BASE+"sitemap.xml" in open(os.path.join(S,"robots.txt")).read(),"
 f4=os.path.join(S,"404.html");ok(os.path.exists(f4) and "noindex" in open(f4).read(),"falta 404.html (con noindex): sin él Pages sirve la portada con 200 en URL inexistentes (soft 404)")
 # encabezados de caché y compresión (Pages comprime en la red; aquí se exigen las reglas de caché)
 hd=open(os.path.join(B,"cloudflare","_headers")).read()
-ok(all(k in hd for k in ["/*.css","/*.js","/fuentes/*","/iconos/*","/og/*","nosniff"]),"cloudflare/_headers sin reglas de caché para css, js, fuentes, íconos y og")
+ok(all(k in hd for k in ["/*.css","/app.js","/sw.js\n  Cache-Control: no-cache","/fuentes/*","/iconos/*","/og/*","nosniff"]),"cloudflare/_headers sin reglas de caché para css, js, fuentes, íconos y og")
 # scripts clásicos con defer en la portada y /metodos (no bloquean el pintado)
 for pg in ["index.html",os.path.join("metodos","index.html")]:
     t=open(os.path.join(S,pg)).read();bl=[x for x in re.findall(r"<script\b[^>]*\bsrc=[^>]*>",t) if "defer" not in x and 'type="module"' not in x]
@@ -307,6 +307,17 @@ _sj=json.load(open(os.path.join(S,"datos","sitio.json")))["meta"]
 ok(_sj.get("doi")=="10.5281/zenodo.24880516" and _sj.get("doi_articulo")=="10.5281/zenodo.24880514","meta.doi y meta.doi_articulo no son los de Zenodo")
 ok("doi_articulo" in _aj,"app.js no enlaza el DOI del artículo")
 ok("zenodo.24880514" in _ix and "zenodo.24880514" in open(os.path.join(S,"metodos","index.html")).read(),"el JSON-LD de portada y /metodos no cita el DOI del artículo")
+_vj=json.load(open(os.path.join(S,"datos","veredicto.json")));ok(_vj.get("ok") is True,"veredicto.json: la calibración (78–82 %) no pasó; el sitio no debe mostrar veredictos")
+_vv=open(os.path.join(S,"vivo.js")).read()
+ok("vbadge" in _vv and "cabecera" in _vv and "VER.ok" in _vv,"vivo.js sin insignias, línea grande de veredicto o guarda de calibración")
+ok("#srch{z-index:20}" in open(os.path.join(S,"estilos.css")).read().replace(" ",""),"el menú de resultados debe tener z-index por encima de los controles de la red")
+# versión: VERSION = meta.version = última versión de CHANGELOG.md; /cambios existe, está en el sitemap y el pie la enlaza
+_v=open(os.path.join(B,"VERSION")).read().strip();_cl=open(os.path.join(B,"CHANGELOG.md")).read()
+_m=re.search(r"## \[(\d+\.\d+\.\d+)\]",_cl)
+ok(bool(re.fullmatch(r"\d+\.\d+\.\d+",_v)) and _m and _m.group(1)==_v and _sj.get("version")==_v,f"VERSION ({_v}), CHANGELOG.md ({_m and _m.group(1)}) y meta.version ({_sj.get('version')}) no coinciden")
+ok("[Sin publicar]" in _cl and all(k in _cl for k in ("### Agregado","### Cambiado","### Corregido","### Eliminado")),"CHANGELOG.md sin «Sin publicar» o sin las secciones Agregado/Cambiado/Corregido/Eliminado")
+ok(os.path.exists(os.path.join(S,"cambios","index.html")) and BASE+"cambios/" in open(os.path.join(S,"sitemap-paginas-1.xml")).read(),"/cambios no existe o no está en el sitemap")
+ok('cambios/' in _aj and re.search(r'cambios/"[^>]*>v'+re.escape(_v)+'<',open(os.path.join(S,"cambios","index.html")).read()),"el pie no enlaza a /cambios con la versión")
 # ---------- regla de diseño: la portada ≤ 1.5 pantallas en escritorio (se mide con Chrome si está) ----------
 if os.environ.get("AZAR_SIN_NAVEGADOR")!="1":
     try:

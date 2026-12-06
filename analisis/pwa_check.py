@@ -4,7 +4,7 @@ import asyncio,json,sys,struct,urllib.request
 from playwright.async_api import async_playwright
 U=(sys.argv[1] if len(sys.argv)>1 else "http://localhost:8787/").rstrip("/")+"/"
 def get(u):
-    with urllib.request.urlopen(u,timeout=30) as r: return r.status,r.headers.get("content-type"),r.read()
+    with urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0 (compatible; azarografia-pwa-check)'}),timeout=30) as r: return r.status,r.headers.get("content-type"),r.read()
 def png_wh(b): return struct.unpack(">II",b[16:24]) if b[:8]==b"\x89PNG\r\n\x1a\n" else (0,0)
 R={}
 st,ct,b=get(U+"manifest.webmanifest");M=json.loads(b);R["manifest"]={"status":st,"content_type":ct}

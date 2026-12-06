@@ -369,3 +369,9 @@ en ventanas; seguir, avisos y veredicto solo en las fichas, plegados. `analisis/
 - D1 tabla `visitas(dia, origen, ruta, n)`, un contador por día de México. `ruta` ∈ inicio, metodos, pulso, persona, trabajo, otra.
 - Leer: `CLOUDFLARE_API_TOKEN="$CLOUDFLARE_API_TOKEN_AZAR" python3 despliegue/visitas.py --dias 7 [--json]` (solo lectura) o `GET /api/admin/visitas?desde=YYYY-MM-DD&hasta=…` con `Authorization: Bearer $ADMIN_TOKEN`.
 - Enlaces para X: `https://azarografia.com/?ref=x` (en hilos), `?ref=newsletter` (correos).
+
+## 26. Versiones y registro de cambios
+- Versionado semántico del proyecto (sitio + código): MAYOR = cambia la tesis o hay dominio nuevo; MENOR = función o resultado nuevo visible; PARCHE = correcciones y ajustes. Vigente: archivo `VERSION` (= `config.json` «version» = última versión de `CHANGELOG.md`; `validar.py` lo exige).
+- `CHANGELOG.md` (Keep a Changelog, en español) se escribe a mano. `actualizar.py` solo agrega una línea por actualización de datos bajo «[Sin publicar] → Cambiado».
+- Para publicar una versión: pasar el contenido de «Sin publicar» a «## [X.Y.Z] - AAAA-MM-DD», subir `VERSION`, `config.json`, `CITATION.cff` (versión del software) y `.zenodo.json`; desplegar; `git commit -m "vX.Y.Z"`, `git tag -a vX.Y.Z`, push de main y del tag. /cambios se genera de `CHANGELOG.md` (estaticos.py) y el pie enlaza a ella.
+- El artículo tiene su propia versión (Zenodo, hoy v1.1): anotarla en el changelog cuando cambie.

@@ -5,7 +5,7 @@ estáticas de /a/, fragmentos datos/fichas/*.json para las Pages Functions de /a
 datos/trabajos.csv, datos/autores.csv y datos/diccionario.md. Sin dependencias nuevas.
 Uso: python3 estaticos.py [carpeta_sitio]"""
 import json,os,sys,csv,glob,re,html,hashlib,datetime,zlib
-B=os.path.abspath(os.path.join(os.path.dirname(__file__),".."));sys.path.insert(0,B);import campo as CP
+B=os.path.abspath(os.path.join(os.path.dirname(__file__),".."));sys.path.insert(0,B);import campo as CP;VERSION=open(os.path.join(B,"VERSION")).read().strip()
 OUT=os.path.abspath(sys.argv[1]) if len(sys.argv)>1 else os.path.join(B,"sitio");DAT=os.path.join(B,"datos")
 J=lambda n:json.load(open(os.path.join(DAT,n))) if os.path.exists(os.path.join(DAT,n)) else None
 D=json.load(open(os.path.join(OUT,"datos","sitio.json")));M=D["meta"];URL=CP.URL;HOY=M["fecha"]
@@ -16,7 +16,7 @@ F=lambda n:f"{int(round(n)):,}"
 pc=lambda x,d=0:(f"{100*x:.{d}f}".replace(".",".")+"%")
 N=len(D["nodes"]);NP=len(D["P"]);ORCID_AUT="0009-0007-3344-6243";REPO=M.get("repo") or "https://github.com/incierto91/azarografia"
 R2=G["R2"];R2i=G["R2_IC95"];NE=G["no_explicada"];p9=G["razon_p90_p10_mediana"];p9i=G["razon_p90_p10_mediana_IC95"];T1=CM["valor"]["top1"];T1i=CM["IC95"]["top1"]
-TESIS=f"En la economía hecha en México, lo que se ve al publicar un trabajo explica apenas un tercio de cuántas citas llega a tener (R² = {R2:.2f} en escala log(1 + citas)); el resto queda sin explicar: mezcla azar con lo que no se ve al publicar."
+TESIS="El día que se publica un artículo de economía en México ya sabes mucho de él: el tema, la revista y quién lo escribió. Y aun así, eso solo te deja adivinar un tercio de las citas que va a juntar. Los otros dos tercios no los ve venir nadie."
 CIFRAS=[f"{p9:.1f}×: entre gemelos (trabajos iguales en lo que se ve al publicar), el del percentil 90 tiene {p9:.1f} veces las citas del percentil 10 (mediana; IC95 {p9i[0]:.1f}–{p9i[1]:.1f}; n = {F(G['n'])} artículos con 10 años o más; OpenAlex).",
  f"{pc(R2)} explicado / {pc(NE)} sin explicar: varianza de log(1 + citas) explicada por la media de los gemelos (IC95 {pc(R2i[0])}–{pc(R2i[1])}; n = {F(G["n"])}; cada trabajo comparado sin incluirse; OpenAlex; con Semantic Scholar sin explicar = 65%).",
  f"{pc(T1)}: parte de todas las citas que recibe el 1% de trabajos más citados (IC95 {pc(T1i[0])}–{pc(T1i[1])}; n = {F(CM['n'])} trabajos; OpenAlex)."]
@@ -57,13 +57,13 @@ def cabeza(s,canon,desc=None):
     return s.replace("</head>",add+SR+"</head>",1)
 # ---------- portada ----------
 def portada_estatica():
-    return ('<section class="portada"><p class="tesisG">En la economía de México, lo que se ve al publicar explica apenas un tercio de cuántas citas llega a tener un trabajo; el resto queda sin explicar: mezcla azar con lo que no se ve al publicar.</p><ul class="cifras">'
-     f'<li><b>{p9:.1f}×</b><span class="l">Entre gemelos —iguales en lo que se ve al publicar— el del percentil 90 tiene {p9:.1f} veces las citas del percentil 10.</span><span class="f">mediana · n = {F(G["n"])} artículos · OpenAlex</span></li>'
-     f'<li><b>{pc(R2)}<small> · {pc(NE)}</small></b><span class="l">explicado por lo visible al publicar · sin explicar: el azar y lo imprevisible.</span><span class="f">varianza de log(1 + citas) · n = {F(G["n"])} · OpenAlex; Semantic Scholar da 65%</span></li>'
-     f'<li><b>{pc(T1)}</b><span class="l">de todas las citas se las lleva el 1% de trabajos más citados.</span><span class="f">n = {F(CM["n"])} trabajos · OpenAlex</span></li></ul>'
+    return ('<section class="portada"><p class="tesisG">El día que se publica un artículo de economía en México ya sabes mucho de él: el tema, la revista y quién lo escribió. Y aun así, eso solo te deja adivinar un tercio de las citas que va a juntar. Los otros dos tercios no los ve venir nadie.</p><ul class="cifras">'
+     f'<li><b>{p9:.1f}×</b><span class="l">Mismo tema, misma revista, mismo año, autores parecidos. A los de arriba les va {round(p9)} veces mejor que a los de abajo.</span><span class="f">el 10% de arriba contra el 10% de abajo entre casi gemelos · {p9:.1f}× (rango probable {p9i[0]:.1f} a {p9i[1]:.1f}) · {F(G["n"])} artículos · OpenAlex</span></li>'
+     f'<li><b>{pc(NE)}</b><span class="l">De todo lo que pasa con las citas de un artículo, el {pc(NE)} no se ve venir el día que se publica.</span><span class="f">lo visible al publicar explica {pc(R2)} (rango {pc(R2i[0])} a {pc(R2i[1])}) · {F(G["n"])} artículos · OpenAlex · con datos de Semantic Scholar sale casi igual (65%)</span></li>'
+     f'<li><b>{pc(T1)}</b><span class="l">1 de cada 100 trabajos se queda con más de la cuarta parte de todas las citas.</span><span class="f">{100*T1:.1f}% · {F(CM["n"])} trabajos · OpenAlex</span></li></ul>'
      f'<p class="cobertura">El mapa más completo con datos abiertos de la economía de México: {F(N)} trabajos y {F(NP)} personas.</p></section>')
 def pie_estatico(raiz):
-    return ('<nav class="pieN" aria-label="Pie de página"><a href="'+raiz+'metodos/">Métodos</a><a href="'+raiz+'pulso/">Pulso</a><a href="#novedades">Recibe novedades</a><a href="#buzon">Buzón</a><a href="'+raiz+'metodos/#privacidad">Privacidad</a><a href="'+E(REPO)+'" rel="noopener">Código y datos</a>'
+    return ('<nav class="pieN" aria-label="Pie de página"><a href="'+raiz+'metodos/">Métodos</a><a href="'+raiz+'pulso/">Pulso</a><a href="#novedades">Recibe novedades</a><a href="#buzon">Buzón</a><a href="'+raiz+'metodos/#privacidad">Privacidad</a><a href="'+E(REPO)+'" rel="noopener">Código y datos</a><a href="'+raiz+'cambios/" title="Historial de versiones">v'+VERSION+'</a>'
             '<span class="pieA">Mauricio Montiel · <a href="https://orcid.org/'+ORCID_AUT+'" rel="noopener">ORCID</a> · datos al '+E(HOY)+'</span></nav>')
 ih=os.path.join(OUT,"index.html");s=open(ih).read()
 if 'id="resumen-texto"' not in s:
@@ -186,7 +186,7 @@ def pulso():
         '<meta property="og:url" content="'+URL+'pulso/"><meta property="og:type" content="article"><meta property="og:locale" content="es_MX"><meta property="og:site_name" content="Azarografía">'
         '<meta property="og:image" content="'+URL+'og/portada.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:alt" content="La red de citas de la economía hecha en México en 3D.">'
         '<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="El pulso del mes · Azarografía"><meta name="twitter:description" content="'+E(t_ul)+'"><meta name="twitter:image" content="'+URL+'og/portada.jpg">'
-        '<meta name="theme-color" content="#0a1120"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="../iconos/favicon.svg" type="image/svg+xml"><link rel="icon" href="../iconos/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="../iconos/apple-touch-icon-180.png">'
+        '<meta name="theme-color" content="#ffffff"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="../iconos/favicon.svg" type="image/svg+xml"><link rel="icon" href="../iconos/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="../iconos/apple-touch-icon-180.png">'
         '<link rel="stylesheet" href="../estilos.css">'
         '<script>window.PAGINA="pulso";window.RAIZ="../";</script></head><body class="pgPulso">'+cuerpo+'<footer class="col" id="pie">'+pie_estatico("../")+'</footer><script src="../vivo.js"></script><script defer src="../visita.js"></script></body></html>')
     pg=cabeza(pg,URL+"pulso/");pg=pg.replace("</head>",ld({"@type":"WebPage","@id":URL+"pulso/","name":"El pulso del mes","isPartOf":{"@id":URL+"#web"},"about":{"@id":URL+"#datos"},"dateModified":HOY,"inLanguage":"es-MX"},WEBSITE,ORG,migas(("Azarografía",URL),("Pulso del mes",URL+"pulso/")))+"</head>",1)
@@ -194,6 +194,57 @@ def pulso():
     md=f"# El pulso del mes · Azarografía\n\n{t_ul}\n\n| Mes | Trabajos nuevos | Personas nuevas | Citas | Temas más activos |\n|---|---|---|---|---|\n"+"".join(f"| {m['mes']}{' (provisional)' if m['provisional'] else ''} | {m['trabajos_nuevos']} | {m['personas_nuevas']} | {m['citas']} | {', '.join(t['tema'] for t in m['temas'][:2])} |\n" for m in reversed(ms))+f"\nFuente: {PUL['fuente']}. Descriptivo; no predice.\n"
     open(os.path.join(OUT,"pulso.md"),"w").write(md)
 pulso()
+
+# ---------- /cambios: historial de versiones, generado desde CHANGELOG.md (sin dependencias) ----------
+def _inl(t):
+    t=E(t)
+    t=re.sub(r"&lt;(https?://[^&\s]+)&gt;",lambda m:'<a href="'+m.group(1)+'" rel="noopener">'+m.group(1)+'</a>',t)
+    t=re.sub(r"\[([^\]]+)\]\((https?://[^)\s]+)\)",lambda m:'<a href="'+m.group(2)+'" rel="noopener">'+m.group(1)+'</a>',t)
+    t=re.sub(r"`([^`]+)`",r"<code>\1</code>",t);t=re.sub(r"\*\*([^*]+)\*\*",r"<b>\1</b>",t);return t
+def cambios():
+    md=open(os.path.join(B,"CHANGELOG.md")).read()
+    MESES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"]
+    lf=lambda f:f"{int(f[8:])} de {MESES[int(f[5:7])-1]} de {f[:4]}"
+    head,*rel=re.split(r"\n(?=## \[)",re.sub(r"\n\[[^\]]+\]: https?://\S+","",md))
+    intro=[l for l in head.split("\n")[1:] if l.strip()]
+    def bloque(txt):
+        o=[];ul=False
+        for l in txt.split("\n"):
+            if l.startswith("### "):
+                if ul:o.append("</ul>");ul=False
+                o.append("<h3>"+E(l[4:])+"</h3>")
+            elif l.startswith("- "):
+                if not ul:o.append("<ul>");ul=True
+                o.append("<li>"+_inl(l[2:])+"</li>")
+            elif l.strip():
+                if ul:o.append("</ul>");ul=False
+                o.append("<p>"+_inl(l)+"</p>")
+        if ul:o.append("</ul>")
+        return "".join(o)
+    secs=[];primera=None
+    for r in rel:
+        t,_,cuerpo=r.partition("\n");m=re.match(r"## \[([^\]]+)\](?: - (\d{4}-\d{2}-\d{2}))?",t)
+        if m.group(1)=="Sin publicar":
+            if cuerpo.strip(): secs.append("<section><h2 id=\"sin-publicar\">Sin publicar</h2>"+bloque(cuerpo)+"</section>")
+            continue
+        primera=primera or (m.group(1),m.group(2))
+        secs.append('<section><h2 id="v'+E(m.group(1))+'">Versión '+E(m.group(1))+' · '+lf(m.group(2))+'</h2>'+bloque(cuerpo)+'</section>')
+    assert primera and primera[0]==VERSION,("VERSION no coincide con la última versión de CHANGELOG.md",primera,VERSION)
+    ti="Cambios y versiones · Azarografía"
+    de=f"Historial de versiones de Azarografía: la versión vigente es la {VERSION} ({lf(primera[1])}) y aquí se anota qué cambia en cada lanzamiento."
+    cuerpo=('<header class="col"><div class="kick"><a href="../">Azarografía</a> · Cambios</div><h1>Cambios y versiones</h1><p class="hbl">Versión vigente: <b>'+E(VERSION)+'</b>.</p></header>'
+      '<article class="col cambios">'+bloque("\n".join(intro))+"".join(secs)+
+      '<p class="small"><a href="'+E(REPO)+'/blob/main/CHANGELOG.md" rel="noopener">CHANGELOG.md en GitHub</a> · <a href="'+URL+'">Inicio</a> · <a href="'+URL+'metodos/">Métodos</a></p></article>')
+    pg=('<!doctype html><html lang="es-MX"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+E(ti)+'</title>'
+        '<meta name="description" content="'+E(de)+'"><meta property="og:title" content="'+E(ti)+'"><meta property="og:description" content="'+E(de)+'">'
+        '<meta property="og:url" content="'+URL+'cambios/"><meta property="og:type" content="article"><meta property="og:locale" content="es_MX"><meta property="og:site_name" content="Azarografía">'
+        '<meta property="og:image" content="'+URL+'og/portada.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:alt" content="La red de citas de la economía hecha en México en 3D.">'
+        '<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="'+E(ti)+'"><meta name="twitter:description" content="'+E(de)+'"><meta name="twitter:image" content="'+URL+'og/portada.jpg">'
+        '<meta name="theme-color" content="#ffffff"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="../iconos/favicon.svg" type="image/svg+xml"><link rel="icon" href="../iconos/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="../iconos/apple-touch-icon-180.png">'
+        '<link rel="stylesheet" href="../estilos.css"></head><body class="pgPulso">'+cuerpo+'<footer class="col" id="pie">'+pie_estatico("../")+'</footer><script defer src="../visita.js"></script></body></html>')
+    pg=cabeza(pg,URL+"cambios/");pg=pg.replace("</head>",ld({"@type":"WebPage","@id":URL+"cambios/","name":"Cambios y versiones","isPartOf":{"@id":URL+"#web"},"dateModified":primera[1],"inLanguage":"es-MX"},WEBSITE,ORG,migas(("Azarografía",URL),("Cambios",URL+"cambios/")))+"</head>",1)
+    os.makedirs(os.path.join(OUT,"cambios"),exist_ok=True);open(os.path.join(OUT,"cambios","index.html"),"w").write(pg)
+cambios()
 # ---------- datos abiertos ----------
 res={"titulo":"Azarografía: el azar en las citas de la economía de México","url":URL,"fecha_datos":HOY,"version":M.get("version"),"tesis":TESIS,
  "cifras":[{"nombre":"razon_p90_p10_gemelos","valor":p9,"IC95":p9i,"n":G["n"],"unidad":"veces","metodo":"mediana de p90/p10 de las citas de los gemelos de cada artículo (10+ gemelos, 10+ años)","fuente":"OpenAlex"},
@@ -246,6 +297,7 @@ Contacto: {CONTACTO} (también para ejercer derechos ARCO). Datos derivados y te
 ## Datos
 - [Trabajos (CSV)]({URL}datos/trabajos.csv): citas, gemelos, intervalo del 80 % y veredicto por trabajo
 - [Autores (CSV)]({URL}datos/autores.csv): trabajos, citas y veredicto por persona
+- [Cambios y versiones]({URL}cambios/): historial de versiones (vigente: {VERSION})
 - [Pulso del mes]({URL}pulso/): actividad descriptiva mes por mes ([JSON]({URL}datos/pulso.json))
 
 ## Páginas por persona y trabajo
@@ -270,7 +322,7 @@ rob="# Azarografía: datos abiertos. Bienvenidos buscadores y agentes de IA (ver
 open(os.path.join(OUT,"robots.txt"),"w").write(rob)
 def smap(urls):
     return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'+"".join(f'<url><loc>{E(u)}</loc><lastmod>{HOY}</lastmod><xhtml:link rel="alternate" hreflang="es-MX" href="{E(u)}"/></url>\n' for u in urls)+'</urlset>\n'
-grupos={"paginas":[URL,URL+"metodos/",URL+"pulso/"],"personas":[URL+"a/"+AID[p]+"/" for p in range(NP) if persona_ok(p)],"trabajos":[URL+"t/"+D["nodes"][n][9]+"/" for n in range(N) if trabajo_ok(n)]}
+grupos={"paginas":[URL,URL+"metodos/",URL+"pulso/",URL+"cambios/"],"personas":[URL+"a/"+AID[p]+"/" for p in range(NP) if persona_ok(p)],"trabajos":[URL+"t/"+D["nodes"][n][9]+"/" for n in range(N) if trabajo_ok(n)]}
 for f in glob.glob(os.path.join(OUT,"sitemap*.xml")): os.remove(f)
 partes=[]
 for nm_,us in grupos.items():

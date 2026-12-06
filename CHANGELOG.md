@@ -1,11 +1,54 @@
 # Registro de cambios
 
-Generado automáticamente desde `cambios.json` con `analisis/changelog.py`. No lo edites a mano.
+Todos los cambios importantes de Azarografía (sitio y código) se anotan aquí. El formato sigue
+[Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el versionado es [semántico](https://semver.org/lang/es/):
 
-## 1.1 · 2026-12-05
+- **MAYOR** (X.0.0): cambia la tesis o nace un dominio nuevo (otro campo u otro país).
+- **MENOR** (1.X.0): una función o un resultado nuevo, visible para quien usa el sitio.
+- **PARCHE** (1.0.X): correcciones y ajustes.
 
-Veredicto por trabajo y por persona con intervalo del 80 % calibrado fuera de muestra (cobertura 80 %); botón Inicio en la red 3D; portada corta con pie de una línea; /metodos con índice lateral; /pulso con el historial descriptivo de cada mes; seguir perfiles y temas sin cuenta; colaboradores posibles recalculados cada mes; novedades por correo y avisos «te citaron» (modo prueba); buzón de quejas e ideas; capa legible sin JS para buscadores y agentes de IA (llms.txt, JSON-LD, sitemaps, CSV con diccionario).
+La versión vigente está en el archivo `VERSION` y en el pie del sitio, que enlaza a <https://azarografia.com/cambios/>.
+El artículo tiene su propia versión (la de su registro en Zenodo, hoy v1.1); este registro la menciona cuando cambie.
 
-## 1.0 · 2026-12-05
+## [Sin publicar]
 
-Primera versión pública candidata: mapa de 21,763 trabajos, prueba del núcleo Π(k), modelo de aptitud, gemelos, colas (CSN), buscador, perfiles con URL propia, percentil justo por subcampo y año, «quién te cita», ficha imprimible, reportes de errores y reclamo de perfil con ORCID (modo simulado).
+## [1.0.0] - 2026-12-05
+
+Primer lanzamiento público en <https://azarografia.com>. Tesis: en la economía hecha en México, lo que se ve al publicar
+explica apenas un tercio de cuántas citas llega a tener un trabajo; el resto queda sin explicar: mezcla azar con lo que no se ve al publicar.
+
+### Agregado
+- Mapa 3D de 21,763 trabajos y sus autores, con enlaces entre trabajos y recorridos por temas.
+- Buscador de personas y trabajos; cada persona y cada trabajo tiene su propia página (`/a/…`, `/t/…`) con contenido legible sin JavaScript.
+- Gemelos (trabajos comparables en lo que se ve al publicar) y veredicto por trabajo y por persona, con intervalo del 80 % calibrado fuera de muestra (cobertura de 78 a 82 %).
+- Percentil justo por subcampo y año, «quién te cita», ficha imprimible, reporte de errores y buzón de ideas.
+- Seguir perfiles y temas sin cuenta; novedades por correo con doble confirmación (por ahora en modo de prueba).
+- `/metodos` con el método completo, ajustes de cola, pruebas de robustez y las objeciones más comunes; `/pulso` con lo que pasó cada mes (solo descripción, sin predicciones).
+- App instalable (PWA) con funcionamiento sin conexión e íconos.
+- DOIs de Zenodo: artículo (10.5281/zenodo.24880514) y código y datos (10.5281/zenodo.24880516); `CITATION.cff` y metadatos de Zenodo.
+- SEO: títulos y descripciones únicos, URL canónicas, sitemaps con `lastmod`, datos estructurados (WebSite con búsqueda, Dataset, Person, ScholarlyArticle, BreadcrumbList), página 404 real y `llms.txt` para agentes de IA. Las páginas con muy pocos datos llevan `noindex` (persona: menos de 2 trabajos y menos de 5 citas; trabajo: sin citas).
+- Conteo anónimo de visitas por origen (`?ref=` o dominio de referencia), en totales diarios, sin cookies ni IP.
+- Datos abiertos (CSV con diccionario, JSON), código con licencia MIT y datos derivados CC BY 4.0.
+- Veredicto a simple vista: insignia de color en cada resultado de búsqueda («Por encima de lo esperado», «Dentro de lo esperado», «Por debajo de lo esperado», «Aún es pronto») y una línea grande al inicio de cada ficha, con el rango del 80 % y el número de gemelos debajo. Solo aparece si la calibración pasó (el rango del 80 % cubre 80.0 % de los trabajos y 79.9 % de las personas fuera de muestra); «por debajo» se muestra en tono neutro y solo se comparte si la persona lo decide.
+- Página `/cambios` generada desde este archivo y número de versión en el pie.
+
+### Cambiado
+- Nuevo diseño minimalista: fondo blanco con bandas gris suave, tipografía del sistema (San Francisco en Apple, Inter en el resto), titulares grandes y apretados, un solo color de acento (azul) y líneas finas; la red 3D conserva su fondo oscuro. Aplica a portada, `/metodos`, `/cambios`, páginas de persona y trabajo, y la página sin conexión; `theme-color` y manifest ahora son blancos.
+- Portada en lenguaje cotidiano: la tesis y las tres cifras (9.8×, 65 % que no se ve venir, 27 % en manos del 1 % de los trabajos) se explican sin tecnicismos; la versión técnica queda en `/metodos`.
+- Más aire arriba de la cabecera, sin pasar de 1.5 pantallas en escritorio.
+- Redacción no causal: «el resto queda sin explicar: mezcla azar con lo que no se ve al publicar».
+- «Ley de potencias» pasa a «cola pesada (ajuste tipo Pareto)» en títulos y tablas.
+- Las páginas de persona muestran su contenido y un botón al mapa 3D, en lugar de redirigir automáticamente.
+
+### Corregido
+- La página sin conexión de la app instalable no se mostraba en el sitio publicado (Pages redirige `/offline.html`); el service worker ahora guarda copias limpias.
+- Los cambios de estilos y scripts se ven al instante tras cada despliegue (archivos con versión en la URL).
+- El menú de resultados de búsqueda quedaba tapado por los botones de la red (Inicio, Recorrido guiado, Temas…); ahora va por encima y los botones se ocultan mientras hay resultados.
+- URL desconocidas responden 404 (antes devolvían la portada con código 200).
+- Enlace de «Código y datos» apuntando al repositorio público.
+
+### Eliminado
+- Nada todavía: es el primer lanzamiento público.
+
+[Sin publicar]: https://github.com/incierto91/azarografia/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/incierto91/azarografia/releases/tag/v1.0.0

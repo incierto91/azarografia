@@ -315,14 +315,14 @@ function fichaTrabajo(i){const el=$("r3fi");if(!el)return;const nd=D.nodes[i],g=
   const gl=g&&g.l[i]>=0?'<p class="r3gm">Sus '+fmt(g.n[i])+' gemelos ('+NIVEL[g.l[i]]+') van de '+fmt(Math.round(g.p10[i]))+' a '+fmt(Math.round(g.p90[i]))+' citas entre el percentil 10 y el 90.</p>':"";
   let nota=foco.nota;if(foco.gem>=0){const j=foco.gem,c1=D.nodes[i][4],c2=D.nodes[j][4];
     nota='Gemelo de «'+esc(corto(D.nodes[j][0],60))+'»: '+(g&&g.l[j]>=0?NIVEL[g.l[j]]:"mismas características ex ante")+'. Uno tiene '+fmt(Math.max(c1,c2))+' citas y el otro '+fmt(Math.min(c1,c2))+'. Al publicarse eran iguales en eso; el destino, no.'}
-  el.innerHTML='<button class="r3x" aria-label="Cerrar ficha">×</button><div class="r3cle">TRABAJO</div><b>'+esc(nd[0])+'</b><small>'+nd[1]+' · '+esc(nd[2]||"sin revista")+'</small>'+
+  el.innerHTML='<button class="r3x" aria-label="Cerrar ficha">×</button><div class="r3cle">TRABAJO</div><b>'+esc(nd[0])+'</b><small>'+nd[1]+' · '+esc(nd[2]||"sin revista")+'</small>'+(window.VIVO?VIVO.cabecera("t",i):'')+
     (au?'<p class="r3au">'+au+'</p>':'')+'<p class="r3n"><b>'+fmt(nd[4])+'</b> citas'+(nd[7]>0?' · percentil justo '+Math.round(nd[7]*100):'')+'</p>'+gl+
     (nota?'<p class="r3nota">'+nota+'</p>':'')+(window.VIVO?VIVO.fichaHTML("t",i):'')+botonesHTML("t")+
     '<p class="r3cl"><span class="r3cle"><i style="background:#ffb35c"></i>este trabajo</span> <span class="r3cle"><i style="background:#7fd8c6"></i>otros de sus autores</span> <span class="r3cle"><i style="background:#e9dcb8"></i>quién lo cita (en el mapa)</span> '+(foco.gem>=0?' <span class="r3cle"><i style="background:#5fe3ff"></i>su gemelo</span> ':'')+'</p>';
   el.hidden=false;ganchos(el,"t")}
 function fichaPersona(s){const el=$("r3fi");if(!el)return;const ps=s.ps,ws=[...s.works],t=masCitado(ws,-1),tot=ws.reduce((x,n)=>x+D.nodes[n][4],0);
   el.innerHTML='<button class="r3x" aria-label="Cerrar ficha">×</button><div class="r3cle">PERFIL</div><b>'+ps.map(p=>esc(D.P[p][0])).join(" · ")+'</b>'+
-    '<small>'+fmt(ws.length)+(ws.length===1?' trabajo':' trabajos')+' en el mapa · '+fmt(tot)+' citas</small>'+(t>=0?'<p class="r3n">Tu trabajo más citado: «'+esc(corto(D.nodes[t][0],70))+'», '+fmt(D.nodes[t][4])+' citas.</p>':'')+(window.VIVO?VIVO.fichaHTML("p",ps):'')+
+    '<small>'+fmt(ws.length)+(ws.length===1?' trabajo':' trabajos')+' en el mapa · '+fmt(tot)+' citas</small>'+(window.VIVO?VIVO.cabecera("p",ps):'')+(t>=0?'<p class="r3n">Tu trabajo más citado: «'+esc(corto(D.nodes[t][0],70))+'», '+fmt(D.nodes[t][4])+' citas.</p>':'')+(window.VIVO?VIVO.fichaHTML("p",ps):'')+
     botonesHTML("p")+'<p class="r3cl"><span class="r3cle"><i style="background:#ffb35c"></i>tus trabajos</span> <span class="r3cle"><i style="background:#7fd8c6"></i>de tus coautores</span> <span class="r3cle"><i style="background:#e9dcb8"></i>quién te cita o citas</span> </p>';
   el.hidden=false;ganchos(el,"p")}
 function ganchos(el,tipo){el.querySelector(".r3x").onclick=()=>{el.hidden=true};if(window.VIVO)VIVO.ganchos(el);

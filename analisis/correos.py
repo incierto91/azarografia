@@ -14,7 +14,7 @@ def marco(titulo,pre,cuerpo,lista):
     baja=f"{URL}api/baja?t={{{{TOKEN_BAJA}}}}"+(f"&lista={lista}" if lista else "")
     return f"""<!doctype html><html lang="es-MX"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>{E(titulo)}</title></head>
 <body style="margin:0;background:#f3f1ea"><span style="display:none">{E(pre)}</span><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:24px 12px">
-<table role="presentation" width="100%" style="max-width:580px;background:#fbfaf6;border-radius:8px" cellpadding="0" cellspacing="0"><tr><td style="padding:28px 28px 8px;font:600 11px/1.4 Helvetica,Arial,sans-serif;letter-spacing:.14em;color:#b0302a">AZAROGRAFÍA</td></tr>
+<table role="presentation" width="100%" style="max-width:580px;background:#ffffff;border-radius:8px" cellpadding="0" cellspacing="0"><tr><td style="padding:28px 28px 8px;font:600 11px/1.4 Helvetica,Arial,sans-serif;letter-spacing:.14em;color:#b0302a">AZAROGRAFÍA</td></tr>
 <tr><td style="padding:0 28px 24px;font:16px/1.55 Georgia,serif;color:#1c1d21">{cuerpo}</td></tr>
 <tr><td style="padding:16px 28px 26px;border-top:1px solid #e4e0d4;font:12px/1.5 Helvetica,Arial,sans-serif;color:#80838d">Recibes esto porque lo pediste con doble confirmación. <a href="{baja}" style="color:#80838d">Darte de baja en un clic</a> · <a href="{URL}metodos/#privacidad" style="color:#80838d">Aviso de privacidad</a> · Contacto: {E(CONTACTO)}<br>Datos de OpenAlex (CC0). Las citas no miden calidad ni mérito.</td></tr></table></td></tr></table></body></html>"""
 def aviso(aid):
@@ -31,7 +31,7 @@ def aviso(aid):
     cuerpo=(f'<p style="font-size:22px;line-height:1.3;margin:0 0 14px">Te citaron {F(P["n"])} {"vez" if P["n"]==1 else "veces"} en {nm(m)}</p><p>Hola, {E(P["nombre"].split()[0])}. Estas son las citas nuevas a tus trabajos que aparecieron en OpenAlex con fecha de {nm(m)}{" (mes provisional: pueden llegar más)" if A.get("provisional") else ""}:</p>'
             f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0">{filas}</table>{"<p style=\"font-size:13px;color:#6b6e78\">y "+F(P["n"]-12)+" más.</p>" if P["n"]>12 else ""}'
             f'{ver}{col}<p><a href="{URL}a/{aid}/" style="display:inline-block;background:#1c1d21;color:#fff;padding:10px 18px;border-radius:6px;text-decoration:none;font:600 14px Helvetica,Arial,sans-serif">Ver tu red y tu perfil</a></p>'
-            '<p style="font-size:14px;color:#4a4d57">Recuerda: lo que se ve al publicar explica apenas un tercio de las citas (escala log); el resto queda sin explicar: mezcla azar con lo que no se ve al publicar.</p>')
+            '<p style="font-size:14px;color:#4a4d57">Recuerda: lo que se sabe al publicar solo deja adivinar un tercio de las citas; los otros dos tercios no los ve venir nadie.</p>')
     h=marco(f"Te citaron en {nm(m)} · Azarografía",f"{P['n']} citas nuevas a tus trabajos en {nm(m)}",cuerpo,"citas")
     f=os.path.join(OUT,f"te_citaron_{aid}.html");open(f,"w").write(h);return f
 def boletin():

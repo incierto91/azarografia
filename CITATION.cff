@@ -7,9 +7,9 @@ authors:
     given-names: Mauricio
     orcid: "https://orcid.org/0009-0007-3344-6243"
     email: montiel.caos@gmail.com
-version: "1.1"
+version: "1.0.0"
 date-released: "2026-12-05"
-url: "https://azarografia.com/economia/"
+url: "https://azarografia.com/"
 repository-code: "https://github.com/incierto91/azarografia"
 doi: "10.5281/zenodo.24880516"
 license: MIT

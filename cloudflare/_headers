@@ -4,8 +4,28 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=()
 /*.css
   Cache-Control: public, max-age=3600, stale-while-revalidate=86400
-/*.js
+/app.js
   Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+/buscador.js
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+/extra.js
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+/qr.js
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+/reclamar.js
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+/red3d.js
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+/tarjeta.js
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+/textos.js
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+/visita.js
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+/vivo.js
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+/sw.js
+  Cache-Control: no-cache
 /fuentes/*
   Cache-Control: public, max-age=31536000, immutable
 /vendor/*

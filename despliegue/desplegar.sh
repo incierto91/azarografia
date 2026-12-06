@@ -57,6 +57,7 @@ if [[ "$RUTA" != "/" ]]; then cp sitio/manifest.webmanifest "$PAQ/raiz/"; cp -a 
 if [[ "$RUTA" != "/" ]]; then sed "s#const BASE=\"/\";#const BASE=\"$RUTA\";#" sitio/sw.js > "$PAQ/raiz/sw.js"; rm -f "$PAQ/raiz${RUTA%/}/sw.js"; fi
 [[ -f "$PAQ/raiz/favicon.ico" ]] || cp sitio/iconos/favicon.ico "$PAQ/raiz/favicon.ico"
 echo "{}" > "$PAQ/package.json"   # wrangler guarda su cache junto al package.json mas cercano
+python3 despliegue/versionar_assets.py "$PAQ/raiz${RUTA%/}" "$PAQ/functions${RUTA%/}"   # css/js con ?v=hash: sin purga de caché, el despliegue se ve de inmediato
 N=$(find "$PAQ/raiz" -type f | wc -l); echo "archivos en Pages: $N (límite 20 000)"; (( N < 20000 )) || { echo "demasiados archivos"; exit 1; }
 
 paso "2. Turnstile (azarografia.com y www)"
@@ -81,7 +82,12 @@ cf wrangler d1 execute azarografia --remote --yes --file "$B/cloudflare/worker/s
 paso "4. Worker /api (ENVIO=prueba) y secretos desde el entorno"
 cf wrangler deploy --config "$GEN/wrangler.toml" --route "$HOST/api/*" \
    --var "SITE_ORIGIN:$DOM" --var "REDIRECT_URI:$DOM/api/callback" --var "TURNSTILE_SITEKEY:${AZAR_TURNSTILE_SITEKEY:-1x00000000000000000000AA}" --var "ENVIO:prueba"
+if [[ $REAL == 1 ]]; then   # sin la clave y el secreto del widget propio los formularios no funcionarían: no se publica así
+  [[ -n "${AZAR_TURNSTILE_SITEKEY:-}" && -n "${TURNSTILE_SECRET:-}" ]] || { echo "Falta la clave o el secreto del widget de Turnstile de azarografia: no se despliega el Worker con la clave de prueba"; exit 1; }
+  YA=$("$WR" secret list --config "$GEN/wrangler.toml" 2>/dev/null || true)   # SAL y ADMIN_TOKEN no se rotan en cada despliegue
+fi
 for s in ORCID_CLIENT_ID ORCID_CLIENT_SECRET TURNSTILE_SECRET SAL ADMIN_TOKEN; do
+  if [[ $REAL == 1 && ( $s == SAL || $s == ADMIN_TOKEN ) && "$YA" == *"\"$s\""* ]]; then echo "= secreto $s ya existe, no se cambia"; continue; fi
   if [[ -z "${!s:-}" ]]; then echo "(sin $s: se omite; ORCID queda desactivado hasta registrar la app)"; continue; fi
   if [[ $REAL == 1 ]]; then printf '%s' "${!s}" | "$WR" secret put "$s" --config "$GEN/wrangler.toml" >/dev/null 2>&1 && echo "+ secreto $s" || { echo "falló el secreto $s"; exit 1; }
   else echo "[simulación] printf \$$s | wrangler secret put $s"; fi
