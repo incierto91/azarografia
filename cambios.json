@@ -1,5 +1,10 @@
 [
  {
+  "version": "1.3.0",
+  "fecha": "2026-12-05",
+  "cambios": "Cada perfil muestra, aparte, las demás obras que OpenAlex le atribuye («no entran en las cifras»): 514,263 obras de 16,237 personas. Ninguna cifra, veredicto ni calibración cambia."
+ },
+ {
   "version": "1.2.0",
   "fecha": "2026-12-05",
   "cambios": "Todo el sitio en una voz más seca y sin reverencia por los expertos: nueva tesis en la portada, etiquetas «Lo que se veía venir», frase de casi gemelos solo cuando los datos la sostienen. Las cifras, el modelo y las notas no cambian."

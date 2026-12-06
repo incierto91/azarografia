@@ -437,3 +437,5 @@ body:not(.pgMet):not(.pgPulso) header.col{padding-bottom:0}
 dialog.vvm .vvbtn{font-size:12.5px;padding:9px 13px}
 @media (max-width:760px){#yo .acts1 .vshare{width:100%}}
 #yo .phead{border-bottom:0;padding-bottom:0}#yo .kv{margin-top:10px}
+
+.otot{margin:8px 0 0}.otra{margin:8px 0}.otra .t{font-size:14px}#otras h3{margin-top:28px}#otras details summary{cursor:pointer;margin:10px 0;font:600 13.5px var(--sans);color:var(--link,#0b57d0)}

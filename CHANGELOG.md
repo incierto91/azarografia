@@ -12,6 +12,21 @@ El artículo tiene su propia versión (la de su registro en Zenodo, hoy v1.1); e
 
 ## [Sin publicar]
 
+## [1.3.0] - 2026-12-05
+
+Versión menor: cada perfil muestra, aparte, todas las demás obras que OpenAlex le atribuye. No cambia ninguna cifra publicada, ningún veredicto ni la calibración: el 9.8×, el 65 %, el 27 %, los gemelos y el mapa (21,763 trabajos) son los de la v1.2.0.
+
+### Agregado
+- Sección «Otras obras tuyas en OpenAlex · no entran en las cifras» en el perfil, debajo de los trabajos del mapa: título, año, revista, citas, enlace (DOI u OpenAlex) y, en una línea, el motivo por el que quedó fuera (OpenAlex la clasifica en otro campo que Economía, tipo excluido o una versión sin afiliación en México). Se omiten paratextos y trabajos retractados; se muestran hasta 300 por persona, las más citadas.
+- Las cifras de arriba del perfil dicen que son solo del mapa y, si hay datos, cuántas obras más tiene la persona en OpenAlex («9 en el mapa y 32 más»). El veredicto lo aclara también («Solo trabajos del mapa»).
+- Cobertura: 16,237 de las 22,181 personas (las 15,127 con afiliación en México en algún trabajo del mapa y 1,110 coautoras o coautores de fuera); 514,263 obras fuera del mapa; 12,777 personas tienen al menos una. Quien aún no se revisó lo dice en su perfil.
+- `analisis/otras_obras.py`: baja las obras por lotes de la API pública de OpenAlex (con `mailto`, caché en disco, reanudable) y arma 256 archivos estáticos `datos/otras/NNN.json` (el perfil baja solo el suyo). Cómo terminar el resto, en MANTENIMIENTO.md.
+- Métodos §16 explica la regla: qué se muestra, qué no entra en las cifras y por qué no se reúnen perfiles partidos por nombre (solo con ORCID que lo confirme).
+- El validador comprueba que ninguna «otra obra» esté ya en el mapa y que los archivos estén bien formados.
+
+### Cambiado
+- Etiqueta del perfil: «citas de esos trabajos (OpenAlex)».
+
 ## [1.2.0] - 2026-12-05
 
 Versión menor: todo el sitio cambia de voz. Frases cortas y secas, sin reverencia por los expertos y con desconfianza hacia las historias que se cuentan después. No cambian la tesis, los datos, el modelo ni ninguna cifra; las notas con n, intervalo, método y fuente quedan igual.

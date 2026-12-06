@@ -150,6 +150,25 @@ if os.path.exists(vp):
     ok(not fuera,f"veredicto mal calibrado (debe estar en 78–82 %): {fuera}. Recalibra (veredicto.py) o advierte en /metodos")
     ok(os.path.exists(os.path.join(S,"datos","veredicto.json")),"el sitio no lleva datos/veredicto.json")
 else: ok(False,"falta datos/veredicto.json (veredicto por trabajo y por persona)")
+# ---------- otras obras de cada persona (fuera del mapa): no pueden duplicar el mapa ni tocar cifras ----------
+od=os.path.join(S,"datos","otras")
+if os.path.isdir(od):
+    mj=json.load(open(os.path.join(od,"meta.json")));wmap={n[9] for n in json.load(open(sj))["nodes"]}
+    dup=0;npers=0;nobr=0;malf=0;maxkb=0
+    for k in range(mj["chunks"]):
+        fp=os.path.join(od,"%03d.json"%k);maxkb=max(maxkb,os.path.getsize(fp)//1024);ch=json.load(open(fp))["p"]
+        for a_,r in ch.items():
+            npers+=1;nobr+=r["n"]
+            if int(a_[1:])%mj["chunks"]!=k: malf+=1
+            for o in r.get("o",[]):
+                if o[6] in wmap: dup+=1
+                if len(o)!=7: malf+=1
+    R["otras_obras"]={"personas":npers,"obras":nobr,"max_kb_por_archivo":maxkb}
+    ok(dup==0,f"otras obras: {dup} obras de las «otras» ya están en el mapa (deben quedar aparte)")
+    ok(malf==0 and npers==mj["personas"] and nobr==mj["obras"],f"otras obras: archivos mal formados o conteos que no cuadran ({malf})")
+    ok(maxkb<2048,f"otras obras: un archivo pesa {maxkb} KB (>2 MB): súbelo a más fragmentos")
+    _ap=open(os.path.join(S,"app.js")).read();_ex=open(os.path.join(S,"extra.js")).read()
+    ok("otrasInit(ps)" in _ap and "no entran en las cifras" in _ex and "solo los trabajos del mapa" in _ap,"el perfil no muestra la sección de otras obras (o no aclara que las cifras son solo del mapa)")
 # ---------- texto para X ≤ 280 (peor caso) e hilo del pulso ----------
 vj=open(os.path.join(S,"vivo.js")).read() if os.path.exists(os.path.join(S,"vivo.js")) else ""
 ok(bool(vj),"falta vivo.js (veredicto, seguir, novedades, buzón)")

@@ -125,4 +125,7 @@ cj=os.path.join(DAT,"citan.json")
 if os.path.exists(cj): shutil.copy2(cj,os.path.join(OUT,"datos","citan.json"))
 for k in ("pj_meta",):
     pass
+# otras obras de cada persona (fuera del mapa): archivos estáticos datos/otras/NNN.json (analisis/otras_obras.py; no cambia ninguna cifra)
+if glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)),"..","datos","otras_obras","lotes","lote_*.json.gz")):
+    sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));import otras_obras;otras_obras.armar(OUT)
 print("sitio armado en",OUT,"sitio.json",os.path.getsize(os.path.join(OUT,"datos","sitio.json"))//1024,"KB")

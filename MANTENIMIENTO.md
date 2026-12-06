@@ -375,3 +375,12 @@ en ventanas; seguir, avisos y veredicto solo en las fichas, plegados. `analisis/
 - `CHANGELOG.md` (Keep a Changelog, en español) se escribe a mano. `actualizar.py` solo agrega una línea por actualización de datos bajo «[Sin publicar] → Cambiado».
 - Para publicar una versión: pasar el contenido de «Sin publicar» a «## [X.Y.Z] - AAAA-MM-DD», subir `VERSION`, `config.json`, `CITATION.cff` (versión del software) y `.zenodo.json`; desplegar; `git commit -m "vX.Y.Z"`, `git tag -a vX.Y.Z`, push de main y del tag. /cambios se genera de `CHANGELOG.md` (estaticos.py) y el pie enlaza a ella.
 - El artículo tiene su propia versión (Zenodo, hoy v1.1): anotarla en el changelog cuando cambie.
+
+## Otras obras de cada persona (fuera del mapa) · `analisis/otras_obras.py`
+
+Cada perfil muestra, aparte, las obras que OpenAlex le atribuye y que **no** están en el mapa (campo distinto de Economía, tipo excluido o versión sin afiliación en México). No toca ninguna cifra, veredicto ni calibración.
+
+- Datos: `datos/otras_obras/lotes/lote_*.json.gz` (obras ya compactadas) y `datos/otras_obras/estado.json` (perfiles hechos y créditos gastados). `armar_sitio.py` los convierte en `sitio/datos/otras/NNN.json` (256 fragmentos por `int(id[1:]) % 256` + `meta.json`); el perfil baja solo el fragmento que le toca.
+- Presupuesto: sin clave, OpenAlex da 1,000 créditos al día por IP (una consulta de lista = 1 crédito). **Cómo seguir:** `python3 analisis/otras_obras.py bajar --presupuesto 800 --reserva 60`; reanuda donde se quedó (personas con afiliación MX primero, de más a menos trabajos en el mapa). `python3 analisis/otras_obras.py estado` dice cuántas faltan. Luego `python3 analisis/armar_sitio.py`, validar y desplegar. Con una clave gratuita de OpenAlex (la crea el dueño) se termina en una o dos tandas.
+- Perfiles partidos: no se reúnen por nombre. Solo con ORCID que confirme que son la misma persona (los perfiles partidos de Orraca no traen ORCID, así que no se reúnen).
+- `sembrar-muestra` reaprovecha, sin créditos, 600 personas que ya había bajado el estudio de `cobertura/` (solo lectura).

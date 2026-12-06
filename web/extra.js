@@ -52,6 +52,33 @@ function openReport(ps,work){const M=$("repM");M.hidden=false;const API=apiBase(
         const j=await r.json();msg=r.ok?"<p><b>Gracias, recibimos tu reporte"+(j.id?" (n.º "+j.id+")":"")+".</b> Lo revisamos y, si se confirma, la corrección aparece en la siguiente actualización mensual.</p>":"<p>No se pudo enviar: "+esc(j.error||"error")+".</p>"}catch(e){msg="<p>No se pudo enviar el reporte en este momento.</p>"}}
     else msg="<p>El envío de reportes aún no está activo en este sitio.</p>";
     $("repOut").innerHTML=msg+'<p class="guide"><b>Corrígelo de raíz.</b> '+repGuide(t,ps)+"</p>"}}
+// ---------- Otras obras suyas en OpenAlex (fuera del mapa; no entran en ninguna cifra) ----------
+const CAMPOS_ES={"Agricultural and Biological Sciences":"Ciencias Agrícolas y Biológicas","Arts and Humanities":"Artes y Humanidades","Biochemistry, Genetics and Molecular Biology":"Bioquímica, Genética y Biología Molecular","Business, Management and Accounting":"Negocios, Administración y Contabilidad","Chemical Engineering":"Ingeniería Química","Chemistry":"Química","Computer Science":"Computación","Decision Sciences":"Ciencias de la Decisión","Dentistry":"Odontología","Earth and Planetary Sciences":"Ciencias de la Tierra y Planetarias","Economics, Econometrics and Finance":"Economía","Energy":"Energía","Engineering":"Ingeniería","Environmental Science":"Ciencias Ambientales","Health Professions":"Profesiones de la Salud","Immunology and Microbiology":"Inmunología y Microbiología","Materials Science":"Ciencia de Materiales","Mathematics":"Matemáticas","Medicine":"Medicina","Neuroscience":"Neurociencia","Nursing":"Enfermería","Pharmacology, Toxicology and Pharmaceutics":"Farmacología y Toxicología","Physics and Astronomy":"Física y Astronomía","Psychology":"Psicología","Social Sciences":"Ciencias Sociales","Veterinary":"Veterinaria"};
+const TIPOS_ES={dataset:"conjunto de datos",other:"otro",editorial:"editorial",letter:"carta",erratum:"fe de erratas",grant:"beca",supplementary:"material suplementario",peer_review:"revisión por pares",standard:"norma",libguides:"guía",paratext:"paratexto","sin tipo":"sin tipo"};
+let OTRAS_M=null,OTRAS_C={};
+async function otrasChunk(a){const n=+a.slice(1)%256,k=String(n).padStart(3,"0");
+  if(!OTRAS_M)OTRAS_M=fetch("datos/otras/meta.json").then(r=>r.ok?r.json():null).catch(()=>null);const M=await OTRAS_M;if(!M)return null;
+  if(!OTRAS_C[k])OTRAS_C[k]=fetch("datos/otras/"+k+".json").then(r=>r.ok?r.json():null).catch(()=>null);const C=await OTRAS_C[k];return C?{p:C.p,meta:M}:null}
+function otraRazon(r){const out=[];for(const x of (r||"").split("|").filter(Boolean)){
+  if(x[0]==="t")out.push("es de tipo «"+(TIPOS_ES[x.slice(2)]||x.slice(2))+"»");
+  else if(x[0]==="f")out.push("OpenAlex la pone en «"+(CAMPOS_ES[x.slice(2)]||x.slice(2))+"», no en Economía");
+  else if(x==="m")out.push("esa versión no trae afiliación en México")}
+  return out.length?"Fuera del mapa: "+out.join("; ")+".":"Fuera del mapa."}
+function otraFila(o){const url=o[4]?"https://doi.org/"+o[4]:"https://openalex.org/"+o[6];
+  return '<div class="twin otra"><div class="t"><a href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(trunc(o[0]||"(sin título)",160))+'</a> <span class="small">('+(o[1]||"s. f.")+(o[2]?" · "+esc(trunc(o[2],60)):"")+')</span></div><div class="s">'+fmt(o[3])+(o[3]===1?" cita":" citas")+'. <span class="mth">'+esc(otraRazon(o[5]))+'</span></div></div>'}
+async function otrasInit(ps){const box=$("otras");if(!box)return;const a=D.auth[D.P[ps[0]][1][0]][0],tot=$("otrasTot");
+  const ids=[...new Set(ps.flatMap(p=>D.P[p][1].map(i=>D.auth[i][0])))];
+  const lnk='<a href="https://openalex.org/authors/'+esc(a)+'" target="_blank" rel="noopener">Ver el perfil completo en OpenAlex</a>';
+  const C=await otrasChunk(a);const r=C&&C.p[a];const nMapa=S.sel&&S.sel.works?S.sel.works.size||S.sel.works.length:0;
+  if(!r){box.innerHTML='<h3>Otras obras tuyas en OpenAlex · no entran en las cifras</h3><p class="small">Todavía no revisamos qué más tiene OpenAlex a tu nombre. Lo de arriba cuenta solo los trabajos del mapa. '+lnk+'.</p>';return}
+  if(tot)tot.innerHTML='Las cifras y el veredicto cuentan solo los trabajos del mapa'+(r.n?': <b>'+fmt(nMapa)+'</b> en el mapa y <a href="#" data-sc="otras"><b>'+fmt(r.n)+'</b> más</a> en OpenAlex ('+fmt(nMapa+r.n)+' obras en total).':'. OpenAlex no tiene otras obras a tu nombre.');
+  const ln=tot&&tot.querySelector("[data-sc]");if(ln)ln.onclick=e=>{e.preventDefault();box.scrollIntoView({behavior:"smooth",block:"start"})};
+  if(!r.n){box.innerHTML="";return}
+  const L=r.o||[],V=L.slice(0,25),R=L.slice(25);
+  box.innerHTML='<h3>Otras obras tuyas en OpenAlex · no entran en las cifras</h3>'+
+   '<p class="small">OpenAlex te las atribuye, pero el mapa solo recoge trabajos que clasifica en Economía y con afiliación en México; una etiqueta de campo no cambia lo que escribiste. '+fmt(r.n)+(r.n===1?' obra':' obras')+' · '+fmt(r.c)+' citas, sin contar en tus cifras, tu veredicto ni la tesis. OpenAlex a veces mezcla homónimos; omitimos paratextos y trabajos retractados. '+lnk+'.</p>'+
+   V.map(otraFila).join("")+(R.length?'<details><summary>Ver las otras '+fmt(R.length)+'</summary>'+R.map(otraFila).join("")+'</details>':'')+
+   (r.n>L.length?'<p class="small">Se muestran las '+fmt(L.length)+' más citadas de '+fmt(r.n)+'. '+lnk+'.</p>':'')}
 // ---------- Quién me cita ----------
 let CITAN=null,CITAN_P=null;
 async function loadCitan(){if(CITAN)return CITAN;if(!CITAN_P)CITAN_P=fetch("datos/citan.json").then(r=>r.ok?r.json():null).catch(()=>null);CITAN=await CITAN_P;return CITAN}

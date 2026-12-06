@@ -51,7 +51,7 @@ function frGemelos(tipo,x){if(tipo==="t")return dispersa(x)?"A muchos de sus cas
   if(typeof PW==="undefined"||!PW)return "";const ws=[...new Set(x.flatMap(p=>PW[p]||[]))].filter(i=>D.g&&D.g.l[i]>=0);if(!ws.length)return "";
   return ws.filter(dispersa).length*2>=ws.length?"A muchos de tus casi gemelos, con lo mismo, les fue muy distinto.":""}
 function cabecera(tipo,x){const k=(tipo==="t"?"t":"p")+(Array.isArray(x)?x.join(","):x);
-  const pinta=()=>{const c=clase(tipo,x);if(!c)return "";return '<div class="vbig vb-'+c+'" data-vk="'+k+'" title="'+E(AYUDA)+'"><div class="vb1">'+ETQ[c]+'</div><div class="vb2">'+E(subtitulo(tipo,x,c))+'</div>'+(frGemelos(tipo,x)?'<div class="vb2 vbg">'+E(frGemelos(tipo,x))+'</div>':'')+(c==="p"||c==="s"||c==="n"?'':'<div class="vb3">Intervalo del 80\u00a0% calibrado fuera de muestra · Fuente: OpenAlex · <a href="'+R+'metodos/#veredicto">Cómo se calcula</a></div>')+'</div>'};
+  const pinta=()=>{const c=clase(tipo,x);if(!c)return "";return '<div class="vbig vb-'+c+'" data-vk="'+k+'" title="'+E(AYUDA)+'"><div class="vb1">'+ETQ[c]+'</div><div class="vb2">'+E(subtitulo(tipo,x,c))+'</div>'+(frGemelos(tipo,x)?'<div class="vb2 vbg">'+E(frGemelos(tipo,x))+'</div>':'')+(c==="p"||c==="s"||c==="n"?'':'<div class="vb3">'+(tipo==="t"?'':'Solo trabajos del mapa · ')+'Intervalo del 80\u00a0% calibrado fuera de muestra · Fuente: OpenAlex · <a href="'+R+'metodos/#veredicto">Cómo se calcula</a></div>')+'</div>'};
   if(VER)return pinta();
   cargarVer().then(()=>{document.querySelectorAll('[data-vk="'+k+'"]').forEach(e=>{e.outerHTML=pinta()})});
   return '<div class="vbig vbig-pend" data-vk="'+k+'"><div class="vb1">Veredicto…</div></div>'}
