@@ -22,8 +22,8 @@ CIFRAS=[f"{p9:.1f}×: entre gemelos (trabajos iguales en lo que se ve al publica
  f"{pc(T1)}: parte de todas las citas que recibe el 1% de trabajos más citados (IC95 {pc(T1i[0])}–{pc(T1i[1])}; n = {F(CM['n'])} trabajos; OpenAlex)."]
 LIMITES=["Cobertura: OpenAlex no indexa todo (menos revistas en español, libros y capítulos); el mapa es el más completo con datos abiertos, no un censo.",
  "Sin causalidad: el sitio describe cuánto de las citas se puede anticipar al publicar; no explica por qué un trabajo es citado.",
- "No es «pura suerte»: un tercio sí se anticipa; el resto mezcla azar con todo lo que nadie ve al publicar (calidad no medible, redes, difusión, tiempo).",
- "Las citas no miden calidad ni mérito; el sitio nunca dice que alguien «merece» más o menos.",
+ "No todo es azar: un tercio sí se anticipa; el resto no se ve venir al publicar y mezcla azar con todo lo que nadie ve (calidad no medible, redes, difusión, tiempo).",
+ "Las citas no miden calidad ni mérito; el sitio nunca juzga quién debería tener más o menos citas.",
  "Desambiguación de autores imperfecta (OpenAlex); las correcciones se aplican cada mes."]
 CITA=f"Montiel, M. ({M.get('anio',2026)}). Azarografía: el azar en las citas de la economía de México (versión {M.get('version','1.0')}) [sitio web y conjunto de datos]. {('https://doi.org/'+M['doi']) if M.get('doi') else URL}"
 FUENTE="OpenAlex (CC0), datos al "+HOY
@@ -109,7 +109,8 @@ COD={"e":"encima","i":"dentro","b":"debajo"}
 def txt_trabajo(n):
     nd=D["nodes"][n];w=nd[9];v=VT["w"].get(w);s=f"«{nd[0]}» ({nd[1]}, {nd[2] or 'sin revista'}): {F(nd[4])} citas en OpenAlex."
     if v and v[0] in COD: s+=f" Veredicto: {FR[COD[v[0]]]} (intervalo del 80 %: {F(v[1])}–{F(v[2])} citas)."
-    elif v and v[0]=="p": s+=" Veredicto: todavía es pronto (menos de 3 años o rango demasiado amplio)."
+    elif v and v[0]=="p": s+=" Veredicto: todavía es pronto (menos de 3 años)."
+    elif v and v[0]=="n": s+=" Veredicto: no hay suficiente información (su rango posible de citas es demasiado amplio)."
     if g["l"][n]>=0: s+=f" Gemelos: {F(g['n'][n])} trabajos iguales en lo que se ve al publicar; supera al {round(100*g['pct'][n])} % (sus gemelos van de {F(g['p10'][n])} a {F(g['p90'][n])} citas, p10–p90)."
     return s+f" Datos al {HOY}; fuente: OpenAlex."
 def txt_persona(p):
@@ -256,8 +257,8 @@ res={"titulo":"Azarografía: el azar en las citas de la economía de México","u
 json.dump(res,open(os.path.join(OUT,"datos","resumen.json"),"w"),ensure_ascii=False,indent=1)
 COLS_T=[("openalex_id","ID de OpenAlex del trabajo"),("doi","DOI (si existe)"),("titulo","título"),("anio","año de publicación"),("revista","revista o fuente"),("citas","citas en OpenAlex (máximo entre versiones fusionadas)"),
  ("percentil_justo","percentil frente a trabajos del mismo subcampo y año en todo OpenAlex (0–1; vacío si no aplica)"),("tema","tema del mapa (agrupación propia)"),("gemelos_n","número de gemelos (0 = sin 10 gemelos)"),("gemelos_p10","percentil 10 de citas de sus gemelos"),("gemelos_p50","mediana de citas de sus gemelos"),("gemelos_p90","percentil 90 de citas de sus gemelos"),
- ("supera_gemelos_pct","porcentaje de sus gemelos con menos citas"),("intervalo80_bajo","límite inferior del intervalo de predicción del 80 %"),("intervalo80_alto","límite superior"),("veredicto","encima / dentro / debajo / pronto / sin_gemelos"),("autores_openalex","IDs de autor separados por |"),("url","página del trabajo")]
-VN={"e":"encima","i":"dentro","b":"debajo","p":"pronto","s":"sin_gemelos"}
+ ("supera_gemelos_pct","porcentaje de sus gemelos con menos citas"),("intervalo80_bajo","límite inferior del intervalo de predicción del 80 %"),("intervalo80_alto","límite superior"),("veredicto","encima / dentro / debajo / pronto (menos de 3 años) / sin_info (rango demasiado amplio) / sin_gemelos"),("autores_openalex","IDs de autor separados por |"),("url","página del trabajo")]
+VN={"e":"encima","i":"dentro","b":"debajo","p":"pronto","n":"sin_info","s":"sin_gemelos"}
 with open(os.path.join(OUT,"datos","trabajos.csv"),"w",newline="") as fh:
     w=csv.writer(fh);w.writerow([c for c,_ in COLS_T])
     for n,nd in enumerate(D["nodes"]):

@@ -113,9 +113,9 @@ usadas=set(re.findall(r'AM\("([a-z]+)"\)',aj));R["anclas_metodos"]=sorted(usadas
 falt=[k for k in usadas if not re.search(r'id=\\?"'+k+r'\\?"',aj)]
 ok(not falt,f"anclas de /metodos usadas pero inexistentes: {falt}")
 # textos: el azar siempre junto a «lo que nadie puede anticipar al publicar»; gemelos con UNA definición
-PROHIBIDO=[r"lo deciden el azar",r"el resto es azar",r"pura suerte",r"puro azar",r"s[oó]lo azar",r"casi id[eé]ntic",r"casi iguales al",r"se ve[ií]an casi iguales",r"al tuyo el azar le dio",r"referencias parecidas:"]
+PROHIBIDO=[r"lo deciden el azar",r"el resto es azar",r"pura suerte",r"puro azar",r"s[oó]lo azar",r"casi id[eé]ntic",r"casi iguales al",r"se ve[ií]an casi iguales",r"al tuyo el azar le dio",r"referencias parecidas:",r"suerte",r"ley de potencia",r"en manos del azar",r"se debe al azar",r"queda para el azar",r"el azar decide",r"el azar lo favoreci",r"\bmerece"]   # causales o prohibidos (Mauricio, 5 dic 2026)
 mal_txt=[]
-for fn in ["index.html","app.js","red3d.js","textos.js","tarjeta.js","extra.js",os.path.join("og","sitio.json")]:
+for fn in ["index.html","app.js","red3d.js","textos.js","tarjeta.js","extra.js","vivo.js","llms.txt","llms-full.txt",os.path.join("metodos","index.html"),os.path.join("og","sitio.json")]:
     fp=os.path.join(S,fn)
     if not os.path.exists(fp): continue
     t=open(fp).read()

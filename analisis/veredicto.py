@@ -96,7 +96,7 @@ UMBRAL_ANCHO=float(np.quantile(ancho[E3],0.95))
 def etiqueta(i):
     if not ok[i]: return "sin_gemelos"
     if edad[i]<3: return "pronto"
-    if ancho[i]>UMBRAL_ANCHO: return "pronto"
+    if ancho[i]>UMBRAL_ANCHO: return "sin_info"   # 3 años o más pero rango demasiado ancho: no hay suficiente información
     return "encima" if c[i]>hi[i] else "debajo" if c[i]<lo[i] else "dentro"
 lab=[etiqueta(i) for i in range(N)]
 # ---------- persona ----------
@@ -164,11 +164,11 @@ R={"fecha":HOY.isoformat(),"metodo":{"centro":"media de log(1+citas) de los geme
    "intervalo":"cuantiles empíricos de los residuos en log(1+c) por subcampo, cuartil de revista y época (respaldos sucesivos: cuartil y año, cuartil y época amplia, cuartil, año, todo; mínimo %d trabajos), con niveles elegidos por grupo para que ~10%% quede por debajo y ~10%% por encima en enteros (conformal por grupo)"%MIN_G,
    "fuera_de_muestra":"cross-fitting de 5 pliegues: la recalibración, los residuos y los niveles se estiman sin el pliegue del trabajo",
    "persona":"suma observada de citas de trabajos con 3 años o más contra 4000 simulaciones de la suma; cópula gaussiana con correlación ρ=%.2f entre trabajos de la misma persona, estimada fuera de muestra"%RHO,
-   "pronto":"menos de 3 años de publicado, o intervalo más ancho que el 95%% de los demás (log(1+hi)−log(1+lo) > %.2f); persona con menos de 3 trabajos de 3 años o más"%UMBRAL_ANCHO},
+   "pronto":"menos de 3 años de publicado; persona con menos de 3 trabajos de 3 años o más","sin_info":"3 años o más, pero intervalo más ancho que el 95%% de los demás (log(1+hi)−log(1+lo) > %.2f): no hay suficiente información para un veredicto"%UMBRAL_ANCHO},
    "calibracion":TAB,"segunda_etapa":{f"{e} · pliegue {k}":v for (e,k),v in AJ.items()},"calibra_global":calibra(TAB["global"]),"grupos_fuera_de_78_82":[[k,v["cobertura"],v["n"]] for k,v in fuera],
    "conteo_trabajos":dict(cnt),"conteo_personas":dict(cntp),"umbral_ancho":UMBRAL_ANCHO}
 json.dump(R,open("../datos/veredicto.json","w"),ensure_ascii=False,indent=1)
-COD={"encima":"e","dentro":"i","debajo":"b","pronto":"p","sin_gemelos":"s"}
+COD={"encima":"e","dentro":"i","debajo":"b","pronto":"p","sin_info":"n","sin_gemelos":"s"}
 W={}
 for i in range(N):
     if ok[i]: W[F[i]["id"].split("/")[-1]]=[COD[lab[i]],int(lo[i]),int(hi[i]),int(c[i]),round(float(G["pct"][i])*100),int(G["n"][i])]

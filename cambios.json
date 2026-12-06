@@ -1,5 +1,10 @@
 [
  {
+  "version": "1.1.0",
+  "fecha": "2026-12-05",
+  "cambios": "Un solo botón «Compartir» con tarjeta en perfiles y trabajos, veredicto arriba del perfil, «Sin información suficiente» cuando el rango es demasiado amplio y lenguaje sin causalidad en todo el sitio."
+ },
+ {
   "version": "1.0.0",
   "fecha": "2026-12-05",
   "cambios": "Primer lanzamiento público: mapa 3D de 21,763 trabajos de economía hecha en México, buscador, gemelos y veredicto con intervalo del 80 %, /metodos, /pulso, app instalable (PWA), DOIs de Zenodo, SEO y conteo anónimo de visitas por origen."

@@ -12,14 +12,19 @@ El artículo tiene su propia versión (la de su registro en Zenodo, hoy v1.1); e
 
 ## [Sin publicar]
 
-Versión propuesta: **1.1.0** (menor: cambia cómo se comparte y se agrega compartir un trabajo; no cambia la tesis ni los datos).
+## [1.1.0] - 2026-12-05
+
+Versión menor: un solo «Compartir» con tarjeta, compartir trabajos, veredicto arriba y lenguaje sin causalidad en todo el sitio. No cambian la tesis, los datos ni el modelo.
 
 ### Agregado
+- Nuevo estado del veredicto para trabajos: «Sin información suficiente» cuando el trabajo ya tiene 3 años o más pero su rango posible de citas es demasiado amplio (822 trabajos). «Aún es pronto» queda solo para trabajos de menos de 3 años y personas con menos de 3 trabajos así.
 - Botón único **Compartir** en el perfil y en la ficha de cada trabajo: abre la tarjeta con la red (1200×630) y ofrece «Publicar en X», «Descargar imagen» y, en el perfil, «Descargar ficha (PDF)».
 - Tarjeta para compartir un trabajo: su título, año, revista y citas sobre su red (otros trabajos de sus autores y quién lo cita), con enlace a `/t/…`.
 - Prueba `web/pruebas/compartir.test.js`: revisa el texto para X de todas las personas y todos los trabajos (≤ 280, enlace con `?ref=x`, cierre no causal, nunca «por debajo» si no se eligió).
 
 ### Cambiado
+- Lenguaje sin causalidad en todo el sitio (textos de gemelos, cierres, Métodos, red 3D, llms.txt y textos para X): en lugar de atribuir al azar la parte que no se explica, el sitio dice «no se ve venir» o «lo visible al publicar no lo anticipa». También se retiran los términos que la guía de estilo excluye; en Métodos, la cola se describe como «tipo Pareto» o «Pareto con corte exponencial».
+- La insignia y la explicación del veredicto dicen el motivo real: «Aún es pronto» (edad) o «Sin información suficiente» (rango demasiado amplio).
 - El veredicto va arriba en el perfil, justo debajo del nombre, en grande y sin plegar, con el rango, el número de trabajos y la fuente en letra pequeña; después, «Compartir» y las cifras.
 - «Seguir», «Avisos de mis citas» y «Reportar un error» quedan como botones secundarios, a la vista.
 - El texto para X cierra con «Lo visible al publicar solo anticipa un tercio de las citas» y enlaza con `?ref=x` para contar las visitas que llegan desde X.
@@ -57,7 +62,7 @@ explica apenas un tercio de cuántas citas llega a tener un trabajo; el resto qu
 - Portada en lenguaje cotidiano: la tesis y las tres cifras (9.8×, 65 % que no se ve venir, 27 % en manos del 1 % de los trabajos) se explican sin tecnicismos; la versión técnica queda en `/metodos`.
 - Más aire arriba de la cabecera, sin pasar de 1.5 pantallas en escritorio.
 - Redacción no causal: «el resto queda sin explicar: mezcla azar con lo que no se ve al publicar».
-- «Ley de potencias» pasa a «cola pesada (ajuste tipo Pareto)» en títulos y tablas.
+- Títulos y tablas dicen «cola pesada (ajuste tipo Pareto)».
 - Las páginas de persona muestran su contenido y un botón al mapa 3D, en lugar de redirigir automáticamente.
 
 ### Corregido
