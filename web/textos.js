@@ -29,8 +29,8 @@ if(typeof module!=="undefined")module.exports=TEXTOS;
 // Textos para X (2–3 variantes para revisión). {dato} = mejor dato positivo verdadero en primera persona; {url} = perfil.
 TEXTOS.x=[
  "{dato} Lo visible al publicar explica apenas un tercio de las citas (en escala log); el resto, el azar y lo imprevisible al publicar: {url}",
- "Me busqué en el mapa de {{RED}}. {dato} El azar pesa más de lo que creemos: {url}",
+ "Me busqué en el mapa de {{RED}}. {dato} Lo visible al publicar solo anticipa un tercio de las citas: {url}",
  "¿Mérito o suerte? {dato} Entre artículos gemelos, uno puede tener casi 10 veces las citas del otro: {url}"
 ];
-// Variante predeterminada del botón «Compartir en X» y del modal (aprobada por Mauricio, 5 dic 2026). Las demás solo quedan aquí.
+// Variante predeterminada del texto para X (el botón único «Compartir» usa VIVO.textoX con el mismo cierre) (aprobada por Mauricio, 5 dic 2026). Las demás solo quedan aquí.
 TEXTOS.x_predeterminado=1;

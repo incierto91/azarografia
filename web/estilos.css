@@ -423,3 +423,17 @@ body:not(.pgMet):not(.pgPulso) header.col{padding-top:clamp(1.1rem,2.4vw,1.6rem)
 body:not(.pgMet):not(.pgPulso) .portada{padding-top:26px;padding-bottom:20px;margin-top:16px}
 body:not(.pgMet):not(.pgPulso) .portada{padding-bottom:12px}
 body:not(.pgMet):not(.pgPulso) header.col{padding-bottom:0}
+/* ---- un solo «Compartir» y veredicto arriba (perfil y trabajo) ---- */
+.vbig .vb3{font:11.5px/1.4 var(--sans);margin-top:4px;opacity:.8}.vbig .vb3 a{color:inherit;text-decoration:underline}
+#yo .vbig{margin:12px 0 4px;padding:14px 16px;border-radius:14px}
+#yo .vbig .vb1{font-size:clamp(23px,3.2vw,30px);line-height:1.15;letter-spacing:-.01em}
+#yo .vbig .vb2{font-size:13px}
+#yo .acts1{margin:14px 0 6px}
+.vshare{border-radius:999px;padding:13px 30px;font-size:16px}
+#yo .acts2{margin:2px 0 18px;color:var(--ink2)}
+#yo .acts2 .vvbtn{font-size:12px;padding:8px 12px;border-color:var(--rule);color:var(--blu)}
+.r3sh{margin:8px 0 4px}.r3sh .vshare{padding:9px 20px;font-size:14px}
+.vvsh{gap:8px}.vvpri{background:var(--acc,#0066cc);border-color:var(--acc,#0066cc)!important;color:#fff!important}
+dialog.vvm .vvbtn{font-size:12.5px;padding:9px 13px}
+@media (max-width:760px){#yo .acts1 .vshare{width:100%}}
+#yo .phead{border-bottom:0;padding-bottom:0}#yo .kv{margin-top:10px}

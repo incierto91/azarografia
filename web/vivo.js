@@ -17,7 +17,7 @@ function vTrabajo(i){if(!VER)return null;const c=VER.v[i];if(!c||c===" ")return 
   if(c==="s")return {c,txt:"Sin al menos 10 gemelos no hay veredicto para este trabajo."};
   if(c==="p")return {c,txt:"Todavía es pronto para un veredicto: tiene menos de 3 años o su rango posible es demasiado amplio."};
   const rango="rango del 80 %: "+F(lo)+"–"+F(hi)+" citas",gem=pct!=null?" Supera al "+pct+" % de sus "+F(n)+" gemelos.":"";
-  if(c==="b"){const pos=pct>0?"Supera al "+pct+" % de sus "+F(n)+" gemelos y lo han citado "+F(nd[4])+" veces.":"Lo han citado "+F(nd[4])+" veces.";
+  if(c==="b"){const pos=pct>0?"Supera al "+pct+" % de sus "+F(n)+" gemelos y lo han citado "+veces(nd[4])+".":"Lo han citado "+veces(nd[4])+".";
     return {c,txt:pos+" Con todo, quedó "+FR.b+" ("+rango+"). Las citas siguen moviéndose con los años; el rango se recalcula cada mes."}}
   return {c,txt:"Con "+F(nd[4])+" citas, quedó "+FR[c]+" ("+rango+")."+gem}}
 function vPersona(ps,tu){if(!VER)return null;const v=VER.p[aidDe(ps[0])];const T=tu?["Tus","tus","Te"]:["Sus","sus","Le"];
@@ -43,7 +43,7 @@ function subtitulo(tipo,x,c){const ps=Array.isArray(x)?x:null;
   const v=VER.p[aidDe(ps[0])];if(c==="p")return "Hacen falta al menos 3 trabajos con 3 años o más y con gemelos.";
   return F(v.n3)+" trabajos con 3 años o más · "+F(v.obs)+" citas · rango del 80\u00a0%: "+F(v.lo)+"–"+F(v.hi)+" citas"+(c==="b"&&v.ganan>0?" · "+F(v.ganan)+" de "+F(v.n3)+" superan a su gemelo mediano":"")}
 function cabecera(tipo,x){const k=(tipo==="t"?"t":"p")+(Array.isArray(x)?x.join(","):x);
-  const pinta=()=>{const c=clase(tipo,x);if(!c)return "";return '<div class="vbig vb-'+c+'" data-vk="'+k+'" title="'+E(AYUDA)+'"><div class="vb1">'+ETQ[c]+'</div><div class="vb2">'+E(subtitulo(tipo,x,c))+'</div></div>'};
+  const pinta=()=>{const c=clase(tipo,x);if(!c)return "";return '<div class="vbig vb-'+c+'" data-vk="'+k+'" title="'+E(AYUDA)+'"><div class="vb1">'+ETQ[c]+'</div><div class="vb2">'+E(subtitulo(tipo,x,c))+'</div>'+(c==="p"||c==="s"?'':'<div class="vb3">Intervalo del 80\u00a0% calibrado fuera de muestra · Fuente: OpenAlex · <a href="'+R+'metodos/#veredicto">Cómo se calcula</a></div>')+'</div>'};
   if(VER)return pinta();
   cargarVer().then(()=>{document.querySelectorAll('[data-vk="'+k+'"]').forEach(e=>{e.outerHTML=pinta()})});
   return '<div class="vbig vbig-pend" data-vk="'+k+'"><div class="vb1">Veredicto…</div></div>'}
@@ -64,29 +64,63 @@ function cuerpo(tipo,x){if(!VER)return '<p class="vvs">Cargando…</p>';
   const ps=x,aid=aidDe(ps[0]),v=vPersona(ps,true);
   return (v?'<p class="vvt vv'+v.c+'">'+E(v.txt)+'</p><p class="vvs">'+FUENTE_V+' <a href="'+R+'metodos/#veredicto">Cómo se calcula</a></p>':'')+
     '<p class="vva"><button class="vvbtn" data-sig="p" data-x="'+aid+'">'+(sigo("p",aid)?"✓ Sigues":"Seguir")+'</button>'+
-    (v&&v.v?'<button class="vvbtn" data-share="'+ps.join(",")+'">Compartir mi veredicto</button>':'')+
     '<button class="vvbtn" data-avisos="'+aid+'">Avisos de mis citas</button></p>'}
 function ganchos(el){const d=el.querySelector("details.vv");if(!d)return;
   const pintar=()=>{const k=d.dataset.k,b=d.querySelector(".vvb");b.innerHTML=k[0]==="t"?cuerpo("t",+k.slice(1)):cuerpo("p",k.slice(1).split(",").map(Number));enlazar(b)};
   if(!VER)cargarVer().then(pintar);else enlazar(d)}
 function enlazar(b){b.querySelectorAll("[data-sig]").forEach(x=>x.onclick=()=>{const t=x.dataset.sig,k=t==="t"?+x.dataset.x:x.dataset.x;const on=alternar(t,k);x.textContent=(on?"✓ Sigues":"Seguir")+(t==="t"?x.textContent.replace(/^(✓ Sigues|Seguir)/,""):"")});
-  b.querySelectorAll("[data-share]").forEach(x=>x.onclick=()=>compartir(x.dataset.share.split(",").map(Number)));
+  b.querySelectorAll("[data-share-k]").forEach(x=>x.onclick=()=>{const k=x.dataset.shareK;compartir(k[0],k[0]==="t"?+k.slice(2):k.slice(2).split(",").map(Number))});
   b.querySelectorAll("[data-avisos]").forEach(x=>x.onclick=()=>abrir("novedades",{citas:true}))}
-// ---------- compartir el veredicto (tarjeta 1200×630 con la ego-red 3D + texto para X ≤ 280) ----------
-function textoX(ps,incluir){const v=vPersona(ps,false),u=(typeof profileURL==="function"?profileURL(ps[0]):location.href);
-  let ver=v&&v.v?(v.c==="b"&&!incluir?v.pos.replace(/\.$/,"").toLowerCase():"mis citas quedaron "+FR[v.c]):"todavía es pronto para un veredicto";
-  let t="Seguí mi rastro en el mapa de la economía hecha en México: "+ver+". El azar pesa más de lo que creemos: "+u;
-  if(t.length>280)t="Mi rastro en el mapa de la economía hecha en México: "+ver+". "+u;return t.slice(0,280)}
-function compartir(ps){const v=vPersona(ps,false);let m=ge("vvM");modal();const d=ge("vvM");
-  const op=v&&v.c==="b"?'<label class="vvl"><input type="checkbox" id="vvInc"> Incluir «por debajo de lo que se podía anticipar» (si no, solo el dato positivo)</label>':'';
-  d.querySelector(".vvmc").innerHTML='<h3>Compartir mi veredicto</h3><canvas id="vvC" width="1200" height="630" style="width:100%;border-radius:6px;background:#04050a"></canvas>'+op+
-   '<p class="vvs" id="vvTx"></p><p class="vva"><a class="vvbtn" id="vvX" target="_blank" rel="noopener">Publicar en X</a><a class="vvbtn" id="vvPng" download="mi-veredicto-azarografia.png">Descargar imagen</a></p>';
-  const dib=()=>{const inc=ge("vvInc")&&ge("vvInc").checked,vv=vPersona(ps,false);let dato=vv?(vv.c==="b"&&!inc?vv.pos:"Mis citas quedaron "+(vv.v?FR[vv.c]:"")+(vv.v?" ("+F(vv.v.lo)+"–"+F(vv.v.hi)+" citas, intervalo del 80 %)":"")):"";
-    if(vv&&!vv.v)dato="Todavía es pronto para un veredicto.";
-    const c=window.R3&&R3.listo&&R3.tarjeta?R3.tarjeta(1200,630,{dato,fuente:"Veredicto: suma de citas frente a lo que se podía anticipar al publicar (gemelos, intervalo del 80 % calibrado). Fuente: OpenAlex · datos al "+((D.meta&&D.meta.fecha)||"")}):null;
-    const cv=ge("vvC"),g=cv.getContext("2d");if(c){g.drawImage(c,0,0);ge("vvPng").href=cv.toDataURL("image/png")}else{g.fillStyle="#04050a";g.fillRect(0,0,1200,630);g.fillStyle="#fff";g.font="40px Georgia";g.fillText(dato.slice(0,60),60,320)}
-    const t=textoX(ps,inc);ge("vvTx").textContent=t+"  ("+t.length+"/280)";ge("vvX").href="https://x.com/intent/post?text="+encodeURIComponent(t)};
-  if(ge("vvInc"))ge("vvInc").onchange=dib;d.showModal();setTimeout(dib,30)}
+// ---------- un solo «Compartir» (perfil y trabajo): tarjeta 1200×630 con la ego-red 3D, texto para X ≤ 280, imagen y ficha PDF ----------
+// Tacto: si el veredicto es «por debajo», la tarjeta y el texto usan el dato positivo más fuerte, salvo que la persona elija incluirlo.
+const CIERRE_X="Lo visible al publicar solo anticipa un tercio de las citas";
+const xLargo=t=>t.replace(/https?:\/\/\S+/g,"x".repeat(23)).length;   // X cuenta cada enlace como 23 caracteres
+const conRef=u=>u+(u.includes("?")?"&":"?")+"ref=x";
+const veces=n=>n===1?"1 vez":F(n)+" veces";
+const urlT=i=>(typeof siteURL==="function"?siteURL():location.origin+"/")+"t/"+D.nodes[i][9]+"/";
+function posT(i){const nd=D.nodes[i],g=D.g,pct=g&&g.l[i]>=0?Math.round(100*g.pct[i]):0,n=g&&g.l[i]>=0?g.n[i]:0;
+  return pct>0?"Supera al "+pct+"\u00a0% de sus "+F(n)+" gemelos y lo han citado "+veces(nd[4])+".":"Lo han citado "+veces(nd[4])+"."}
+function datoTarjeta(tipo,x,inc){
+  if(tipo==="t"){const v=vTrabajo(x),nd=D.nodes[x];
+    if(!v||v.c==="s")return "Lo han citado "+veces(nd[4])+".";if(v.c==="p")return "Lo han citado "+veces(nd[4])+". Todavía es pronto para un veredicto.";
+    if(v.c==="b"&&!inc)return posT(x);
+    return "Con "+F(nd[4])+" citas, quedó "+FR[v.c]+" (rango del 80\u00a0%: "+F(VER.lo[x])+"–"+F(VER.hi[x])+" citas)."}
+  const v=vPersona(x,false),hd=typeof hdText==="function"?hdText(x[0],"mi",64):"";
+  if(!v||!v.v)return hd||"Todavía es pronto para un veredicto.";
+  if(v.c==="b"&&!inc)return hd||v.pos;
+  return "Mis citas quedaron "+FR[v.c]+" ("+F(v.v.lo)+"–"+F(v.v.hi)+" citas, intervalo del 80\u00a0%)."}
+function textoX(tipo,x,inc){if(Array.isArray(tipo)){inc=x;x=tipo;tipo="p"}
+  const u=conRef(tipo==="t"?urlT(x):(typeof profileURL==="function"?profileURL(x[0]):location.href));
+  const arma=mx=>{let ver;
+    if(tipo==="t"){const v=vTrabajo(x),nd=D.nodes[x];let ti=nd[0];if(ti.length>mx)ti=ti.slice(0,mx-1).replace(/\s+\S*$/,"")+"…";
+      ver=(!v||v.c==="s"||v.c==="p")?"lo han citado "+veces(nd[4])+"":(v.c==="b"&&!inc?posT(x).replace(/\.$/,"").replace(/^S/,"s").replace(/^L/,"l"):"quedó "+FR[v.c]);
+      return "Un trabajo en el mapa de la economía hecha en México: «"+ti+"», "+ver+". "+CIERRE_X+": "+u}
+    const v=vPersona(x,false),hd=typeof hdText==="function"?hdText(x[0],"mi",mx):"";
+    ver=(!v||!v.v)?(hd||"Todavía es pronto para un veredicto."):(v.c==="b"&&!inc?(hd||v.pos):"Mis citas quedaron "+FR[v.c]+".");
+    return "Me busqué en el mapa de la economía hecha en México. "+ver+" "+CIERRE_X+": "+u};
+  let mx=110,t=arma(mx);while(xLargo(t)>280&&mx>30){mx-=10;t=arma(mx)}
+  if(xLargo(t)>280)t=CIERRE_X+": "+u;return t}
+function boton(tipo,x){if(!VER)cargarVer();return '<button class="big vshare" data-share-k="'+tipo+":"+(Array.isArray(x)?x.join(","):x)+'">Compartir</button>'}
+function secundarios(tipo,x){cargarVer();
+  if(tipo==="t"){const t=D.ct?D.ct[x]:null,tn=t!=null&&D.clT?D.clT[0][t]:"";return tn?'<button class="vvbtn" data-sig="t" data-x="'+t+'">'+(sigo("t",t)?"✓ Sigues":"Seguir")+' el tema «'+E(tn)+'»</button>':''}
+  const aid=aidDe(x[0]);return '<button class="vvbtn" data-sig="p" data-x="'+aid+'">'+(sigo("p",aid)?"✓ Sigues":"Seguir")+'</button><button class="vvbtn" data-avisos="'+aid+'">Avisos de mis citas</button>'}
+function compartir(tipo,x){if(Array.isArray(tipo)){x=tipo;tipo="p"}
+  cargarVer().then(()=>{modal();const d=ge("vvM");
+  const c=tipo==="t"?(vTrabajo(x)||{}).c:(vPersona(x,false)||{}).c;
+  const pdf=tipo==="p"&&typeof ficha==="function"&&typeof S!=="undefined"&&S.sel&&S.sel.meta&&S.sel.ps[0]===x[0];
+  const op=c==="b"?'<label class="vvl"><input type="checkbox" id="vvInc"> Incluir «por debajo de lo que se podía anticipar» (si no, solo el dato positivo)</label>':'';
+  d.querySelector(".vvmc").innerHTML='<h3>Compartir</h3><canvas id="vvC" width="1200" height="630" style="width:100%;border-radius:8px;background:#04050a"></canvas>'+op+
+   '<p class="vvs" id="vvTx"></p><p class="vva vvsh"><a class="vvbtn vvpri" id="vvX" target="_blank" rel="noopener">Publicar en X</a><a class="vvbtn" id="vvPng" download="'+(tipo==="t"?"trabajo":"mi-veredicto")+'-azarografia.png">Descargar imagen</a>'+(pdf?'<button class="vvbtn" id="vvPdf">Descargar ficha (PDF)</button>':'')+'</p>';
+  if(pdf)ge("vvPdf").onclick=()=>{d.close();ficha()};
+  let intentos=0;
+  const dib=()=>{const inc=!!(ge("vvInc")&&ge("vvInc").checked),dato=datoTarjeta(tipo,x,inc);
+    const fuente=(tipo==="t"?"Veredicto: citas frente a lo que se podía anticipar al publicar":"Veredicto: suma de citas frente a lo que se podía anticipar al publicar")+" (gemelos, intervalo del 80\u00a0% calibrado). Fuente: OpenAlex · datos al "+((D.meta&&D.meta.fecha)||"");
+    const cv=ge("vvC"),g=cv.getContext("2d");const t=window.R3&&R3.listo&&R3.tarjeta?R3.tarjeta(1200,630,tipo==="t"?{t:x,dato,fuente}:{dato,fuente}):null;
+    if(t)g.drawImage(t,0,0);else{if(intentos++<6){setTimeout(dib,500)}g.fillStyle="#04050a";g.fillRect(0,0,1200,630);g.fillStyle="#fff";g.font="500 46px Georgia";
+      const nom=tipo==="t"?D.nodes[x][0]:D.P[x[0]][0];g.fillText(nom.slice(0,44),64,200);g.font="30px sans-serif";g.fillStyle="#f3e6c4";g.fillText(dato.slice(0,70),64,290);if(dato.length>70)g.fillText(dato.slice(70,140),64,334)}
+    ge("vvPng").href=cv.toDataURL("image/png");
+    const tx=textoX(tipo,x,inc);ge("vvTx").textContent=tx+"  ("+xLargo(tx)+"/280)";ge("vvX").href="https://x.com/intent/post?text="+encodeURIComponent(tx)};
+  if(ge("vvInc"))ge("vvInc").onchange=dib;d.showModal();setTimeout(dib,30)})}
 // ---------- «Lo nuevo de lo que sigues» (botón discreto en la barra 3D, solo si sigues algo) ----------
 function barra(){const s=sig(),n=s.p.length+s.t.length;let b=ge("vvNew");const bar=document.querySelector(".r3bar");
   if(!n){if(b)b.remove();return}if(!bar)return;if(!b){b=document.createElement("button");b.id="vvNew";b.className="dchip";b.onclick=panel;bar.appendChild(b)}
@@ -135,7 +169,7 @@ function enlacesPie(){document.querySelectorAll('a[href$="#novedades"],a[href$="
   if(location.hash==="#novedades"||location.hash==="#buzon")abrir(location.hash.slice(1))}
 function iniciar(){enlacesPie();barra();const t=setInterval(()=>{if(document.querySelector(".r3bar")){barra();clearInterval(t)}},800);setTimeout(()=>clearInterval(t),20000)}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",iniciar);else iniciar();
-return {cabecera,insignias,fichaHTML,ganchos,abrir,panel,textoX,vPersona,vTrabajo,cargarVer,sig,alternar,enlacesPie,barra}})();
+return {cabecera,insignias,fichaHTML,ganchos,boton,secundarios,compartir,enganchar:enlazar,abrir,panel,textoX,vPersona,vTrabajo,cargarVer,sig,alternar,enlacesPie,barra}})();
 window.VIVO=VIVO;
 // ---------- app instalable (PWA): service worker, enlace discreto «Instalar app» solo si el navegador lo ofrece, atajo Buscar ----------
 (function(){

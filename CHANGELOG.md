@@ -12,6 +12,26 @@ El artículo tiene su propia versión (la de su registro en Zenodo, hoy v1.1); e
 
 ## [Sin publicar]
 
+Versión propuesta: **1.1.0** (menor: cambia cómo se comparte y se agrega compartir un trabajo; no cambia la tesis ni los datos).
+
+### Agregado
+- Botón único **Compartir** en el perfil y en la ficha de cada trabajo: abre la tarjeta con la red (1200×630) y ofrece «Publicar en X», «Descargar imagen» y, en el perfil, «Descargar ficha (PDF)».
+- Tarjeta para compartir un trabajo: su título, año, revista y citas sobre su red (otros trabajos de sus autores y quién lo cita), con enlace a `/t/…`.
+- Prueba `web/pruebas/compartir.test.js`: revisa el texto para X de todas las personas y todos los trabajos (≤ 280, enlace con `?ref=x`, cierre no causal, nunca «por debajo» si no se eligió).
+
+### Cambiado
+- El veredicto va arriba en el perfil, justo debajo del nombre, en grande y sin plegar, con el rango, el número de trabajos y la fuente en letra pequeña; después, «Compartir» y las cifras.
+- «Seguir», «Avisos de mis citas» y «Reportar un error» quedan como botones secundarios, a la vista.
+- El texto para X cierra con «Lo visible al publicar solo anticipa un tercio de las citas» y enlaza con `?ref=x` para contar las visitas que llegan desde X.
+- Se mantiene el tacto: si el veredicto es «por debajo», la tarjeta y el texto usan el dato positivo más fuerte, salvo que la persona elija incluirlo.
+
+### Corregido
+- «Lo han citado 1 vez» (antes «1 veces»).
+
+### Eliminado
+- Los botones separados «Compartir mi resumen gráfico», «Compartir en X» y «Compartir mi veredicto», y el bloque plegado «Veredicto · seguir» del perfil.
+- La frase «El azar pesa más de lo que creemos» del texto para compartir.
+
 ## [1.0.0] - 2026-12-05
 
 Primer lanzamiento público en <https://azarografia.com>. Tesis: en la economía hecha en México, lo que se ve al publicar

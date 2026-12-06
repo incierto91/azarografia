@@ -407,10 +407,12 @@ function renderYo(){
   const nameList=ps.map(p=>D.P[p][0]).filter((v,i,a)=>a.indexOf(v)===i).join(" / ");
   const ids=[...new Set(ps.map(p=>D.auth[D.P[p][1][0]][0]))];
   const tw=works.slice(0,6).map(twinBlock).join(""),tw2=works.slice(6).map(twinBlock).join("");
-  el.innerHTML='<div class="phead"><button class="close" id="yoX">Ver el mapa completo</button><div class="kick">PERFIL</div><h2 class="pn">'+esc(nameList)+'</h2>'+(window.VIVO?VIVO.cabecera("p",ps):'')+'<div class="yohead"><div class="i">'+esc(instName)+'</div></div><p class="plinks">'+perfiles(ps,insts)+'</p><div id="claimView"></div></div>'+
-   '<p class="hl">'+esc(head)+'</p><p class="mth">'+esc(headM)+'</p>'+
+  el.innerHTML='<div class="phead"><button class="close" id="yoX">Ver el mapa completo</button><div class="kick">PERFIL</div><h2 class="pn">'+esc(nameList)+'</h2>'+(window.VIVO?VIVO.cabecera("p",ps):'')+
+   '<div class="acts acts1">'+(window.VIVO?VIVO.boton("p",ps):'<button class="big" id="cardB">Compartir</button>')+'</div></div>'+
    '<div class="kv"><div><div class="v">'+works.length+'</div><div class="l">trabajos en el mapa</div></div><div><div class="v">'+fmt(tot)+'</div><div class="l">citas (OpenAlex)</div></div><div><div class="v">'+h+'</div><div class="l">índice h, solo trabajos del mapa</div></div><div><div class="v">'+(wpBest>=0?Math.round(100*wpBest):"—")+'</div><div class="l">mejor percentil justo'+(best!=null&&pjInfo(best)?' (n = '+fmt(pjInfo(best).n)+')':'')+'</div></div></div>'+
-   '<div class="acts"><button class="big" id="cardB">Compartir mi resumen gráfico</button><a class="sec" id="xB" target="_blank" rel="noopener">Compartir en X</a><button class="sec" id="fichaB">Descargar ficha (PDF)</button><button class="sec" id="repB0">Reportar un error</button></div>'+(window.VIVO?'<div id="yoVV">'+VIVO.fichaHTML("p",ps)+'</div>':'')+
+   '<p class="vva acts2">'+(window.VIVO?VIVO.secundarios("p",ps):'')+'<button class="vvbtn" id="repB0">Reportar un error</button></p>'+
+   '<div class="yohead"><div class="i">'+esc(instName)+'</div></div><p class="plinks">'+perfiles(ps,insts)+'</p><div id="claimView"></div>'+
+   '<p class="hl">'+esc(head)+'</p><p class="mth">'+esc(headM)+'</p>'+
    '<div class="pgrid"><figure><canvas class="ch sm" id="fyMap"></canvas><figcaption><b>Figura P1.</b> Tu red de coautores: tú (rojo) y hasta 40 coautores (azul), ordenados por trabajos conjuntos; las líneas unen a quienes publicaron juntos y su grosor crece con el número de trabajos. Área ∝ citas con la misma función que el mapa (escala fija para todos los perfiles). '+(s.coP.size>40?'Se muestran 40 de '+s.coP.size+'. ':'')+'Fuente: trabajos del mapa (OpenAlex).</figcaption></figure>'+
    '<figure><canvas class="ch sm" id="fySp"></canvas><figcaption><b>Figura P2.</b> Citas nuevas por año a tus trabajos. Años de cita reconstruidos a partir de los trabajos citantes en OpenAlex; 2026 incompleto (barra clara).</figcaption></figure></div>'+
    '<figure><div class="chips" style="margin-bottom:4px"><button class="chip on" id="carL">Lineal</button><button class="chip" id="carG">Log</button></div><canvas class="ch sm" id="fyCar"></canvas><figcaption><b>Figura P2b.</b> Tu carrera, artículo por artículo: cada palito es un trabajo (año de publicación, citas actuales); la marca gris es la mediana de las citas de sus gemelos (trabajos iguales en lo que se ve al publicar; mínimo 10). n = '+works.length+' trabajos, '+works.filter(n=>D.g.l[n]>=0).length+' con gemelos. La distancia entre el palito y la marca no mide calidad: muestra cuánto se separó de trabajos con las mismas condiciones iniciales.</figcaption></figure>'+(datoAzar(ps,"tu")?'<p class="azar">'+datoAzar(ps,"tu")+' <a href="'+AM("impacto")+'">Cómo lo sabemos</a></p>':'')+
@@ -432,19 +434,19 @@ function renderYo(){
    '<h3>Cómo citar este perfil</h3><div class="cite">Montiel, M. ('+((D.meta&&D.meta.anio)||2026)+'). Perfil de '+esc(nameList)+'. En <i>{{TITULO}}</i> (versión '+((D.meta&&D.meta.version)||"1.0")+'). '+esc(profileURL(ps[0]))+'</div>'+
    '<p class="kind">'+esc(TEXTOS.cierre[ps[0]%TEXTOS.cierre.length])+'</p>'+apoyo();
   $("yoX").onclick=()=>{const u=new URL(location.href);u.searchParams.delete("autor");u.searchParams.delete("a");u.hash="";history.pushState(null,"",u);S.sel=null;el.hidden=true;if($("mini"))$("mini").hidden=true;applyFlags();$("fig1").scrollIntoView({behavior:"smooth"})};
-  $("cardB").onclick=()=>openCard();$("xB").href=xIntent(xTexts(ps[0])[TEXTOS.x_predeterminado||0]);$("fichaB").onclick=ficha;$("repB0").onclick=()=>openReport(ps,null);
+  if($("cardB"))$("cardB").onclick=()=>openCard();if(window.VIVO)VIVO.enganchar(el);$("repB0").onclick=()=>openReport(ps,null);
   el.querySelectorAll("[data-rep]").forEach(b=>b.onclick=()=>openReport(ps,+b.dataset.rep));
   el.querySelectorAll("a[data-p]").forEach(a=>a.onclick=()=>goPersons([+a.dataset.p]));
   S.sel.F=F;S.sel.head=head;S.sel.meta={works,tot,h,wpBest,best,top,instName,nameList,mainI,below};
   requestAnimationFrame(()=>{drawFan($("fy1"),F);const R=finals(realCum);logPlot($("fy2"),{x0:1,x1:Math.max(...R)*1.4,y0:1/N*0.8,y1:1,xl:"citas, c",yl:"proporción con al menos c citas",yf:v=>v>=0.01?pc(v):(100*v).toFixed(v<0.001?2:1)+"%",
     series:[{pts:ccdf(R),color:"#1c1d21",width:2.4}],marks:[{x:Math.max(1,D.nodes[top][4]),y:Math.max(1/N,R.filter(v=>v>=D.nodes[top][4]).length/N),label:"tú estás aquí"}]});
     sparkline($("fySp"),works);egoNet($("fyMap"),ps);carrera($("fyCar"),works,false);$("carL").onclick=()=>{carrera($("fyCar"),works,false);$("carL").classList.add("on");$("carG").classList.remove("on")};$("carG").onclick=()=>{carrera($("fyCar"),works,true);$("carG").classList.add("on");$("carL").classList.remove("on")}});
-  claimInit(ps);citanInit(ps);if(window.VIVO&&$("yoVV"))VIVO.ganchos($("yoVV"));
+  claimInit(ps);citanInit(ps);
   mini(head,works,tot,nameList,instName);
 }
 function mini(head,works,tot,nameList,instName){let m=$("mini");if(!m){m=document.createElement("div");m.id="mini";$("frame1").appendChild(m)}
-  m.innerHTML='<button class="mx" aria-label="cerrar">×</button><div class="mn">'+esc(nameList)+'</div><div class="mi">'+esc(instName)+'</div><p>'+esc(head)+'</p><button class="big" id="cardB2">Compartir mi resumen gráfico</button><a class="mdown" href="#yo">Ver tu lugar en la red ↓</a>';
-  m.hidden=false;$("cardB2").onclick=()=>openCard();m.querySelector(".mx").onclick=()=>{m.hidden=true}}
+  m.innerHTML='<button class="mx" aria-label="cerrar">×</button><div class="mn">'+esc(nameList)+'</div><div class="mi">'+esc(instName)+'</div><p>'+esc(head)+'</p><button class="big" id="cardB2">Compartir</button><a class="mdown" href="#yo">Ver tu lugar en la red ↓</a>';
+  m.hidden=false;$("cardB2").onclick=()=>window.VIVO?VIVO.compartir("p",S.sel.ps):openCard();m.querySelector(".mx").onclick=()=>{m.hidden=true}}
 const INST_ES=new Proxy({},{get:(t,k)=>(((D.meta||{}).campo||{}).nombres_es||{})[k]});
 function instES(s){return INST_ES[s]||s}
 function perfiles(ps,insts){const L=[];const seen=new Set();

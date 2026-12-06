@@ -154,7 +154,13 @@ vj=open(os.path.join(S,"vivo.js")).read() if os.path.exists(os.path.join(S,"vivo
 ok(bool(vj),"falta vivo.js (veredicto, seguir, novedades, buzón)")
 FRj=dict(re.findall(r'([eib]):"([^"]+)"',(re.search(r"FR=\{([^}]*)\}",vj) or re.search("()","")).group(1) or ""))
 peor_url=BASE+"a/A"+"9"*10+"/";verS=["mis citas quedaron "+f for f in FRj.values()]+["todavía es pronto para un veredicto","99,999 de 99,999 superan a su gemelo mediano"]
-tx=max(len("Seguí mi rastro en el mapa de la economía hecha en México: "+v+". El azar pesa más de lo que creemos: "+peor_url) for v in verS) if FRj else 999
+CIERRE_X="Lo visible al publicar solo anticipa un tercio de las citas"
+ok(CIERRE_X in vj and "pesa más de lo que creemos" not in vj,"vivo.js: el texto para X debe cerrar con «"+CIERRE_X+"» (sin «El azar pesa más de lo que creemos»)")
+ok("pesa más de lo que creemos" not in open(os.path.join(S,"textos.js")).read(),"textos.js aún dice «El azar pesa más de lo que creemos»")
+_xl=lambda t:len(re.sub(r"https?://\S+","x"*23,t))   # X cuenta cada enlace como 23 caracteres
+verS=["Mis citas quedaron "+f+"." for f in FRj.values()]+["Todavía es pronto para un veredicto.","M"*110]
+tx=max([_xl("Me busqué en el mapa de la economía hecha en México. "+v+" "+CIERRE_X+": "+peor_url+"?ref=x") for v in verS]+
+       [_xl(next((t for t in ("Un trabajo en el mapa de la economía hecha en México: «"+"T"*(mx-1)+"…», quedó "+f+". "+CIERRE_X+": "+BASE+"t/W9999999999/?ref=x" for mx in range(110,29,-10)) if _xl(t)<=280),"x"*999)) for f in FRj.values()]) if FRj else 999   # vivo.js acorta el título de 10 en 10 (110 → 30) hasta caber
 R["texto_X_peor_caso"]=tx;ok(tx<=280,f"el texto para compartir en X puede llegar a {tx} caracteres (>280)")
 hil=sorted(glob.glob(os.path.join(B,"borradores","hilo_pulso_*.md")))
 if hil:
@@ -309,7 +315,7 @@ ok("doi_articulo" in _aj,"app.js no enlaza el DOI del artículo")
 ok("zenodo.24880514" in _ix and "zenodo.24880514" in open(os.path.join(S,"metodos","index.html")).read(),"el JSON-LD de portada y /metodos no cita el DOI del artículo")
 _vj=json.load(open(os.path.join(S,"datos","veredicto.json")));ok(_vj.get("ok") is True,"veredicto.json: la calibración (78–82 %) no pasó; el sitio no debe mostrar veredictos")
 _vv=open(os.path.join(S,"vivo.js")).read()
-ok("vbadge" in _vv and "cabecera" in _vv and "VER.ok" in _vv,"vivo.js sin insignias, línea grande de veredicto o guarda de calibración")
+ok("vbadge" in _vv and "cabecera" in _vv and "VER.ok" in _vv and "function compartir(tipo,x)" in _vv and "vshare" in _vv,"vivo.js sin insignias, línea grande de veredicto o guarda de calibración")
 ok("#srch{z-index:20}" in open(os.path.join(S,"estilos.css")).read().replace(" ",""),"el menú de resultados debe tener z-index por encima de los controles de la red")
 # versión: VERSION = meta.version = última versión de CHANGELOG.md; /cambios existe, está en el sitemap y el pie la enlaza
 _v=open(os.path.join(B,"VERSION")).read().strip();_cl=open(os.path.join(B,"CHANGELOG.md")).read()

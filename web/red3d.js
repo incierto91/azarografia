@@ -315,17 +315,17 @@ function fichaTrabajo(i){const el=$("r3fi");if(!el)return;const nd=D.nodes[i],g=
   const gl=g&&g.l[i]>=0?'<p class="r3gm">Sus '+fmt(g.n[i])+' gemelos ('+NIVEL[g.l[i]]+') van de '+fmt(Math.round(g.p10[i]))+' a '+fmt(Math.round(g.p90[i]))+' citas entre el percentil 10 y el 90.</p>':"";
   let nota=foco.nota;if(foco.gem>=0){const j=foco.gem,c1=D.nodes[i][4],c2=D.nodes[j][4];
     nota='Gemelo de «'+esc(corto(D.nodes[j][0],60))+'»: '+(g&&g.l[j]>=0?NIVEL[g.l[j]]:"mismas características ex ante")+'. Uno tiene '+fmt(Math.max(c1,c2))+' citas y el otro '+fmt(Math.min(c1,c2))+'. Al publicarse eran iguales en eso; el destino, no.'}
-  el.innerHTML='<button class="r3x" aria-label="Cerrar ficha">×</button><div class="r3cle">TRABAJO</div><b>'+esc(nd[0])+'</b><small>'+nd[1]+' · '+esc(nd[2]||"sin revista")+'</small>'+(window.VIVO?VIVO.cabecera("t",i):'')+
+  el.innerHTML='<button class="r3x" aria-label="Cerrar ficha">×</button><div class="r3cle">TRABAJO</div><b>'+esc(nd[0])+'</b><small>'+nd[1]+' · '+esc(nd[2]||"sin revista")+'</small>'+(window.VIVO?VIVO.cabecera("t",i)+'<p class="r3sh">'+VIVO.boton("t",i)+'</p>':'')+
     (au?'<p class="r3au">'+au+'</p>':'')+'<p class="r3n"><b>'+fmt(nd[4])+'</b> citas'+(nd[7]>0?' · percentil justo '+Math.round(nd[7]*100):'')+'</p>'+gl+
-    (nota?'<p class="r3nota">'+nota+'</p>':'')+(window.VIVO?VIVO.fichaHTML("t",i):'')+botonesHTML("t")+
+    (nota?'<p class="r3nota">'+nota+'</p>':'')+(window.VIVO&&VIVO.secundarios("t",i)?'<p class="vva">'+VIVO.secundarios("t",i)+'</p>':'')+botonesHTML("t")+
     '<p class="r3cl"><span class="r3cle"><i style="background:#ffb35c"></i>este trabajo</span> <span class="r3cle"><i style="background:#7fd8c6"></i>otros de sus autores</span> <span class="r3cle"><i style="background:#e9dcb8"></i>quién lo cita (en el mapa)</span> '+(foco.gem>=0?' <span class="r3cle"><i style="background:#5fe3ff"></i>su gemelo</span> ':'')+'</p>';
   el.hidden=false;ganchos(el,"t")}
 function fichaPersona(s){const el=$("r3fi");if(!el)return;const ps=s.ps,ws=[...s.works],t=masCitado(ws,-1),tot=ws.reduce((x,n)=>x+D.nodes[n][4],0);
   el.innerHTML='<button class="r3x" aria-label="Cerrar ficha">×</button><div class="r3cle">PERFIL</div><b>'+ps.map(p=>esc(D.P[p][0])).join(" · ")+'</b>'+
-    '<small>'+fmt(ws.length)+(ws.length===1?' trabajo':' trabajos')+' en el mapa · '+fmt(tot)+' citas</small>'+(window.VIVO?VIVO.cabecera("p",ps):'')+(t>=0?'<p class="r3n">Tu trabajo más citado: «'+esc(corto(D.nodes[t][0],70))+'», '+fmt(D.nodes[t][4])+' citas.</p>':'')+(window.VIVO?VIVO.fichaHTML("p",ps):'')+
+    '<small>'+fmt(ws.length)+(ws.length===1?' trabajo':' trabajos')+' en el mapa · '+fmt(tot)+' citas</small>'+(window.VIVO?VIVO.cabecera("p",ps)+'<p class="r3sh">'+VIVO.boton("p",ps)+'</p>':'')+(t>=0?'<p class="r3n">Tu trabajo más citado: «'+esc(corto(D.nodes[t][0],70))+'», '+fmt(D.nodes[t][4])+' citas.</p>':'')+(window.VIVO?'<p class="vva">'+VIVO.secundarios("p",ps)+'</p>':'')+
     botonesHTML("p")+'<p class="r3cl"><span class="r3cle"><i style="background:#ffb35c"></i>tus trabajos</span> <span class="r3cle"><i style="background:#7fd8c6"></i>de tus coautores</span> <span class="r3cle"><i style="background:#e9dcb8"></i>quién te cita o citas</span> </p>';
   el.hidden=false;ganchos(el,"p")}
-function ganchos(el,tipo){el.querySelector(".r3x").onclick=()=>{el.hidden=true};if(window.VIVO)VIVO.ganchos(el);
+function ganchos(el,tipo){el.querySelector(".r3x").onclick=()=>{el.hidden=true};if(window.VIVO)VIVO.enganchar(el);
   el.querySelectorAll("a[data-p]").forEach(x=>x.onclick=e=>{e.preventDefault();goPersons([+x.dataset.p])});
   el.querySelectorAll("button[data-g]").forEach(b=>{const g=b.dataset.g,r=gancho(g,tipo,true);if(r===null){b.disabled=true;b.title=g==="ci"?"Nadie del mapa lo cita todavía":g==="ge"?"No tiene al menos 10 gemelos":"Sin coautores en el mapa"}
     b.onclick=()=>gancho(g,tipo,false)})}
@@ -377,7 +377,10 @@ function lineasEgo(s){const g=new THREE.Group(),mk=(pares,col,op)=>{if(!pares.le
 function envolver(g,txt,x,y,w,lh,max){const ws=txt.split(/\s+/);let l="",n=0;for(let k=0;k<ws.length;k++){const t=l?l+" "+ws[k]:ws[k];
     if(g.measureText(t).width>w&&l){if(n===max-1){let u=l;while(g.measureText(u+"…").width>w&&u.length)u=u.slice(0,-1);g.fillText(u.replace(/[\s,;:.]+$/,"")+"…",x,y+n*lh);return n+1}g.fillText(l,x,y+n*lh);n++;l=ws[k]}else l=t}
   if(l){g.fillText(l,x,y+n*lh);n++}return n}
-R3.tarjeta=(W,H,opc={})=>{const s=sel||(typeof S!=="undefined"&&S.sel);if(!R3.listo||!s)return null;
+R3.tarjeta=(W,H,opc={})=>{let s=sel||(typeof S!=="undefined"&&S.sel);const tI=opc.t!=null?+opc.t:-1;
+  // tarjeta de un trabajo: su ego-red es el trabajo, los otros trabajos de sus autores y quién lo cita
+  if(tI>=0&&R3.listo){const ps=autoresDe(tI),co=new Set();for(const p of ps)for(const n of (PW[p]||[]))if(n!==tI)co.add(n);const ci=citantes(tI);s={ps,works:new Set([tI]),co,cites:new Set(ci),links:ci.slice(0,600).map(k=>[k,tI]),colinks:[]}}
+  if(!R3.listo||!s)return null;
   const p0=s.ps[0],ws=[...s.works],E=[...ws,...s.co,...s.cites];
   // colores de la ego-red
   const guarda=cur.slice();cur=base.slice();const DIM=new THREE.Color(0x121827);for(let i=0;i<NN;i++){cur[3*i]=base[3*i]*0.05+DIM.r*0.38;cur[3*i+1]=base[3*i+1]*0.05+DIM.g*0.38;cur[3*i+2]=base[3*i+2]*0.05+DIM.b*0.38}
@@ -408,14 +411,16 @@ R3.tarjeta=(W,H,opc={})=>{const s=sel||(typeof S!=="undefined"&&S.sel);if(!R3.li
   const M=64,TW=W*0.47;g.textBaseline="alphabetic";g.textAlign="left";
   g.fillStyle="#ffb35c";[[0,0],[13,-7],[22,5]].forEach(([dx,dy],k)=>{g.beginPath();g.arc(M+4+dx,M+6+dy,k?3:4.5,0,7);g.fill()});g.strokeStyle="rgba(255,179,92,.5)";g.lineWidth=1.2;g.beginPath();g.moveTo(M+4,M+6);g.lineTo(M+17,M-1);g.lineTo(M+26,M+11);g.stroke();
   g.font="500 21px Inter";g.fillStyle="#e9dcb8";if("letterSpacing" in g)g.letterSpacing="4px";g.fillText("AZAROGRAFÍA",M+44,M+14);if("letterSpacing" in g)g.letterSpacing="0px";
-  const nombre=D.P[p0][0];let fs=66;g.font="500 "+fs+"px Literata";while(g.measureText(nombre).width>TW*1.9&&fs>44){fs-=2;g.font="500 "+fs+"px Literata"}
-  g.fillStyle="#ffffff";const nl=envolver(g,nombre,M,M+118,TW,fs*1.08,2);let yy=M+118+(nl-1)*fs*1.08;
-  const tot=ws.reduce((x,n)=>x+D.nodes[n][4],0);g.font="400 21px Inter";g.fillStyle="#9aa4bd";yy+=40;g.fillText(fmt(ws.length)+(ws.length===1?" trabajo":" trabajos")+" · "+fmt(tot)+" citas",M,yy);
-  const dato=opc.dato||(typeof hdText==="function"?hdText(p0,"su",64):"");g.font="400 29px Inter";g.fillStyle="#f3e6c4";yy+=58;if(dato)yy+=(envolver(g,dato,M,yy,TW,39,(nl>1?4:5)+(H>650?1:0))-1)*39;
-  const url=(siteURL?siteURL():location.origin+"/").replace(/^https?:\/\//,"").replace(/\/$/,"")+"/a/"+D.auth[D.P[p0][1][0]][0];
+  const nd=tI>=0?D.nodes[tI]:null,nombre=nd?nd[0]:D.P[p0][0];let fs=nd?46:66;const fmin=nd?30:44,lmax=nd?3:2;g.font="500 "+fs+"px Literata";while(g.measureText(nombre).width>TW*(lmax-0.1)&&fs>fmin){fs-=2;g.font="500 "+fs+"px Literata"}
+  g.fillStyle="#ffffff";const nl=envolver(g,nombre,M,M+(nd?104:118),TW,fs*1.08,lmax);let yy=M+(nd?104:118)+(nl-1)*fs*1.08;
+  const tot=ws.reduce((x,n)=>x+D.nodes[n][4],0);g.font="400 21px Inter";g.fillStyle="#9aa4bd";yy+=40;
+  if(nd){let sub=nd[1]+(nd[2]?" · "+nd[2]:"");while(g.measureText(sub+" · "+fmt(nd[4])+" citas").width>TW&&sub.length>8)sub=sub.slice(0,-2);g.fillText((sub!==nd[1]+(nd[2]?" · "+nd[2]:"")?sub.replace(/\s+$/,"")+"…":sub)+" · "+fmt(nd[4])+" citas",M,yy)}
+  else g.fillText(fmt(ws.length)+(ws.length===1?" trabajo":" trabajos")+" · "+fmt(tot)+" citas",M,yy);
+  const dato=opc.dato||(nd?"":(typeof hdText==="function"?hdText(p0,"su",64):""));g.font="400 29px Inter";g.fillStyle="#f3e6c4";yy+=58;if(dato)yy+=(envolver(g,dato,M,yy,TW,39,(nl>1?4:5)+(H>650?1:0))-1)*39;
+  const url=(siteURL?siteURL():location.origin+"/").replace(/^https?:\/\//,"").replace(/\/$/,"")+(nd?"/t/"+nd[9]:"/a/"+D.auth[D.P[p0][1][0]][0]);
   g.font="500 22px Inter";g.fillStyle="#c8d0e4";g.fillText(url,M,H-M+8);if(opc.fuente){g.font="400 15px Inter";g.fillStyle="#8d97ae";envolver(g,opc.fuente,M,H-M-40,TW,19,2)}
   g.font="400 15px Inter";g.textAlign="right";const lx=W-40;let ly=H-40;
-  [["quién lo cita","#e9dcb8"],["coautores","#7fd8c6"],["sus trabajos","#ffb35c"]].forEach(([tx,col])=>{g.fillStyle="#aab3c8";g.fillText(tx,lx,ly);const w=g.measureText(tx).width;g.fillStyle=col;g.beginPath();g.arc(lx-w-12,ly-5,5,0,7);g.fill();ly-=24});
+  (nd?[["quién lo cita","#e9dcb8"],["otros de sus autores","#7fd8c6"],["este trabajo","#ffb35c"]]:[["quién lo cita","#e9dcb8"],["coautores","#7fd8c6"],["sus trabajos","#ffb35c"]]).forEach(([tx,col])=>{g.fillStyle="#aab3c8";g.fillText(tx,lx,ly);const w=g.measureText(tx).width;g.fillStyle=col;g.beginPath();g.arc(lx-w-12,ly-5,5,0,7);g.fill();ly-=24});
   g.fillStyle="#7d879f";g.fillText("área ∝ citas · escala fija",lx,ly-2);
   return out};
 // resalta un conjunto de trabajos (panel «Lo nuevo de lo que sigues»): atenúa el resto, marca sus haces y encuadra
