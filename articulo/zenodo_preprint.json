@@ -1,0 +1,52 @@
+{
+ "title": "Azarografía: cuánto de las citas de la economía de México se anticipa al publicar",
+ "upload_type": "publication",
+ "publication_type": "preprint",
+ "publication_date": "2026-12-05",
+ "version": "1.1",
+ "language": "spa",
+ "creators": [
+  {
+   "name": "Montiel, Mauricio",
+   "affiliation": "Independent researcher",
+   "orcid": "0009-0007-3344-6243"
+  }
+ ],
+ "license": "cc-by-4.0",
+ "keywords": [
+  "cienciometría",
+  "citas",
+  "azar",
+  "economía",
+  "México",
+  "OpenAlex",
+  "gemelos",
+  "cola pesada",
+  "concentración",
+  "reproducibilidad"
+ ],
+ "access_right": "open",
+ "imprint_publisher": "Zenodo",
+ "description": "<p>Medimos cuánto de las citas de un trabajo se anticipa con lo que se ve al publicarlo. El universo son 21,763 trabajos de economía con al menos un autor con afiliación en México, según OpenAlex. Comparamos cada artículo con sus «gemelos»: trabajos iguales en revista, año, número de autores y referencias.</p><p>Entre gemelos, el percentil 90 de citas es 9.8 veces el percentil 10 (mediana; IC 95&nbsp;% [9.6, 10.3]; n = 10,635). Lo visible explica un R&sup2; de 0.35 [0.34, 0.37] de log(1 + citas). El 1&nbsp;% más citado concentra 27.2&nbsp;% de las citas [25.0, 29.4] (n = 21,763). La parte no explicada mezcla azar con factores que no se observan; no los separamos. El código, los datos derivados y el preregistro son abiertos.</p>",
+ "notes": "Preprint, 3 páginas. Sin revisión por pares. Análisis descriptivo, no causal. Fuente de datos: OpenAlex (CC0), descargado el 5 de diciembre de 2026.",
+ "related_identifiers": [
+  {
+   "identifier": "10.5281/zenodo.24880516",
+   "relation": "isSupplementedBy",
+   "resource_type": "software",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "https://azarografia.com/economia/",
+   "relation": "isSupplementedBy",
+   "resource_type": "other",
+   "scheme": "url"
+  },
+  {
+   "identifier": "https://github.com/incierto91/azarografia",
+   "relation": "isSupplementedBy",
+   "resource_type": "software",
+   "scheme": "url"
+  }
+ ]
+}
