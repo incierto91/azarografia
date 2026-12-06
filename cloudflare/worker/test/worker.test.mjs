@@ -3,7 +3,7 @@ import {DatabaseSync} from "node:sqlite";import fs from "node:fs";import path fr
 import worker from "../src/index.js";
 const here=path.dirname(fileURLToPath(import.meta.url));
 const db=new DatabaseSync(":memory:");db.exec(fs.readFileSync(path.join(here,"../schema.sql"),"utf8"));
-const DB={prepare(sql){let a=[];const s={bind(...x){a=x;return s},async first(){return db.prepare(sql).get(...a)??null},async run(){db.prepare(sql).run(...a);return{}},async all(){return{results:db.prepare(sql).all(...a)}}};return s}};
+const DB={prepare(sql){let a=[];const s={bind(...x){a=x;return s},async first(){return db.prepare(sql).get(...a)??null},async run(){const r=db.prepare(sql).run(...a);return{meta:{changes:Number(r.changes)}}},async all(){return{results:db.prepare(sql).all(...a)}}};return s}};
 const env={DB,MOCK:"1",SITE_ORIGIN:"http://localhost:8787",REDIRECT_URI:"http://localhost:8787/api/callback",AVISO_VERSION:"t",ORCID_BASE:"https://sandbox.orcid.org"};
 const B="http://localhost:8787";let ok=0;const t=async(n,f)=>{await f();ok++;console.log("✓",n)};
 const call=(p,o={})=>worker.fetch(new Request(B+p,o),env);
@@ -49,10 +49,48 @@ await t("buzón: valida tipo, longitud, correo, aviso y Turnstile",async()=>{ass
 await t("buzón: guarda escapado y pasa al archivo local",async()=>{const r=await post("/api/buzon",{tipo:"queja",texto:'<script>alert("x")</script> & más',consentimiento:true,turnstile:"ok"});assert.equal(r.status,200);const row=db.prepare("SELECT * FROM buzon").get();assert.equal(row.texto,"&lt;script&gt;alert(&quot;x&quot;)&lt;/script&gt; &amp; más");assert.equal(out.at(-1)[0],"buzon")});
 await t("buzón: límite de 5 por IP al día",async()=>{for(let i=0;i<4;i++)await post("/api/buzon",{tipo:"idea",texto:"idea "+i,consentimiento:true,turnstile:"ok"});assert.equal((await post("/api/buzon",{tipo:"idea",texto:"otra",consentimiento:true,turnstile:"ok"})).status,429)});
 await t("visita: ?ref=x, t.co→x, directo, interno, bots y rutas sin id; sin IP ni cookies",async()=>{
-  const v=(b,ua)=>call("/api/visita",{method:"POST",headers:ua?{"user-agent":ua}:{},body:JSON.stringify(b)});
+  const UA0="Mozilla/5.0 (Macintosh) Safari/605.1.15";const v=(b,ua)=>call("/api/visita",{method:"POST",headers:{"user-agent":ua||UA0},body:JSON.stringify(b)});
   await v({ref:"X",host:"",ruta:"/"});await v({ref:"",host:"t.co",ruta:"/a/A123"});await v({ref:"",host:"www.x.com",ruta:"/t/W9"});await v({ref:"",host:"",ruta:"/metodos/"});await v({ref:"",host:"localhost",ruta:"/pulso/"});await v({ref:"",host:"",ruta:"/"},"Googlebot");
   const r=db.prepare("SELECT origen,ruta,n FROM visitas ORDER BY origen,ruta").all();const o=Object.fromEntries(r.map(x=>[x.origen+"/"+x.ruta,x.n]));
   assert.equal(o["x/inicio"],1);assert.equal(o["x/persona"],1);assert.equal(o["x/trabajo"],1);assert.equal(o["directo/metodos"],1);assert.equal(o["interno/pulso"],1);assert.equal(Object.keys(o).length,5,JSON.stringify(o));
   assert.deepEqual(Object.keys(db.prepare("SELECT * FROM visitas").get()),["dia","origen","ruta","n"]);
   const a=await call("/api/admin/visitas");assert.equal(a.status,401)});
-console.log(ok+" pruebas OK (con suscripciones y buzón)");
+
+// ---------- estadísticas agregadas (v1.3.2) ----------
+await t("estadísticas: bots, visitas propias (cookie e IP) y visitantes distintos por día; sin IP guardada",async()=>{
+  db.exec("DELETE FROM est_conteo;DELETE FROM est_visitantes;DELETE FROM visitas");
+  const E={...env,SAL:"s",STATS_TOKEN:"stk",NC_SECRET:"secreto-nc",OWN_SALT:"os"};
+  const mine="203.0.113.9";const {webcrypto}=await import("node:crypto");
+  const hb=await webcrypto.subtle.digest("SHA-256",new TextEncoder().encode("os|"+mine));E.OWN_IPS_H=[...new Uint8Array(hb)].map(x=>x.toString(16).padStart(2,"0")).join("");
+  const UA="Mozilla/5.0 (iPhone) Mobile Safari";
+  const V=(b,h={},e=E)=>worker.fetch(new Request(B+"/api/visita",{method:"POST",headers:{"user-agent":UA,...h},body:JSON.stringify(b)}),e);
+  await V({ref:"",host:"t.co",ruta:"/a/A1"},{"cf-connecting-ip":"198.51.100.1"});
+  await V({ref:"",host:"",ruta:"/a/A1"},{"cf-connecting-ip":"198.51.100.1"});            // mismo visitante: vista, no visitante nuevo
+  await V({ref:"",host:"google.com",ruta:"/"},{"cf-connecting-ip":"198.51.100.2","cf-ipcountry":"US"});
+  await V({ref:"",host:"",ruta:"/"},{"cf-connecting-ip":mine});                          // IP del equipo
+  await V({ref:"",host:"",ruta:"/"},{"cf-connecting-ip":"198.51.100.3",cookie:"nc=1"});  // cookie de no contar
+  await V({ref:"",host:"",ruta:"/"},{"cf-connecting-ip":"198.51.100.4","user-agent":"Googlebot/2.1"});
+  await V({ref:"",host:"",ruta:"/"},{"cf-connecting-ip":"198.51.100.5","user-agent":"python-requests/2.31"});
+  const rc=async(d)=>Object.fromEntries(db.prepare("SELECT dim,clave,n FROM est_conteo WHERE dim=?").all(d).map(x=>[x.clave,x.n]));
+  assert.deepEqual(await rc("excl"),{propia:2,bot:2});assert.deepEqual(await rc("vistas"),{"":3});assert.deepEqual(await rc("visitantes"),{"":2});
+  assert.deepEqual(await rc("origen"),{x:1,directo:1,google:1});assert.deepEqual(await rc("pagina"),{"/a/A1":2,"/":1});assert.equal((await rc("pais"))["US"],1);
+  assert.equal(db.prepare("SELECT count(*) n FROM est_visitantes").get().n,2);
+  assert.ok(!JSON.stringify(db.prepare("SELECT * FROM est_visitantes").all()).includes("198.51"));assert.deepEqual(Object.keys(db.prepare("SELECT * FROM est_visitantes").get()),["dia","h"]);
+  assert.equal(db.prepare("SELECT sum(n) n FROM visitas").get().n,3);
+  assert.equal((await worker.fetch(new Request(B+"/api/admin/estadisticas"),E)).status,401);
+  assert.equal((await worker.fetch(new Request(B+"/api/admin/estadisticas",{headers:{authorization:"Bearer mal"}}),E)).status,401);
+  assert.equal((await worker.fetch(new Request(B+"/api/admin/estadisticas"),{...E,STATS_TOKEN:undefined})).status,401);
+  const j=await (await worker.fetch(new Request(B+"/api/admin/estadisticas?dias=7",{headers:{authorization:"Bearer stk"}}),E)).json();
+  assert.equal(j.dias.length,7);assert.equal(j.hoy_detalle.top_paginas[0].clave,"/a/A1");assert.equal(j.periodo.visitantes_dia,2);assert.equal(j.periodo.vistas,3);assert.deepEqual(j.dias.at(-1).excluidas,{bot:2,propia:2});
+  assert.ok(!JSON.stringify(j).includes("198.51")&&!JSON.stringify(j).includes(mine));
+  // ruta secreta de no contar
+  assert.equal((await worker.fetch(new Request(B+"/api/nc/otro"),E)).status,404);assert.equal((await worker.fetch(new Request(B+"/api/nc/secreto-nc"),{...E,NC_SECRET:undefined})).status,404);
+  const r=await worker.fetch(new Request(B+"/api/nc/secreto-nc"),E);assert.equal(r.status,200);assert.match(r.headers.get("set-cookie"),/^nc=1;.*Secure.*HttpOnly/)});
+await t("estadísticas: en producción, sin idioma, centro de datos o Tor cuentan como bot",async()=>{
+  db.exec("DELETE FROM est_conteo;DELETE FROM est_visitantes");const E={...env,MOCK:"0",SAL:"s"};
+  const V=(h,cf)=>{const q=new Request(B+"/api/visita",{method:"POST",headers:{"user-agent":"Mozilla/5.0 Chrome/120","accept-language":"es-MX",...h},body:JSON.stringify({ref:"",host:"",ruta:"/"})});if(cf)Object.defineProperty(q,"cf",{value:cf});return worker.fetch(q,E)};
+  await V({"accept-language":""});await V({},{asOrganization:"Amazon.com, Inc."});await V({"cf-ipcountry":"T1"});await V({},{verifiedBotCategory:"Search Engine Crawler"});await V({"sec-fetch-site":"cross-site"});
+  await V({"cf-connecting-ip":"198.51.100.7"},{country:"MX",city:"Mérida",asOrganization:"Telmex"});
+  const e=Object.fromEntries(db.prepare("SELECT clave,n FROM est_conteo WHERE dim='excl'").all().map(x=>[x.clave,x.n]));assert.deepEqual(e,{bot:5});
+  assert.equal(db.prepare("SELECT clave FROM est_conteo WHERE dim='ciudad'").get().clave,"Mérida, MX")});
+console.log(ok+" pruebas OK (con suscripciones, buzón y estadísticas)");

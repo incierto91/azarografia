@@ -61,3 +61,8 @@ CREATE TABLE IF NOT EXISTS correos_salida(id INTEGER PRIMARY KEY AUTOINCREMENT, 
 
 -- Visitas por origen: solo totales diarios (sin IP, sin cookies, sin identificadores). ruta = tipo de página, nunca el id.
 CREATE TABLE IF NOT EXISTS visitas(dia TEXT NOT NULL, origen TEXT NOT NULL, ruta TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(dia,origen,ruta));
+
+-- Estadísticas agregadas (v1.3.2): solo conteos. dim: vistas, visitantes, origen, pagina, pais, ciudad, excl (bot|propia).
+CREATE TABLE IF NOT EXISTS est_conteo(dia TEXT NOT NULL, dim TEXT NOT NULL, clave TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(dia,dim,clave));
+-- Códigos de visitante del día en curso (hash de sal+día+IP+agente; se borran al cambiar el día). Nunca la IP.
+CREATE TABLE IF NOT EXISTS est_visitantes(dia TEXT NOT NULL, h TEXT NOT NULL, PRIMARY KEY(dia,h));
