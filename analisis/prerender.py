@@ -16,7 +16,7 @@ MD="""()=>{const c=document.getElementById('cuerpo');const out=[];const t=e=>e.i
 async def main():
     async with async_playwright() as p:
         b=await p.chromium.launch(executable_path="/usr/bin/google-chrome");pg=await (await b.new_context(viewport={"width":1280,"height":900})).new_page()
-        await pg.goto(URL+"metodos/",wait_until="load");await pg.wait_for_function("document.querySelectorAll('#cuerpo h2').length>5",timeout=60000);await pg.wait_for_timeout(1500)
+        await pg.goto(URL+"metodos/",wait_until="load");await pg.wait_for_function("document.querySelectorAll('#cuerpo h2').length>5",timeout=60000);await pg.wait_for_function("window.LISTO===true",timeout=90000);await pg.wait_for_timeout(1500)
         cuerpo=await pg.evaluate("document.getElementById('cuerpo').innerHTML");md=await pg.evaluate(MD);await b.close()
     cuerpo=re.sub(r'<canvas[^>]*></canvas>','',cuerpo)  # las figuras las dibuja JS
     f=os.path.join(OUT,"metodos","index.html");s=open(f).read()

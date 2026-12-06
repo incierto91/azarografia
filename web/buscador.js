@@ -49,7 +49,7 @@ function build(D){
   // obras por persona y por DOI/ID
   const pw=P.map(()=>[]);N.forEach((nd,n)=>{const s=new Set();for(const a of nd[6])s.add(D.pa[a]);for(const p of s)pw[p].push(n)});
   const byDoi=new Map(),byW=new Map();N.forEach((nd,n)=>{if(nd[8])byDoi.set(nd[8].toLowerCase(),n);byW.set(nd[9],n)});
-  // índice de títulos (tokens >=4 letras)
+  // índice de títulos (tokens >=4 letras); con la carga en dos tiempos (v1.4.2) se completa con titulos(I) cuando llegan títulos y DOI
   const tvocab=new Map();
   N.forEach((nd,n)=>{for(const t of new Set(toks(nd[0])))if(t.length>=4){let a=tvocab.get(t);if(!a)tvocab.set(t,a=[]);a.push(n)}});
   const instIdx=inst.map((r,i)=>({i,t:instTok[i],n:0}));N.forEach(nd=>{for(const i of nd[5])instIdx[i].n++});
@@ -128,6 +128,8 @@ function suggest(I,query){ // sugerencias para "no apareces"
   for(const t of q){if(t.length<3)continue;for(const v of I.vlist){if(v[0]!==t[0])continue;if(lev(t,v,2)<=2)for(const p of I.vocab.get(v))out.set(p,(out.get(p)||0)+1)}}
   return [...out].sort((a,b)=>b[1]-a[1]||I.P[b[0]][7]-I.P[a[0]][7]).slice(0,5).map(x=>x[0]);
 }
-const api={nrm,toks,lev,build,search,suggest,topWork};
+function titulos(I){const N=I.D.nodes;I.byDoi.clear();I.tvocab.clear();
+  N.forEach((nd,n)=>{if(nd[8])I.byDoi.set(nd[8].toLowerCase(),n);for(const t of new Set(toks(nd[0])))if(t.length>=4){let a=I.tvocab.get(t);if(!a)I.tvocab.set(t,a=[]);a.push(n)}})}
+const api={nrm,toks,lev,build,search,suggest,topWork,titulos};
 if(typeof module!=="undefined")module.exports=api;else root.Buscador=api;
 })(typeof window!=="undefined"?window:globalThis);

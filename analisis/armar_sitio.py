@@ -81,6 +81,15 @@ for f in glob.glob(os.path.join(OUT,"*.js"))+glob.glob(os.path.join(OUT,"*.html"
     if s2!=s: open(f,"w").write(s2)
 os.makedirs(os.path.join(OUT,"datos"),exist_ok=True)
 json.dump(D,open(os.path.join(OUT,"datos","sitio.json"),"w"),ensure_ascii=False,separators=(",",":"))
+# v1.4.2: carga en dos tiempos para el celular. nucleo.json (lo que hace falta para buscar y mover el mapa) y lazy.json (el resto, en segundo plano).
+# sitio.json completo sigue publicado (descarga, pruebas, scripts). Mismos números: solo se parten los datos.
+LAZY_K=["m","kn","colab","g","hd","pj","pjg","pjG","pjl"]   # solo perfil/ficha/métodos
+_nuc={k:v for k,v in D.items() if k not in LAZY_K and k!="nodes"}
+_nuc["nodes"]=[[("" if c in (0,2,8) else x) for c,x in enumerate(nd)] for nd in D["nodes"]]   # sin título, revista ni DOI
+_lz={k:D[k] for k in LAZY_K if k in D};_lz["nt"]=[[nd[0] for nd in D["nodes"]],[nd[2] for nd in D["nodes"]],[nd[8] for nd in D["nodes"]]]
+_lz["claves"]=LAZY_K
+json.dump(_nuc,open(os.path.join(OUT,"datos","nucleo.json"),"w"),ensure_ascii=False,separators=(",",":"))
+json.dump(_lz,open(os.path.join(OUT,"datos","lazy.json"),"w"),ensure_ascii=False,separators=(",",":"))
 if os.path.exists(os.path.join(DAT,"red3d.bin")): shutil.copy2(os.path.join(DAT,"red3d.bin"),os.path.join(OUT,"datos","red3d.bin"))  # red 3D (layout_3d.py)
 if os.path.exists(os.path.join(DAT,"haces3d.bin")): shutil.copy2(os.path.join(DAT,"haces3d.bin"),os.path.join(OUT,"datos","haces3d.bin"))  # todas las citas agrupadas (haces_3d.py)
 # resultados estadísticos

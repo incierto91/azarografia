@@ -29,6 +29,17 @@ files=[p for p in glob.glob(os.path.join(S,"**"),recursive=True) if os.path.isfi
 ok(len(files)<20000,f"{len(files)} archivos: supera el límite de 20 000 de Cloudflare Pages")
 big=[(os.path.relpath(p,S),os.path.getsize(p)) for p in files if os.path.getsize(p)>25*2**20];ok(not big,f"archivos de más de 25 MiB: {big}")
 R["sitio_json_MB"]=round(os.path.getsize(sj)/2**20,1);ok(R["sitio_json_MB"]<20,"sitio.json mayor a 20 MB",crit=False)
+# v1.4.2: núcleo + lazy deben reconstruir sitio.json sin perder ni cambiar nada (mismos números)
+_nj=os.path.join(S,"datos","nucleo.json");_lj=os.path.join(S,"datos","lazy.json")
+ok(os.path.exists(_nj) and os.path.exists(_lj),"faltan nucleo.json o lazy.json")
+if os.path.exists(_nj) and os.path.exists(_lj):
+    _n=json.load(open(_nj));_l=json.load(open(_lj));R["nucleo_MB"]=round(os.path.getsize(_nj)/2**20,1);R["lazy_MB"]=round(os.path.getsize(_lj)/2**20,1)
+    ok(R["nucleo_MB"]<=8,"nucleo.json mayor a 8 MB (la portada debe cargar ligera en celular)")
+    for _k in _l.get("claves",[]): _n[_k]=_l[_k]
+    for _i,_nd in enumerate(_n["nodes"]): _nd[0]=_l["nt"][0][_i];_nd[2]=_l["nt"][1][_i];_nd[8]=_l["nt"][2][_i]
+    _bad=[k for k in D if k!="meta" and _n.get(k)!=D[k]]+[k for k in _n if k not in D]
+    ok(not _bad,f"nucleo.json + lazy.json no reconstruyen sitio.json: {_bad}")
+    ok(_n.get("meta")==D.get("meta"),"el meta de nucleo.json difiere del de sitio.json")
 # metaetiquetas e imágenes para compartir
 stubs=glob.glob(os.path.join(S,"a","*","index.html"));R["perfiles_con_pagina"]=len(stubs);malos=[]
 NEED=["og:title","og:description","og:image","og:image:width","og:image:height","og:url","twitter:card","twitter:image","twitter:title","twitter:description"]

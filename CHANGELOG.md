@@ -12,6 +12,15 @@ El artículo tiene su propia versión (la de su registro en Zenodo, hoy v1.1); e
 
 ## [Sin publicar]
 
+## [1.4.2] - 2026-12-06
+
+Parche para que el sitio abra rápido en el celular y para que nadie vea dos rangos distintos del mismo trabajo. No cambia ninguna cifra ni ningún veredicto.
+
+### Cambiado
+- Carga más ligera: la portada baja primero un núcleo de unos 2 MB comprimidos (antes 4.4 MB de una vez) con las cifras de inicio y el buscador por nombre; el resto (mapa, perfiles, títulos y DOI) llega en segundo plano. Si alguien abre un perfil antes de que termine, ve «Cargando tu perfil…» y se completa solo.
+- «Frente a sus gemelos» y «Tus gemelos con nombre» ahora traen una línea que explica la diferencia (el segundo excluye a los gemelos de tu grupo de coautoría y tiene el rango recalibrado). La imagen para compartir no muestra los dos rangos de la misma obra.
+- El validador comprueba que núcleo y resto reconstruyen exactamente `sitio.json`.
+
 ## [1.4.1] - 2026-12-06
 
 Parche para que cada investigadora e investigador se encuentre y vea algo propio. No cambia ninguna cifra ni ningún veredicto.

@@ -42,11 +42,13 @@ paso "1. Paquete de Pages (local): sitio en $RUTA, Functions con el mismo prefij
 rm -rf "$PAQ"; mkdir -p "$PAQ/raiz${RUTA%/}" "$PAQ/functions${RUTA%/}"
 cp -al sitio/. "$PAQ/raiz${RUTA%/}/" 2>/dev/null || cp -a sitio/. "$PAQ/raiz${RUTA%/}/"
 SJ="$PAQ/raiz${RUTA%/}/datos/sitio.json"; rm -f "$SJ"; cp sitio/datos/sitio.json "$SJ"   # copia real: se le pone la API y Turnstile
-python3 - "$SJ" "$DOM/api" "${AZAR_TURNSTILE_SITEKEY:-}" <<'PY'
+NJ="$PAQ/raiz${RUTA%/}/datos/nucleo.json"; rm -f "$NJ"; cp sitio/datos/nucleo.json "$NJ"   # v1.4.2: el sitio arranca con el núcleo; también lleva la API y Turnstile
+for J in "$SJ" "$NJ"; do python3 - "$J" "$DOM/api" "${AZAR_TURNSTILE_SITEKEY:-}" <<'PY'
 import json,sys;p,api,tk=sys.argv[1:];D=json.load(open(p));D["meta"]["api"]=api
 if tk: D["meta"]["turnstile"]=tk
 json.dump(D,open(p,"w"),ensure_ascii=False,separators=(",",":"))
 PY
+done
 cp -a cloudflare/functions/. "$PAQ/functions${RUTA%/}/"
 if [[ "$RUTA" != "/" ]]; then mv "$PAQ/functions${RUTA%/}/_lib" "$PAQ/functions/_lib"; sed -i 's#"\.\./_lib/#"../../_lib/#' "$PAQ"/functions${RUTA%/}/*/*.js; fi
 { sed "s#^/#${RUTA%/}/#" cloudflare/_headers; printf '/sw.js\n  Service-Worker-Allowed: /\n/manifest.webmanifest\n  Content-Type: application/manifest+json\n  Cache-Control: public, max-age=3600\n'; } > "$PAQ/raiz/_headers"
@@ -62,11 +64,12 @@ N=$(find "$PAQ/raiz" -type f | wc -l); echo "archivos en Pages: $N (límite 20 0
 
 paso "2. Turnstile (azarografia.com y www)"
 if [[ $REAL == 1 ]]; then eval "$(python3 despliegue/cf_turnstile.py)"; echo "sitekey: ${AZAR_TURNSTILE_SITEKEY}"; else echo "[simulación] cf_turnstile.py crea el widget y exporta sitekey y secreto (sin mostrarlos)"; fi
-python3 - "$SJ" "${AZAR_TURNSTILE_SITEKEY:-}" <<'PY'   # la clave pública del widget se escribe tras crearlo
+for J in "$SJ" "$NJ"; do python3 - "$J" "${AZAR_TURNSTILE_SITEKEY:-}" <<'PY'   # la clave pública del widget se escribe tras crearlo
 import json,sys;p,tk=sys.argv[1:];D=json.load(open(p))
 if tk: D["meta"]["turnstile"]=tk
 json.dump(D,open(p,"w"),ensure_ascii=False,separators=(",",":"))
 PY
+done
 : "${SAL:=$(head -c 24 /dev/urandom | od -An -tx1 | tr -d ' \n')}"; : "${ADMIN_TOKEN:=$(head -c 24 /dev/urandom | od -An -tx1 | tr -d ' \n')}"
 
 paso "3. D1: base y esquema (CREATE TABLE IF NOT EXISTS: se puede repetir sin borrar nada)"

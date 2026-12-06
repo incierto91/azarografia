@@ -302,7 +302,7 @@ function filtrar(){if(foco||sel||tour){if(tour)cerrarRecorrido();salirFoco(true)
   const on=filtroOn();$("r3ay").textContent=FIL.y;$("r3lim").hidden=!on;$("r3tem").classList.toggle("on",on);
   document.querySelectorAll("#r3temas .r3t").forEach(x=>x.setAttribute("aria-pressed",String(+x.dataset.k===FIL.t)))}
 function limpiarRastro(){if(pathLine)pathLine.visible=false;if(citeLines)citeLines.visible=false;if(R3.cola)R3.cola.visible=false;if(pulse)pulse.visible=false}
-function enfocar(i,o={}){if(!R3.listo||i==null||i<0)return;if(!R3.activo)R3.tresD();limpiarRastro();
+function enfocar(i,o={}){if(!window.LISTO){addEventListener("azar-listo",()=>enfocar(i,o),{once:true});return}if(!R3.listo||i==null||i<0)return;if(!R3.activo)R3.tresD();limpiarRastro();
   hist=null;if(pulse)pulse.visible=false;if(R3.cola)R3.cola.visible=false;if(citeLines)citeLines.visible=false;$("r3tl").hidden=true;
   const ps=autoresDe(i),co=new Set();for(const p of ps)for(const n of PW[p])if(n!==i)co.add(n);
   foco={i,ps,co,ci:citantes(i),gem:o.gem!=null?o.gem:-1,nota:o.nota||"",kco:0,kci:0};sel=null;colorFoco();marcarHaces(new Set(foco.gem>=0?[i,foco.gem]:[i]));
@@ -318,7 +318,7 @@ function botonesHTML(tipo){return '<div class="r3gan">'+
   '<button class="dchip" data-g="ci">'+(tipo==="p"?"QUIÉN ME CITA":"QUIÉN LO CITA")+'</button>'+
   '<button class="dchip" data-g="ge">UN GEMELO CON OTRO DESTINO</button>'+
   '<button class="dchip" data-g="az">SORPRÉNDEME</button></div>'}
-function fichaTrabajo(i){const el=$("r3fi");if(!el)return;if(window.VIVO&&VIVO.cargarObra){VIVO.cargarVN();VIVO.cargarObra(D.nodes[i][9])}const nd=D.nodes[i],g=D.g,ps=foco.ps;
+function fichaTrabajo(i){if(!window.LISTO){addEventListener("azar-listo",()=>fichaTrabajo(i),{once:true});return}const el=$("r3fi");if(!el)return;if(window.VIVO&&VIVO.cargarObra){VIVO.cargarVN();VIVO.cargarObra(D.nodes[i][9])}const nd=D.nodes[i],g=D.g,ps=foco.ps;
   const au=ps.slice(0,6).map(p=>'<a href="#" data-p="'+p+'">'+esc(D.P[p][0])+'</a>').join(", ")+(ps.length>6?" y otros":"");
   const gl=g&&g.l[i]>=0?'<p class="r3gm">Sus '+fmt(g.n[i])+' gemelos ('+NIVEL[g.l[i]]+') van de '+fmt(Math.round(g.p10[i]))+' a '+fmt(Math.round(g.p90[i]))+' citas entre el percentil 10 y el 90.</p>':"";
   let nota=foco.nota;if(foco.gem>=0){const j=foco.gem,c1=D.nodes[i][4],c2=D.nodes[j][4];
@@ -328,7 +328,7 @@ function fichaTrabajo(i){const el=$("r3fi");if(!el)return;if(window.VIVO&&VIVO.c
     (nota?'<p class="r3nota">'+nota+'</p>':'')+(window.VIVO&&VIVO.secundarios("t",i)?'<p class="vva">'+VIVO.secundarios("t",i)+'</p>':'')+botonesHTML("t")+
     '<p class="r3cl"><span class="r3cle"><i style="background:#ffb35c"></i>este trabajo</span> <span class="r3cle"><i style="background:#7fd8c6"></i>otros de sus autores</span> <span class="r3cle"><i style="background:#e9dcb8"></i>quién lo cita (en el mapa)</span> '+(foco.gem>=0?' <span class="r3cle"><i style="background:#5fe3ff"></i>su gemelo</span> ':'')+'</p>';
   el.hidden=false;ganchos(el,"t")}
-function fichaPersona(s){const el=$("r3fi");if(!el)return;const ps=s.ps,ws=[...s.works],t=masCitado(ws,-1),tot=ws.reduce((x,n)=>x+D.nodes[n][4],0);
+function fichaPersona(s){if(!window.LISTO){addEventListener("azar-listo",()=>fichaPersona(s),{once:true});return}const el=$("r3fi");if(!el)return;const ps=s.ps,ws=[...s.works],t=masCitado(ws,-1),tot=ws.reduce((x,n)=>x+D.nodes[n][4],0);
   el.innerHTML='<button class="r3x" aria-label="Cerrar ficha">×</button><div class="r3cle">PERFIL</div><b>'+ps.map(p=>esc(D.P[p][0])).join(" · ")+'</b>'+
     '<small>'+fmt(ws.length)+(ws.length===1?' trabajo':' trabajos')+' en el mapa · '+fmt(tot)+((tot)===1?' cita':' citas')+'</small>'+(window.VIVO?VIVO.cabecera("p",ps)+'<p class="r3sh">'+VIVO.boton("p",ps)+'</p>':'')+(t>=0?'<p class="r3n">Tu trabajo más citado: «'+esc(corto(D.nodes[t][0],70))+'», '+fmt(D.nodes[t][4])+((D.nodes[t][4])===1?' cita':' citas')+'.</p>':'')+(window.VIVO?'<p class="vva">'+VIVO.secundarios("p",ps)+'</p>':'')+
     botonesHTML("p")+'<p class="r3cl"><span class="r3cle"><i style="background:#ffb35c"></i>tus trabajos</span> <span class="r3cle"><i style="background:#7fd8c6"></i>de tus coautores</span> <span class="r3cle"><i style="background:#e9dcb8"></i>quién te cita o citas</span> </p>';
@@ -369,7 +369,7 @@ function paradas(){const RG=D.rigor||{},gm=RG.gemelos||{},cm=RG.concentracion_mx
     n:(I&&I.se_cumple?"n = "+fmt(I.principal.n_personas)+" personas con 10 o más trabajos (KS p = "+I.principal.KS_uniforme.p.toFixed(2)+"); ":"")+"apego: nulo barajado",f:"OpenAlex; analisis/impacto_aleatorio.py y analisis/robustez.py",
     ir:()=>{salirFoco();volarA(vistaInicial(),null,()=>{autoRot=!RM;idleUntil=0})},fin:true});
   return L}
-function recorrido(k){limpiarRastro();if(!tour)tour={L:paradas(),k:0};tour.k=Math.max(0,Math.min(tour.L.length-1,k));const s=tour.L[tour.k],el=$("r3tour");
+function recorrido(k){if(!window.LISTO){addEventListener("azar-listo",()=>recorrido(k),{once:true});return}limpiarRastro();if(!tour)tour={L:paradas(),k:0};tour.k=Math.max(0,Math.min(tour.L.length-1,k));const s=tour.L[tour.k],el=$("r3tour");
   if($("r3fi"))$("r3fi").hidden=true;hist=null;if(pulse)pulse.visible=false;if(R3.cola)R3.cola.visible=false;$("r3tl").hidden=true;autoRot=false;
   el.innerHTML='<div class="r3cle">RECORRIDO · '+(tour.k+1)+' DE '+tour.L.length+'</div><b>'+s.t+'</b><p>'+s.x+'</p><p class="r3src">'+s.n+' · Fuente: '+s.f+'</p>'+
     '<div class="r3gan"><button class="dchip" id="r3ta"'+(tour.k?'':' disabled')+'>← ANTERIOR</button>'+(s.fin?'<button class="dchip" id="r3tb">BÚSCATE</button>':'<button class="dchip" id="r3ts">SIGUIENTE →</button>')+'<button class="dchip" id="r3tx">SALIR</button></div>';

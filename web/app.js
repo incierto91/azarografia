@@ -19,7 +19,18 @@ function normal(r){let u=0,v=0;while(!u)u=r();v=r();return Math.sqrt(-2*Math.log
 function poisson(l,r){if(l<=0)return 0;if(l>30){return Math.max(0,Math.round(l+Math.sqrt(l)*normal(r)))}let L=Math.exp(-l),k=0,p=1;do{k++;p*=r()}while(p>L);return k-1}
 function gamma(a,r){if(a<1){return gamma(a+1,r)*Math.pow(r(),1/a)}const d=a-1/3,c=1/Math.sqrt(9*d);for(;;){let x,v;do{x=normal(r);v=1+c*x}while(v<=0);v=v*v*v;const u=r();if(u<1-0.0331*x*x*x*x)return d*v;if(Math.log(u)<0.5*x*x+d*(1-v+Math.log(v)))return d*v}}
 // ---------- carga ----------
-fetch(RAIZ+"datos/sitio.json").then(r=>r.json()).then(init).catch(e=>{const l=$("load")||$("cuerpo");if(l)l.textContent="No se pudo cargar. Recarga la página."});
+// v1.4.2: dos tiempos. nucleo.json (buscar, mapa, portada) y, cuando llega, lazy.json (perfil, fichas, métodos, títulos) en segundo plano.
+let LISTO=false,LZ=null,PEND=[];
+const cuandoListo=f=>{if(LISTO)f();else PEND.push(f)};
+function completar(){if(LISTO||!LZ)return;LZ.then(z=>{const T=z.nt||[];
+    for(let i=0;i<D.nodes.length;i++){const nd=D.nodes[i];nd[0]=T[0][i];nd[2]=T[1][i];nd[8]=T[2][i]}
+    for(const k of (z.claves||[]))D[k]=z[k];
+    Buscador.titulos(BUS);LISTO=true;window.LISTO=true;
+    const g=$("gdisp");if(g)g.outerHTML=gemelosDispersos();const pm=$("pjm");if(pm)pm.outerHTML=pjMetodo();
+    const q=$("q");if(q&&q.value.trim())showRes(q.value);
+    const f=PEND;PEND=[];f.forEach(x=>{try{x()}catch(e){console.error(e)}});dispatchEvent(new Event("azar-listo"))
+  }).catch(()=>{const l=$("yo");if(l&&!l.hidden)l.innerHTML="<p>No se pudo cargar el resto de los datos. Recarga la página.</p>"})}
+fetch(RAIZ+"datos/nucleo.json").then(r=>r.json()).then(d=>{LZ=fetch(RAIZ+"datos/lazy.json").then(r=>r.json());init(d);completar()}).catch(e=>{console.error(e);const l=$("load")||$("cuerpo");if(l)l.textContent="No se pudo cargar. Recarga la página."});
 let realCum,FY,born,BETA,GAGE,AY;
 function init(d){
   D=d;N=D.nodes.length;Y0=D.Y0;T=2026-Y0+1;
@@ -51,7 +62,7 @@ function simular(mode,seed){
     for(let i=0;i<N;i++){if(w[i]>0&&W>0)k[i]+=poisson(F*w[i]/W,r);cum[i*T+y]=k[i]}}
   return cum;
 }
-function cumOf(mode){if(!S.cache[mode])S.cache[mode]=simular(mode,S.seed);return S.cache[mode]}
+function cumOf(mode){if(mode!=="real"&&!LISTO)return S.cache.real;if(!S.cache[mode])S.cache[mode]=simular(mode,S.seed);return S.cache[mode]}
 // ---------- WebGL ----------
 let gl,prog,lprog,buf={},cv,ov,octx,dpr=1,Wd=0,Ht=0;
 const cam={sc:1,tx:0,ty:0,tsc:1,ttx:0,tty:0,anim:0};
@@ -278,6 +289,7 @@ function route(){
 }
 // ---------- selección de autor ----------
 function select(ps){
+  if(!LISTO){const y=$("yo");y.hidden=false;y.innerHTML='<p class="small" role="status">Cargando tu perfil…</p>';cuandoListo(()=>route());return}
   const works=new Set();for(const p of ps)for(const n of PW[p])works.add(n);
   const mine=new Set();for(const p of ps)for(const a of D.P[p][1])mine.add(a);
   const coP=new Map();for(const n of works)for(const a of D.nodes[n][6]){const p=D.pa[a];if(!ps.includes(p))coP.set(p,(coP.get(p)||0)+1)}
@@ -423,8 +435,8 @@ function renderYo(){
   if(early>0)INS.push({k:"Arranque",t:"Tu trabajo más citado recibió "+fmt(early)+(early===1?" cita":" citas")+" en sus tres primeros años, más que el "+Math.floor(100*ep)+"% de los "+fmt(coh.length)+" de "+D.nodes[top][1]+"."+(per?" Quien arranca arriba suele seguir arriba: "+pc(vt.P)+" "+cip(vt.IC95||[0,0],0)+" del 10% superior a los tres años sigue ahí.":""),n:"Citas de los años 0–2 contra los trabajos mexicanos del mismo año"+(per?"; persistencia: n = "+fmt(vt.n_top10_temprano||0)+", IC 95% de Wilson":"")+". OpenAlex."});
   else{const z=coh.filter(v=>v===0).length;INS.push({k:"Arranque",t:"Tu trabajo más citado no recibió citas en sus tres primeros años, como el "+Math.round(100*z/coh.length)+"% de los "+fmt(coh.length)+" trabajos mexicanos de "+D.nodes[top][1]+".",n:"Conteo descriptivo: citas de los años 0–2 de los trabajos mexicanos del mismo año (n = "+fmt(coh.length)+"). OpenAlex."})}
   if(works.length>1)INS.push({k:"Cuándo llegó",t:"Tu trabajo más citado salió en "+D.nodes[top][1]+": el "+posTop+".º de tus "+works.length+" por fecha.",n:"Descriptivo, n = "+works.length+". No afirmamos que el mejor trabajo llegue en cualquier momento (Sección 7). OpenAlex."});
-  const NV=(window.VIVO&&VIVO.flags.nuevos&&VIVO.nuevosItems)?VIVO.nuevosItems(ps):[];
-  if(window.VIVO&&VIVO.flags.nuevos&&!NV.length&&VIVO.cargarPersona){const sel0=S.sel;VIVO.cargarPersona(ps).then(()=>{if(S.sel!==sel0)return;const L=VIVO.nuevosItems(ps);if(!L.length)return;S.sel.ins=S.sel.ins.concat(L);const ul=document.querySelector('#yo .ins');if(ul)ul.insertAdjacentHTML('beforeend',L.map(x=>'<li class="insN"><span class="ik">'+esc(x.k)+'</span><p>'+esc(x.t)+'</p><small>'+esc(x.n)+'</small></li>').join(''))})}
+  const NV=(window.VIVO&&VIVO.flags.nuevos&&VIVO.nuevosItems)?VIVO.nuevosItems(ps,tw0):[];
+  if(window.VIVO&&VIVO.flags.nuevos&&!NV.length&&VIVO.cargarPersona){const sel0=S.sel;VIVO.cargarPersona(ps).then(()=>{if(S.sel!==sel0)return;const L=VIVO.nuevosItems(ps,tw0);if(!L.length)return;S.sel.ins=S.sel.ins.concat(L);const ul=document.querySelector('#yo .ins');if(ul)ul.insertAdjacentHTML('beforeend',L.map(x=>'<li class="insN"><span class="ik">'+esc(x.k)+'</span><p>'+esc(x.t)+'</p><small>'+esc(x.n)+'</small></li>').join(''))})}
   S.sel.ins=INS.concat(NV);
   const insHTML='<ul class="ins">'+S.sel.ins.map(x=>'<li><span class="ik">'+esc(x.k)+'</span><p>'+esc(x.t)+'</p><small>'+esc(x.n)+'</small></li>').join("")+'</ul>';
   const nota=(c,r)=>c+'<details class="nt"><summary>Nota</summary><p>'+r+'</p></details>';
@@ -590,7 +602,7 @@ function writeArticle(){
     $("pie").innerHTML=PIE;if(window.VIVO)VIVO.enlacesPie();indiceLateral();
     document.querySelectorAll(".fig3 .modes").forEach(m=>{m.outerHTML='<p class="small" style="text-align:center">Estas cuatro historias se pueden animar sobre la red en la <a href="'+RAIZ+'#fig1">portada</a>.</p>'});
     if($("rep3"))$("rep3").onclick=repetir;
-    requestAnimationFrame(()=>{drawKernel($("f2"));drawFig3();drawBars();drawKacum();drawCcdfFit();drawImpacto();if(location.hash){const t=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(t)t.scrollIntoView()}});
+    cuandoListo(()=>requestAnimationFrame(()=>{drawKernel($("f2"));drawFig3();drawBars();drawKacum();drawCcdfFit();drawImpacto();if(location.hash){const t=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(t)t.scrollIntoView()}}));
     let rt=0;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{drawKernel($("f2"));drawFig3();drawBars();drawKacum();drawCcdfFit();drawImpacto()},200)});
     return}
   $("bienvenida").innerHTML="";$("cuerpo").innerHTML=portadaHTML(g,cm);$("pie").innerHTML=PIE;if(window.VIVO)VIVO.enlacesPie();
@@ -630,7 +642,7 @@ function veredictoMetodo(){const V=D.veredicto;if(!V)return "";const T=V.calibra
   '<p class="small">Por los ceros, caer «por debajo» es menos frecuente que «por encima»: el intervalo no baja de 0. Trabajos de menos de 3 años: cobertura '+f(T.menos_de_3_anios.cobertura)+' (n = '+fmt(T.menos_de_3_anios.n)+'); por eso no reciben veredicto. Fuente: OpenAlex; script analisis/veredicto.py.</p>'+celdasFueraDeMeta(T)+gemelosDispersos()}
 function celdasFueraDeMeta(T){const L=[];for(const g of ["por_subcampo","por_anio","por_cuartil"])for(const k in T[g]){const v=T[g][k];if(v.n>=200&&(v.cobertura<0.78||v.cobertura>0.82))L.push([k,v.n,v.cobertura])}
   if(!L.length)return "";return '<p class="small">Fuera de la meta de 78–82 %: '+L.map(x=>x[0]+' (n = '+fmt(x[1])+', '+(100*x[2]).toFixed(1)+' %)').join('; ')+'. Con ese n, la diferencia con 80 % cabe dentro del error de muestreo (dos errores estándar: ±'+L.map(x=>(200*Math.sqrt(0.16/x[1])).toFixed(1)).join(' y ±')+' puntos); no se recalibró a mano grupo por grupo.</p>'}
-function gemelosDispersos(){const g=D.g;if(!g||!g.l)return "";let n=0,k=0;for(let i=0;i<g.l.length;i++)if(g.l[i]>=0){n++;if(g.p90[i]>=3*Math.max(g.p10[i],1)&&g.p90[i]-g.p10[i]>=10)k++}
+function gemelosDispersos(){const g=D.g;if(!g||!g.l)return '<p id="gdisp"></p>';let n=0,k=0;for(let i=0;i<g.l.length;i++)if(g.l[i]>=0){n++;if(g.p90[i]>=3*Math.max(g.p10[i],1)&&g.p90[i]-g.p10[i]>=10)k++}
   return '<p class="small">Bajo el veredicto puede aparecer «A muchos de tus casi gemelos, con lo mismo, les fue muy distinto». Solo sale si los datos lo sostienen: para un trabajo, que tenga al menos 10 gemelos, que el percentil 90 de sus citas sea al menos 3 veces el percentil 10 (tomando 1 si es 0) y que la diferencia sea de 10 citas o más; para una persona, que eso valga en al menos la mitad de sus trabajos con gemelos. Lo cumplen '+fmt(k)+' de '+fmt(n)+' trabajos con gemelos. Si no, la frase no aparece.</p>'}
 function piePagina(M){const doi=M.doi?'https://doi.org/'+esc(M.doi):AM("datos");const u=(M||{}).donativos,repo=M.repo||"https://github.com/incierto91/azarografia";
   return '<nav class="pieN" aria-label="Pie de página"><a href="'+AM("")+'">Métodos</a><a href="'+RAIZ+'pulso/">Pulso</a><a href="#novedades">Novedades</a><a href="#buzon">Buzón</a><a href="'+AM("privacidad")+'">Privacidad</a><a href="'+esc(repo)+'" rel="noopener">Código</a><a href="'+RAIZ+'cambios/" title="Historial de versiones">v'+esc(M.version||"")+'</a>'+(M.doi_articulo?'<a href="https://doi.org/'+esc(M.doi_articulo)+'" rel="noopener">Artículo</a>':"")+(M.doi?'<a href="https://doi.org/'+esc(M.doi)+'" rel="noopener">Datos</a>':"")+
@@ -676,7 +688,7 @@ function barChart(el,rows){if(!el)return;const [c,w,h]=canvas2d(el);const L=Math
   c.strokeStyle="#333";c.beginPath();const yb=top+rows.length*(bh+18)-10;c.moveTo(L,top-6);c.lineTo(L,yb);c.stroke();
   c.fillStyle="#555";c.font="11px system-ui,-apple-system,sans-serif";c.textAlign="center";for(const t of [0,0.25,0.5,0.75,1]){c.fillText(pc(t),L+t*(w-L-R),yb+10)}}
 
-function pjMetodo(){const m=D.pj_meta;if(!m)return "";const v=m.validacion_recalculo_directo||{},o=m.comparacion_openalex||{},s=m.sensibilidad_subcampo_vs_campo||{},mx=m.mexico||{};
+function pjMetodo(){const m=D.pj_meta;if(!m)return "";if(!D.pjG)return '<p id="pjm"></p>';const v=m.validacion_recalculo_directo||{},o=m.comparacion_openalex||{},s=m.sensibilidad_subcampo_vs_campo||{},mx=m.mexico||{};
   return '<p><b>Percentil justo.</b> Para cada trabajo calculamos p = (trabajos con menos citas + ½ de los empates) / n dentro del mismo subcampo de OpenAlex y año de publicación (artículos y revisiones juntos; otros tipos por separado), contra la distribución mundial completa ('+fmt(D.pjG.length)+' grupos; n mediana de comparación = '+fmt(m.n_comparacion.mediana)+', mínima = '+fmt(m.n_comparacion.min)+'). Si un subcampo tiene menos de 500 trabajos ese año subimos al campo completo y lo marcamos ('+fmt(m.cobertura.campo)+' trabajos); nunca mezclamos campos. Error estándar máximo por tamaño del grupo: '+(100*m.error_estandar.max).toFixed(1)+' puntos. '+
   (v.n?'Validación: al recontar directamente en OpenAlex una muestra estratificada (n = '+v.n+') la diferencia mediana fue '+(100*v.dif_abs_mediana).toFixed(1)+' puntos (máxima '+(100*v.dif_abs_max).toFixed(1)+'). ':'')+
   'No usamos el percentil que publica OpenAlex: asigna 0 a '+pc(o.openalex_cero_con_citas||0)+' de los trabajos con citas (Spearman con el nuestro '+(o.spearman||0).toFixed(2)+'). Frente al percentil de todo el campo, el de subcampo cambia la pertenencia al 10% superior en '+pc(s.cambia_top10||0,1)+' de los artículos. En {{PAIS}} (n = '+fmt(mx.n)+') la mediana del percentil justo es '+Math.round(100*mx.mediana)+' '+ci((mx.mediana_IC95||[0,0]).map(v=>100*v),0)+' y el '+pc(mx.top10,1)+' '+cip(mx.top10_IC95||[0,0])+' está en el 10% superior de su subcampo y año.</p>'}

@@ -1,5 +1,10 @@
 [
  {
+  "version": "1.4.2",
+  "fecha": "2026-12-06",
+  "cambios": "El sitio abre más rápido en el celular: la portada carga primero un núcleo de unos 2 MB comprimidos (antes 4.4 MB de una vez) y el resto llega en segundo plano. En los perfiles, una línea explica la diferencia entre «Frente a sus gemelos» y «Tus gemelos con nombre» para no ver dos rangos en conflicto. No cambia ninguna cifra ni ningún veredicto."
+ },
+ {
   "version": "1.4.1",
   "fecha": "2026-12-06",
   "cambios": "Para que cada persona se encuentre y vea algo propio. «Tus gemelos con nombre» (recalibrado) llega al perfil de 9,827 personas, antes 589, tras una comprobación sellada (cobertura 77.5 % [76.7–78.4], n = 9,827). La búsqueda prefiere el perfil principal (antes «Venegas» abría un duplicado de 1 trabajo) y el perfil ofrece ver juntos los perfiles con el mismo nombre. Imagen propia para compartir en X en 5,000 perfiles. Textos claros cuando aún no hay citas y «1 cita» en singular. No cambia ninguna cifra ni ningún veredicto."
