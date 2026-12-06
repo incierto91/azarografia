@@ -1,5 +1,10 @@
 [
  {
+  "version": "1.3.1",
+  "fecha": "2026-12-05",
+  "cambios": "Las otras obras de cada persona llegan a 20,717 personas y 903,733 obras, y también aparecen en las páginas estáticas. Ninguna cifra, veredicto ni calibración cambia."
+ },
+ {
   "version": "1.3.0",
   "fecha": "2026-12-05",
   "cambios": "Cada perfil muestra, aparte, las demás obras que OpenAlex le atribuye («no entran en las cifras»): 514,263 obras de 16,237 personas. Ninguna cifra, veredicto ni calibración cambia."

@@ -12,6 +12,16 @@ El artículo tiene su propia versión (la de su registro en Zenodo, hoy v1.1); e
 
 ## [Sin publicar]
 
+## [1.3.1] - 2026-12-05
+
+Parche: se completa casi toda la cobertura de «otras obras» y se agrega la sección a las páginas estáticas. No cambia ninguna cifra publicada, ningún veredicto ni la calibración.
+
+### Cambiado
+- Otras obras fuera del mapa: de 16,237 a 20,717 de las 22,181 personas (4,480 más, coautoras y coautores de fuera) y de 514,263 a 903,733 obras; 16,620 personas tienen al menos una. Faltan 1,464 personas (coautores de fuera con pocos trabajos en el mapa); su perfil lo dice.
+- Las páginas estáticas `/a/…` (sin JavaScript) muestran las 10 obras más citadas fuera del mapa, con el mismo aviso de que no entran en las cifras.
+- `analisis/otras_obras.py` acepta la clave gratuita de OpenAlex (variable `OPENALEX_API_KEY` o archivo `~/.secrets/openalex_api_key`); la clave nunca se imprime ni se guarda en el repositorio.
+
+
 ## [1.3.0] - 2026-12-05
 
 Versión menor: cada perfil muestra, aparte, todas las demás obras que OpenAlex le atribuye. No cambia ninguna cifra publicada, ningún veredicto ni la calibración: el 9.8×, el 65 %, el 27 %, los gemelos y el mapa (21,763 trabajos) son los de la v1.2.0.

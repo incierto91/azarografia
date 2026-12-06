@@ -14,6 +14,13 @@ import json,os,sys,gzip,time,urllib.request,urllib.parse,urllib.error,re,glob,ha
 B=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DAT=os.path.join(B,"datos");OD=os.path.join(DAT,"otras_obras");LOT=os.path.join(OD,"lotes");os.makedirs(LOT,exist_ok=True)
 MAIL=os.environ.get("AZAR_MAILTO","montiel.caos@gmail.com")
+def _clave():
+    """Clave gratuita de OpenAlex (opcional): variable OPENALEX_API_KEY o el archivo indicado en OPENALEX_API_KEY_FILE (por omisión ~/.secrets/openalex_api_key). Nunca se imprime ni se guarda."""
+    k=os.environ.get("OPENALEX_API_KEY")
+    if k: return k.strip()
+    f=os.environ.get("OPENALEX_API_KEY_FILE",os.path.expanduser("~/.secrets/openalex_api_key"))
+    return open(f).read().strip() if os.path.exists(f) else None
+CLAVE=_clave()
 SEL="id,doi,title,publication_year,type,cited_by_count,is_paratext,is_retracted,authorships,primary_location,primary_topic"
 LOTE=40;POR_PAG=200;PAUSA=0.25;CAP_PERSONA=300
 KEEP={"article","review","book","book-chapter","preprint","dissertation","report","conference-paper"}
@@ -57,6 +64,7 @@ def guardar_estado(e): json.dump(e,open(EST,"w"),separators=(",",":"))
 REM=[None]
 def get(params):
     p=dict(params);p["mailto"]=MAIL
+    if CLAVE: p["api_key"]=CLAVE
     u="https://api.openalex.org/works?"+urllib.parse.urlencode(p,safe=":|,")
     for k in range(5):
         try:
@@ -64,8 +72,8 @@ def get(params):
             d=json.load(r);REM[0]=int(r.headers.get("x-ratelimit-remaining") or -1);time.sleep(PAUSA);return d
         except urllib.error.HTTPError as e:
             if e.code==429: raise SystemExit("OpenAlex: presupuesto del día agotado (429). Se reanuda mañana con el mismo comando.")
-            print("HTTP",e.code,e.read()[:150],flush=True);time.sleep(4*(k+1))
-        except Exception as e: print("error de red",repr(e)[:100],flush=True);time.sleep(4*(k+1))
+            print("HTTP",e.code,flush=True);time.sleep(4*(k+1))
+        except Exception as e: print("error de red",type(e).__name__,flush=True);time.sleep(4*(k+1))
     raise SystemExit("OpenAlex no responde; reintenta luego")
 def compacta(w,TODOS):
     loc=w.get("primary_location") or {};src=loc.get("source") or {}

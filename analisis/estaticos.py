@@ -132,13 +132,29 @@ def ld_trabajo(n):
 for _p in range(NP):
     if aw.get(_p): titulo_persona(_p)
 for _n in range(N): titulo_trabajo(_n)
+def con_otras(s,aid):
+    s=re.sub(r"<!--otras-->.*?<!--/otras-->","",s,flags=re.S);ot=otras_estatico(aid)
+    return s.replace("</main>",ot+"</main>",1) if ot else s
+_OT={}
+def otras_estatico(aid):
+    """Sección sin JS: otras obras de la persona en OpenAlex (fuera del mapa; no entran en las cifras). Vacía si aún no se revisó o no tiene."""
+    k="%03d"%(int(aid[1:])%256);fp=os.path.join(OUT,"datos","otras",k+".json")
+    if k not in _OT: _OT[k]=json.load(open(fp))["p"] if os.path.exists(fp) else {}
+    r=_OT[k].get(aid)
+    if not r or not r.get("n"): return ""
+    li="".join('<li><a href="'+(("https://doi.org/"+o[4]) if o[4] else ("https://openalex.org/"+o[6]))+'" rel="noopener">'+E((o[0] or "(sin título)")[:140])+'</a> ('+(str(o[1]) if o[1] else "s. f.")+(", "+E(o[2][:50]) if o[2] else "")+', '+F(o[3])+' citas)</li>' for o in r["o"][:10])
+    return '<!--otras--><h2>Otras obras en OpenAlex · no entran en las cifras</h2><p>OpenAlex le atribuye '+F(r["n"])+(" obra más" if r["n"]==1 else " obras más")+' ('+F(r["c"])+' citas) que el mapa no recoge: el mapa solo cuenta trabajos que OpenAlex clasifica en Economía y con afiliación en México. No entran en sus cifras, su veredicto ni la tesis.</p><ul>'+li+'</ul>'+('<p><a href="https://openalex.org/authors/'+aid+'" rel="noopener">Ver las demás en OpenAlex</a></p>' if r["n"]>10 else '')+'<!--/otras-->'
+
 # páginas estáticas existentes de /a/: resumen al inicio + JSON-LD
 ix={a:k for k,a in enumerate(AID)};n_a=0
 for f in glob.glob(os.path.join(OUT,"a","*","index.html")):
     aid=os.path.basename(os.path.dirname(f));p=ix.get(aid)
     if p is None: continue
     s=open(f).read()
-    if 'id="resumen-texto"' in s: continue
+    if 'id="resumen-texto"' in s:
+        s2=con_otras(s,aid)
+        if s2!=s: open(f,"w").write(s2)
+        continue
     t=txt_persona(p);ti=titulo_persona(p);s=cabeza(s,URL+"a/"+aid+"/")
     s=re.sub(r"<title>.*?</title>","<title>"+E(ti)+"</title>",s,count=1,flags=re.S);s=re.sub(r'(<meta (?:property|name)="(?:og|twitter):title" content=")[^"]*',lambda m:m.group(1)+E(ti),s)
     s=re.sub(r'<meta name="description" content="[^"]*"','<meta name="description" content="'+E(corta(t))+'"',s,count=1)
@@ -149,7 +165,7 @@ for f in glob.glob(os.path.join(OUT,"a","*","index.html")):
     s=s.replace("</head>",ld(ld_persona(p),ORG,migas(("Azarografía",URL),(D["P"][p][0],URL+"a/"+aid+"/")))+'<link rel="stylesheet" href="'+URL+'estilos.css"></head>',1)
     tw="".join('<li><a href="'+URL+'t/'+D["nodes"][n][9]+'/">'+E(D["nodes"][n][0][:140])+'</a> ('+str(D["nodes"][n][1])+', '+F(D["nodes"][n][4])+' citas)</li>' for n in top_trabajos(p))
     s=re.sub(r"<body([^>]*)>.*</body>",lambda m:'<body class="pgFicha"><nav class="col small" aria-label="Ruta"><a href="'+URL+'">Azarografía</a> › '+E(D["P"][p][0])+'</nav><main class="col" id="resumen-texto"><h1>'+E(D["P"][p][0])+'</h1><p>'+E(t)+'</p><p><a class="vvbtn" href="'+URL+'#/a/'+aid+'">Ver su red en el mapa 3D</a></p>'+('<h2>Trabajos más citados</h2><ul>'+tw+'</ul>' if tw else '')+'<p><a href="'+URL+'metodos/#veredicto">Cómo se calcula el veredicto</a> · <a href="'+URL+'metodos/">Métodos</a> · <a href="'+URL+'pulso/">Pulso del mes</a> · <a href="'+URL+'">Inicio</a></p><p class="small">'+E(TESIS)+'</p></main><script defer src="'+URL+'visita.js"></script></body>',s,count=1,flags=re.S)
-    open(f,"w").write(s);n_a+=1
+    open(f,"w").write(con_otras(s,aid));n_a+=1
 # fragmentos para las Pages Functions (personas y trabajos sin página estática): 64 archivos cada uno
 NSH=64;sh=lambda k:zlib.crc32(k.encode())%NSH
 FP=[{} for _ in range(NSH)];FT=[{} for _ in range(NSH)]
