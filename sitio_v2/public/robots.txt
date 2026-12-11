@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /beta/api/
+Disallow: /mexico/api/
+
+Sitemap: https://azarografia.com/sitemap.xml

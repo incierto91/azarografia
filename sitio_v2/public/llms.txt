@@ -1,0 +1,26 @@
+# Azarografía
+
+> Página web del artículo «La bola de nieve que casi no rueda» / «The snowball that barely rolls»: Montiel, M. (2026). Un exponente aparente de ventaja acumulada cercano a 1 en las citas científicas: evidencia prerregistrada de 67 países [Preprint, sin revisión por pares]. Zenodo.
+
+- Preprint (ES y EN): https://doi.org/10.5281/zenodo.25098683
+- Datos, prerregistros, código y verificador: https://doi.org/10.5281/zenodo.25098685
+- Código del sitio: https://github.com/incierto91/azarografia/tree/main/sitio_v2
+
+## Cifras principales
+- β = 1.067 (IC95 % 1.049–1.080): elasticidad aparente de las citas nuevas respecto a las acumuladas, muestra aleatoria mundial 2014 (n = 30,820 obras, 173,500 observaciones obra-año; Poisson-PML con efectos fijos disciplina × edad, C ≥ 3; bootstrap por obras, 1,000 réplicas; protocolo sellado con SHA-256). Fuente: OpenAlex.
+- Lejos de 1.25–1.31, la banda de una bola de nieve lineal con aptitud por trabajo.
+- Ilustración del modelo estimado (no trayectorias observadas): dos artículos gemelos que empiezan con +50 % de citas terminan con +57 % (IC95 % 55–58) nueve años después; con bola de nieve fuerte (β = 1.25) serían +82 %.
+- Un nivel estable, no una constante: los agregados grandes caen entre 1.02 y 1.09; β cambia por disciplina, por país y con la edad del trabajo.
+- Siete pruebas prerregistradas de mecanismo incumplieron sus criterios sellados.
+- Predicción sellada para 86,949 obras de México, Chile, Argentina y Colombia; primera evaluación hacia marzo de 2027.
+
+## Qué no dice
+- No es causal ni separa mérito de visibilidad. No identifica el mecanismo. No es una constante universal.
+
+## Páginas
+- https://azarografia.com/ (español) · https://azarografia.com/en/ (inglés)
+- https://azarografia.com/articulo/W…/ · https://azarografia.com/en/paper/W…/ : la trayectoria de citas de un artículo frente a su disciplina y frente a β = 1.25 (datos de OpenAlex, caché de 7 días; los 12 clásicos precargados se refrescan cada semana).
+- https://azarografia.com/mexico/ : estudio anterior (economía hecha en México, datos al 6 de diciembre de 2026; doi:10.5281/zenodo.24880516).
+
+## Licencias
+Código MIT; textos y figuras CC BY 4.0; datos de OpenAlex CC0.

@@ -490,7 +490,7 @@ function pintarEnlaces() {
     `<a href="${ZB}${tt("MANUSCRITO_ES.pdf", "MANUSCRITO_EN.pdf")}?download=1">${tt("Manuscrito (PDF, español)", "Manuscript (PDF, English)")}</a> · <a href="${ZB}${tt("MANUSCRITO_EN.pdf", "MANUSCRITO_ES.pdf")}?download=1">${tt("English version", "Versión en español")}</a>`,
     `<a href="${ZB}${tt("SUPLEMENTO_ES.pdf", "SUPLEMENTO_EN.pdf")}?download=1">${tt("Suplemento (PDF, español)", "Supplement (PDF, English)")}</a> · <a href="${ZB}${tt("SUPLEMENTO_EN.pdf", "SUPLEMENTO_ES.pdf")}?download=1">${tt("English version", "Versión en español")}</a>`,
     `<a href="https://doi.org/${DOI_DAT}">${tt("Datos, preregistros, código y verificador (DOI)", "Data, preregistrations, code and verifier (DOI)")} · doi:${DOI_DAT}</a> · <code>SHA256SUMS.txt</code> · <code>verificar_sellos.py</code>`,
-    `<a href="${BASE}/datos/resumen.json">${tt("Datos de esta página (JSON)", "This page’s data (JSON)")}</a> · <a href="https://github.com/incierto91/azarografia">${tt("Código del sitio", "Site code")}</a>`,
+    `<a href="${BASE}/datos/resumen.json">${tt("Datos de esta página (JSON)", "This page’s data (JSON)")}</a> · <a href="https://github.com/incierto91/azarografia/tree/main/sitio_v2">${tt("Código del sitio", "Site code")}</a>`,
   ];
   $("#enlaces").innerHTML = li.map((x) => `<li>${x}</li>`).join("");
   $("#b-ver").onclick = async () => { const t = $("#ver-cmd").textContent; try { await navigator.clipboard.writeText(t); toast(tt("Copiado", "Copied")); } catch { prompt("", t); } };

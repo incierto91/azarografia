@@ -9,7 +9,7 @@ async function cf(m, u, body, extra = {}) {
   const r = await fetch(CF + u, { method: m, headers: { ...H, ...(body && !(body instanceof FormData) ? { "content-type": "application/json" } : {}), ...extra }, body: body instanceof FormData ? body : body ? JSON.stringify(body) : undefined });
   const j = await r.json().catch(() => ({})); if (!j.success) { console.error(m, u, r.status, JSON.stringify(j.errors || j).slice(0, 500)); throw new Error("fallo API"); } return j.result;
 }
-const TIPOS = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".json": "application/json; charset=utf-8", ".woff2": "font/woff2", ".png": "image/png", ".svg": "image/svg+xml", ".ics": "text/calendar; charset=utf-8", ".txt": "text/plain; charset=utf-8", ".gif": "image/gif" };
+const TIPOS = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".json": "application/json; charset=utf-8", ".woff2": "font/woff2", ".png": "image/png", ".svg": "image/svg+xml", ".ics": "text/calendar; charset=utf-8", ".txt": "text/plain; charset=utf-8", ".gif": "image/gif", ".xml": "application/xml; charset=utf-8", ".webmanifest": "application/manifest+json" };
 function archivos(dir, base = "") { return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? archivos(path.join(dir, e.name), base + "/" + e.name) : [base + "/" + e.name]); }
 // El token disponible no tiene permiso de KV: se usa una base D1 propia y nueva (no toca «azarografia» ni «zapa83»).
 async function d1() {
@@ -21,7 +21,7 @@ async function d1() {
 }
 async function subir() {
   const pub = path.join(RAIZ, "public"); const lista = archivos(pub); const manifest = {}; const porHash = {};
-  for (const f of lista) { const b = fs.readFileSync(path.join(pub, f)); const h = crypto.createHash("sha256").update(b.toString("base64") + path.extname(f).slice(1)).digest("hex").slice(0, 32); manifest[f] = { hash: h, size: b.length }; porHash[h] = f; }
+  for (const f of lista) { const b = fs.readFileSync(path.join(pub, f)); const h = crypto.createHash("sha256").update(b.toString("base64") + path.extname(f).slice(1) + "|" + (TIPOS[path.extname(f)] || "")).digest("hex").slice(0, 32); manifest[f] = { hash: h, size: b.length }; porHash[h] = f; }
   console.log("archivos:", lista.length);
   const s = await cf("POST", `/accounts/${A}/workers/scripts/${NOMBRE}/assets-upload-session`, { manifest });
   let jwt = s.jwt;
