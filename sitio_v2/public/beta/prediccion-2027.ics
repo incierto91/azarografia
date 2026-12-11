@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Azarografia//Bola de nieve//ES
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:prediccion-h2-2027@azarografia.com
+DTSTAMP:20261211T000000Z
+DTSTART;VALUE=DATE:20270301
+DTEND;VALUE=DATE:20270302
+SUMMARY:Evaluación de la predicción sellada / Sealed prediction is scored
+DESCRIPTION:La bola de nieve que casi no rueda: se evalúa la predicción sellada (SHA-256 541fba49aad82245eaf79d87ceecaba926d04d1cd2800362c14aa3ba88dd29b7). https://azarografia.com/bola-de-nieve/
+URL:https://azarografia.com/bola-de-nieve/
+END:VEVENT
+END:VCALENDAR

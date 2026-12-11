@@ -1,0 +1,19 @@
+# Desplegado el 11 dic 2026 con despliegue/desplegar.mjs (API REST). No toca la zona ni los workers existentes (incluido zapa-83).
+name = "azarografia-v2"  # nombre propuesto; sitio = página web del artículo β
+main = "sitio.js"
+compatibility_date = "2026-12-01"
+[assets]
+directory = "../public"
+binding = "ASSETS"
+run_worker_first = true
+[vars]
+OPENALEX_MAILTO = "montiel.caos@gmail.com"
+LEGADO_ORIGEN = "https://azarografia.pages.dev"
+# Secreto (no va en el repo): wrangler secret put OPENALEX_API_KEY
+# Almacén del refresco programado: D1 propia (el token de despliegue no tiene permiso de KV; el código acepta KV «DATOS» o D1 «DB_V2»)
+[[d1_databases]]
+binding = "DB_V2"
+database_name = "azarografia-v2-datos"
+database_id = "4fe30af5-add6-40ba-b0d7-e2d526a73c42"
+[triggers]
+crons = ["0 9 * * 1"]   # lunes 03:00 CDMX: refresca SOLO los 12 clásicos precargados (12 llamadas a OpenAlex)

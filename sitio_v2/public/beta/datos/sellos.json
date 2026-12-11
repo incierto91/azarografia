@@ -1,0 +1,61 @@
+{
+ "fuente": "README.md de doi:10.5281/zenodo.25098685 (§2)",
+ "sellos": [
+  {
+   "prefijo": "541fba49",
+   "sha256": "541fba49aad82245eaf79d87ceecaba926d04d1cd2800362c14aa3ba88dd29b7",
+   "archivo": "prueba_A_ley_beta_universal/PREREGISTRO_BETA.md",
+   "commit": "7cbe4ad",
+   "sellado": "2026-12-10 21:45:45",
+   "cubre": "Prueba A (14 países, 2012) y predicción H2"
+  },
+  {
+   "prefijo": "0ceb6911",
+   "sha256": "0ceb691176b9df96116fd4b02d557cd8002d912012bc5f3757f74c72067b1f3e",
+   "archivo": "prueba_B_ley_beta_mundo/PREREGISTRO_MUNDO.md",
+   "commit": "fb89d3e",
+   "sellado": "2026-12-10 21:52:13",
+   "cubre": "Prueba B (muestra aleatoria mundial, 2014)"
+  },
+  {
+   "prefijo": "8f41dccf",
+   "sha256": "8f41dccfd1d7d9c063acc9dd2b619342f5e78e44acac461ec0c9633984967ed0",
+   "archivo": "gemini_curva_universal/fase9_pre_beta_103_y_wsb_fiel/PREREGISTRO_FASE9.md",
+   "commit": "fd88b9e",
+   "sellado": "2026-12-10 21:31:10",
+   "cubre": "12 países pequeños (2012)"
+  },
+  {
+   "prefijo": "78fe9597",
+   "sha256": "78fe9597e0bb69014263e7c5138030af0d29dfc32bf93a0484ce11075e489d16",
+   "archivo": "gemini_curva_universal/fase10_solucion_pa_frenada/PREREGISTRO_FASE10.md",
+   "commit": "551d8b2",
+   "sellado": "2026-12-10 21:53:28",
+   "cubre": "12 países grandes (2014)"
+  },
+  {
+   "prefijo": "73ace0fd",
+   "sha256": "73ace0fdcffc93c32ef63e8808ad296620a502629b7fd055c0aa4bac31926c34",
+   "archivo": "gemini_curva_universal/fase11_escala_local_cohorte2015/PREREGISTRO_FASE11.md",
+   "commit": "5528fab",
+   "sellado": "2026-12-10 23:15:39",
+   "cubre": "12 países grandes (2015, C1)"
+  },
+  {
+   "prefijo": "2ff2f9b9",
+   "sha256": "2ff2f9b9820138b748051f39113fe4d456d7703f067c5b017556542512ac5f68",
+   "archivo": "paneles_nacionales_ley_empirica_citas/PREREGISTRO_LEY.md",
+   "commit": "ce11ef1",
+   "sellado": "2026-12-10 19:25:54",
+   "cubre": "Paneles nacionales MX, CL, AR, CO (2010+2015)"
+  },
+  {
+   "prefijo": "59ef1ac6",
+   "sha256": "59ef1ac6eabda51efa1eced2984215202003e6dfaae99b3d8c32e6e9962ec78b",
+   "archivo": "preregistros_previos_citados/curva_universal_mx/PREREGISTRO.md",
+   "commit": "0ab5ebe",
+   "sellado": "2026-12-10 18:05:30",
+   "cubre": "Estudio previo «curva universal MX» (solo documentos)"
+  }
+ ]
+}

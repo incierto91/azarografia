@@ -1,0 +1,100 @@
+{
+ "titular": {
+  "beta": 1.067,
+  "ic": [
+   1.049,
+   1.08
+  ],
+  "n_obras": 30820,
+  "n_obs": 173500,
+  "bootstrap": 1000,
+  "cohorte": 2014,
+  "metodo": {
+   "es": "Poisson-PML, efectos fijos disciplina × edad, C ≥ 3",
+   "en": "Poisson-PML, field × age fixed effects, C ≥ 3"
+  },
+  "fuente": "OpenAlex",
+  "sello": "0ceb691176b9df96116fd4b02d557cd8002d912012bc5f3757f74c72067b1f3e",
+  "sellada": true
+ },
+ "agregados": [
+  {
+   "id": "pruebaA",
+   "es": "14 países, cohorte 2012 (sellada)",
+   "en": "14 countries, 2012 cohort (sealed)",
+   "beta": 1.023,
+   "ic": [
+    1.001,
+    1.042
+   ],
+   "n_obs": 77955,
+   "n_obras": null,
+   "sellada": true
+  },
+  {
+   "id": "pequenos2012",
+   "es": "12 países pequeños, 2012",
+   "en": "12 small countries, 2012",
+   "beta": 1.021,
+   "ic": [
+    0.992,
+    1.05
+   ],
+   "n_obs": 58160,
+   "n_obras": 7522,
+   "sellada": true
+  },
+  {
+   "id": "mundo2014",
+   "es": "Muestra aleatoria mundial, 2014 (sellada)",
+   "en": "World random sample, 2014 (sealed)",
+   "beta": 1.067,
+   "ic": [
+    1.049,
+    1.08
+   ],
+   "n_obs": 173500,
+   "n_obras": 30820,
+   "sellada": true
+  },
+  {
+   "id": "grandes2014",
+   "es": "12 países grandes, 2014",
+   "en": "12 large countries, 2014",
+   "beta": 1.086,
+   "ic": [
+    1.053,
+    1.105
+   ],
+   "n_obs": 259033,
+   "n_obras": 36963,
+   "sellada": true
+  },
+  {
+   "id": "grandes2015",
+   "es": "12 países grandes, 2015",
+   "en": "12 large countries, 2015",
+   "beta": 1.073,
+   "ic": [
+    1.064,
+    1.078
+   ],
+   "n_obs": 231232,
+   "n_obras": 37272,
+   "sellada": true
+  }
+ ],
+ "referencia_fuerte": {
+  "beta": 1.25,
+  "banda": [
+   1.25,
+   1.31
+  ],
+  "es": "Ventaja acumulada lineal con aptitud por trabajo (WSB, m ≤ 25)",
+  "en": "Linear cumulative advantage with per-paper fitness (WSB, m ≤ 25)"
+ },
+ "rango": [
+  1.02,
+  1.09
+ ]
+}

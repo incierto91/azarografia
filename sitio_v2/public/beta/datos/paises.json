@@ -1,0 +1,532 @@
+{
+ "paises": [
+  {
+   "cc": "dz",
+   "beta": 0.935,
+   "ic": [
+    0.862,
+    1.057
+   ],
+   "n_obs": 5910,
+   "n_obras": 840,
+   "grupo": "pruebaA",
+   "cohorte": "2012",
+   "es": "Argelia",
+   "en": "Algeria"
+  },
+  {
+   "cc": "iq",
+   "beta": 0.937,
+   "ic": [
+    0.884,
+    0.98
+   ],
+   "n_obs": 4173,
+   "n_obras": 861,
+   "grupo": "pruebaA",
+   "cohorte": "2012",
+   "es": "Irak",
+   "en": "Iraq"
+  },
+  {
+   "cc": "ph",
+   "beta": 0.94,
+   "ic": [
+    0.905,
+    0.988
+   ],
+   "n_obs": 4148,
+   "n_obras": 612,
+   "grupo": "pequenos2012",
+   "cohorte": "2012",
+   "es": "Filipinas",
+   "en": "Philippines"
+  },
+  {
+   "cc": "by",
+   "beta": 0.957,
+   "ic": [
+    0.752,
+    1.201
+   ],
+   "n_obs": 3228,
+   "n_obras": 458,
+   "grupo": "pequenos2012",
+   "cohorte": "2012",
+   "es": "Bielorrusia",
+   "en": "Belarus"
+  },
+  {
+   "cc": "bg",
+   "beta": 0.969,
+   "ic": [
+    0.918,
+    1.007
+   ],
+   "n_obs": 6867,
+   "n_obras": 892,
+   "grupo": "pequenos2012",
+   "cohorte": "2012",
+   "es": "Bulgaria",
+   "en": "Bulgaria"
+  },
+  {
+   "cc": "lk",
+   "beta": 0.979,
+   "ic": [
+    0.916,
+    1.049
+   ],
+   "n_obs": 3169,
+   "n_obras": 451,
+   "grupo": "pequenos2012",
+   "cohorte": "2012",
+   "es": "Sri Lanka",
+   "en": "Sri Lanka"
+  },
+  {
+   "cc": "jo",
+   "beta": 0.993,
+   "ic": [
+    0.936,
+    1.054
+   ],
+   "n_obs": 5992,
+   "n_obras": 791,
+   "grupo": "pequenos2012",
+   "cohorte": "2012",
+   "es": "Jordania",
+   "en": "Jordan"
+  },
+  {
+   "cc": "gh",
+   "beta": 1.0,
+   "ic": [
+    0.956,
+    1.036
+   ],
+   "n_obs": 5646,
+   "n_obras": 661,
+   "grupo": "pruebaA",
+   "cohorte": "2012",
+   "es": "Ghana",
+   "en": "Ghana"
+  },
+  {
+   "cc": "ee",
+   "beta": 1.005,
+   "ic": [
+    0.943,
+    1.055
+   ],
+   "n_obs": 5824,
+   "n_obras": 661,
+   "grupo": "pequenos2012",
+   "cohorte": "2012",
+   "es": "Estonia",
+   "en": "Estonia"
+  },
+  {
+   "cc": "in",
+   "beta": 1.014,
+   "ic": [
+    0.982,
+    1.047
+   ],
+   "n_obs": 15599,
+   "n_obras": 2987,
+   "grupo": "grandes2015",
+   "cohorte": "2015",
+   "es": "India",
+   "en": "India"
+  },
+  {
+   "cc": "cy",
+   "beta": 1.025,
+   "ic": [
+    0.978,
+    1.079
+   ],
+   "n_obs": 5131,
+   "n_obras": 574,
+   "grupo": "pequenos2012",
+   "cohorte": "2012",
+   "es": "Chipre",
+   "en": "Cyprus"
+  },
+  {
+   "cc": "ke",
+   "beta": 1.031,
+   "ic": [
+    0.989,
+    1.109
+   ],
+   "n_obs": 7976,
+   "n_obras": 882,
+   "grupo": "pequenos2012",
+   "cohorte": "2012",
+   "es": "Kenia",
+   "en": "Kenya"
+  },
+  {
+   "cc": "fr",
+   "beta": 1.032,
+   "ic": [
+    1.004,
+    1.064
+   ],
+   "n_obs": 21089,
+   "n_obras": 3233,
+   "grupo": "grandes2015",
+   "cohorte": "2015",
+   "es": "Francia",
+   "en": "France"
+  },
+  {
+   "cc": "mx",
+   "beta": 1.033,
+   "ic": [
+    1.014,
+    1.058
+   ],
+   "n_obs": 220138,
+   "n_obras": null,
+   "grupo": "latam",
+   "cohorte": "2010+2015",
+   "es": "México",
+   "en": "Mexico"
+  },
+  {
+   "cc": "br",
+   "beta": 1.037,
+   "ic": [
+    0.999,
+    1.072
+   ],
+   "n_obs": 17225,
+   "n_obras": 3004,
+   "grupo": "grandes2015",
+   "cohorte": "2015",
+   "es": "Brasil",
+   "en": "Brazil"
+  },
+  {
+   "cc": "cl",
+   "beta": 1.038,
+   "ic": [
+    1.026,
+    1.055
+   ],
+   "n_obs": 118171,
+   "n_obras": null,
+   "grupo": "latam",
+   "cohorte": "2010+2015",
+   "es": "Chile",
+   "en": "Chile"
+  },
+  {
+   "cc": "cu",
+   "beta": 1.041,
+   "ic": [
+    0.97,
+    1.139
+   ],
+   "n_obs": 4610,
+   "n_obras": 868,
+   "grupo": "pruebaA",
+   "cohorte": "2012",
+   "es": "Cuba",
+   "en": "Cuba"
+  },
+  {
+   "cc": "ar",
+   "beta": 1.048,
+   "ic": [
+    1.029,
+    1.064
+   ],
+   "n_obs": 154640,
+   "n_obras": null,
+   "grupo": "latam",
+   "cohorte": "2010+2015",
+   "es": "Argentina",
+   "en": "Argentina"
+  },
+  {
+   "cc": "co",
+   "beta": 1.048,
+   "ic": [
+    1.027,
+    1.061
+   ],
+   "n_obs": 109513,
+   "n_obras": null,
+   "grupo": "latam",
+   "cohorte": "2010+2015",
+   "es": "Colombia",
+   "en": "Colombia"
+  },
+  {
+   "cc": "jp",
+   "beta": 1.058,
+   "ic": [
+    1.022,
+    1.089
+   ],
+   "n_obs": 16078,
+   "n_obras": 2821,
+   "grupo": "grandes2015",
+   "cohorte": "2015",
+   "es": "Japón",
+   "en": "Japan"
+  },
+  {
+   "cc": "es",
+   "beta": 1.06,
+   "ic": [
+    1.0,
+    1.074
+   ],
+   "n_obs": 21007,
+   "n_obras": 3269,
+   "grupo": "grandes2015",
+   "cohorte": "2015",
+   "es": "España",
+   "en": "Spain"
+  },
+  {
+   "cc": "uy",
+   "beta": 1.065,
+   "ic": [
+    0.935,
+    1.118
+   ],
+   "n_obs": 2444,
+   "n_obras": 361,
+   "grupo": "pequenos2012",
+   "cohorte": "2012",
+   "es": "Uruguay",
+   "en": "Uruguay"
+  },
+  {
+   "cc": "kr",
+   "beta": 1.066,
+   "ic": [
+    1.012,
+    1.076
+   ],
+   "n_obs": 15465,
+   "n_obras": 2957,
+   "grupo": "grandes2015",
+   "cohorte": "2015",
+   "es": "Corea del Sur",
+   "en": "South Korea"
+  },
+  {
+   "cc": "ca",
+   "beta": 1.07,
+   "ic": [
+    1.031,
+    1.084
+   ],
+   "n_obs": 22169,
+   "n_obras": 3299,
+   "grupo": "grandes2015",
+   "cohorte": "2015",
+   "es": "Canadá",
+   "en": "Canada"
+  },
+  {
+   "cc": "au",
+   "beta": 1.077,
+   "ic": [
+    1.035,
+    1.099
+   ],
+   "n_obs": 22815,
+   "n_obras": 3361,
+   "grupo": "grandes2015",
+   "cohorte": "2015",
+   "es": "Australia",
+   "en": "Australia"
+  },
+  {
+   "cc": "us",
+   "beta": 1.078,
+   "ic": [
+    1.062,
+    1.105
+   ],
+   "n_obs": 20913,
+   "n_obras": 3195,
+   "grupo": "grandes2015",
+   "cohorte": "2015",
+   "es": "Estados Unidos",
+   "en": "United States"
+  },
+  {
+   "cc": "gb",
+   "beta": 1.083,
+   "ic": [
+    1.041,
+    1.109
+   ],
+   "n_obs": 22297,
+   "n_obras": 3309,
+   "grupo": "grandes2015",
+   "cohorte": "2015",
+   "es": "Reino Unido",
+   "en": "United Kingdom"
+  },
+  {
+   "cc": "de",
+   "beta": 1.086,
+   "ic": [
+    1.063,
+    1.1
+   ],
+   "n_obs": 21623,
+   "n_obras": 3213,
+   "grupo": "grandes2015",
+   "cohorte": "2015",
+   "es": "Alemania",
+   "en": "Germany"
+  },
+  {
+   "cc": "cn",
+   "beta": 1.092,
+   "ic": [
+    1.025,
+    1.137
+   ],
+   "n_obs": 14952,
+   "n_obras": 2624,
+   "grupo": "grandes2015",
+   "cohorte": "2015",
+   "es": "China",
+   "en": "China"
+  },
+  {
+   "cc": "ec",
+   "beta": 1.094,
+   "ic": [
+    0.958,
+    1.148
+   ],
+   "n_obs": 1357,
+   "n_obras": 237,
+   "grupo": "pequenos2012",
+   "cohorte": "2012",
+   "es": "Ecuador",
+   "en": "Ecuador"
+  },
+  {
+   "cc": "lt",
+   "beta": 1.1,
+   "ic": [
+    1.017,
+    1.175
+   ],
+   "n_obs": 7356,
+   "n_obras": 1085,
+   "grupo": "pequenos2012",
+   "cohorte": "2012",
+   "es": "Lituania",
+   "en": "Lithuania"
+  },
+  {
+   "cc": "lb",
+   "beta": 1.1,
+   "ic": [
+    0.988,
+    1.128
+   ],
+   "n_obs": 5738,
+   "n_obras": 668,
+   "grupo": "pruebaA",
+   "cohorte": "2012",
+   "es": "Líbano",
+   "en": "Lebanon"
+  },
+  {
+   "cc": "ve",
+   "beta": 1.107,
+   "ic": [
+    1.008,
+    1.147
+   ],
+   "n_obs": 5584,
+   "n_obras": 1019,
+   "grupo": "pruebaA",
+   "cohorte": "2012",
+   "es": "Venezuela",
+   "en": "Venezuela"
+  },
+  {
+   "cc": "qa",
+   "beta": 1.11,
+   "ic": [
+    0.958,
+    1.146
+   ],
+   "n_obs": 4668,
+   "n_obras": 518,
+   "grupo": "pequenos2012",
+   "cohorte": "2012",
+   "es": "Catar",
+   "en": "Qatar"
+  },
+  {
+   "cc": "lu",
+   "beta": 1.136,
+   "ic": [
+    1.018,
+    1.193
+   ],
+   "n_obs": 3866,
+   "n_obras": 489,
+   "grupo": "pruebaA",
+   "cohorte": "2012",
+   "es": "Luxemburgo",
+   "en": "Luxembourg"
+  }
+ ],
+ "grupos": {
+  "grandes2015": {
+   "es": "12 países grandes, cohorte 2015",
+   "en": "12 large countries, 2015 cohort"
+  },
+  "pequenos2012": {
+   "es": "12 países pequeños, cohorte 2012",
+   "en": "12 small countries, 2012 cohort"
+  },
+  "pruebaA": {
+   "es": "7 países independientes de la prueba de 14 países, 2012",
+   "en": "7 independent countries from the 14-country test, 2012"
+  },
+  "latam": {
+   "es": "México, Chile, Argentina y Colombia, cohortes 2010+2015",
+   "en": "Mexico, Chile, Argentina & Colombia, 2010+2015 cohorts"
+  }
+ },
+ "mundo": {
+  "beta": 1.067,
+  "ic": [
+   1.049,
+   1.08
+  ],
+  "n_obras": 30820,
+  "n_obs": 173500,
+  "bootstrap": 1000,
+  "cohorte": 2014,
+  "metodo": {
+   "es": "Poisson-PML, efectos fijos disciplina × edad, C ≥ 3",
+   "en": "Poisson-PML, field × age fixed effects, C ≥ 3"
+  },
+  "fuente": "OpenAlex",
+  "sello": "0ceb691176b9df96116fd4b02d557cd8002d912012bc5f3757f74c72067b1f3e",
+  "sellada": true
+ },
+ "Q_es": "Heterogeneidad real entre países: Q = 59.1 (prueba de 14 países, 2012); Q = 24.9, p = 0.009 (12 países grandes, 2015).",
+ "Q_en": "Real between-country heterogeneity: Q = 59.1 (14-country test, 2012); Q = 24.9, p = 0.009 (12 large countries, 2015)."
+}

@@ -1,0 +1,99 @@
+{
+ "por_edad_mundo2014": [
+  {
+   "edad": 2,
+   "beta": 1.033,
+   "ic": [
+    1.007,
+    1.053
+   ],
+   "n_obs": 13073
+  },
+  {
+   "edad": 3,
+   "beta": 1.053,
+   "ic": [
+    1.032,
+    1.07
+   ],
+   "n_obs": 15811
+  },
+  {
+   "edad": 4,
+   "beta": 1.056,
+   "ic": [
+    1.035,
+    1.071
+   ],
+   "n_obs": 17636
+  },
+  {
+   "edad": 5,
+   "beta": 1.064,
+   "ic": [
+    1.048,
+    1.076
+   ],
+   "n_obs": 19036
+  },
+  {
+   "edad": 6,
+   "beta": 1.05,
+   "ic": [
+    1.037,
+    1.065
+   ],
+   "n_obs": 20140
+  },
+  {
+   "edad": 7,
+   "beta": 1.062,
+   "ic": [
+    1.046,
+    1.079
+   ],
+   "n_obs": 20980
+  },
+  {
+   "edad": 8,
+   "beta": 1.066,
+   "ic": [
+    1.044,
+    1.083
+   ],
+   "n_obs": 21698
+  },
+  {
+   "edad": 9,
+   "beta": 1.083,
+   "ic": [
+    1.058,
+    1.102
+   ],
+   "n_obs": 22308
+  },
+  {
+   "edad": 10,
+   "beta": 1.121,
+   "ic": [
+    1.077,
+    1.152
+   ],
+   "n_obs": 22818
+  }
+ ],
+ "exploratorio": true,
+ "bootstrap": 200,
+ "rango_manuscrito": {
+  "edad2": [
+   0.96,
+   1.05
+  ],
+  "edad9_12": [
+   1.03,
+   1.16
+  ]
+ },
+ "nota_es": "Exploratorio: β estimado por separado para cada edad en la muestra mundial 2014 (Poisson-PML, EF campo, C ≥ 3; 200 réplicas bootstrap por obras).",
+ "nota_en": "Exploratory: β estimated separately at each age in the 2014 world sample (Poisson-PML, field FE, C ≥ 3; 200 bootstrap replicates by work)."
+}

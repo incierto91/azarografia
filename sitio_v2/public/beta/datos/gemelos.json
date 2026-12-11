@@ -1,0 +1,28 @@
+{
+ "edades": [
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11
+ ],
+ "alfa": [
+  0.4197041983293426,
+  0.2790812652643999,
+  0.20917196685190254,
+  0.1657426602487482,
+  0.13324221228134986,
+  0.10326376091808424,
+  0.0851881581766761,
+  0.0734981651605745,
+  0.06236752622473356
+ ],
+ "beta_alfa": 1.0671,
+ "nota_es": "Trayectoria base: tasa media por edad de la muestra mundial 2014 dada β = 1.067 (n = 173,500 obs.). Ilustración del modelo estimado, no trayectorias observadas.",
+ "nota_en": "Baseline path: mean rate by age in the 2014 world sample given β = 1.067 (n = 173,500 obs.). Illustration of the fitted model, not observed trajectories."
+}

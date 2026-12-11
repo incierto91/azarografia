@@ -1,4 +1,20 @@
-# Azarografía: el azar en las citas de la economía de México
+# Azarografía
+
+**Desde el 11 de diciembre de 2026, https://azarografia.com es la página web del artículo «La bola de nieve que casi no rueda» / «The snowball that barely rolls»:**
+*Un exponente aparente de ventaja acumulada cercano a 1 en las citas científicas: evidencia prerregistrada de 67 países* (Mauricio Montiel, preprint).
+
+[![DOI artículo β](https://zenodo.org/badge/DOI/10.5281/zenodo.25098683.svg)](https://doi.org/10.5281/zenodo.25098683) [![DOI datos y código β](https://zenodo.org/badge/DOI/10.5281/zenodo.25098685.svg)](https://doi.org/10.5281/zenodo.25098685)
+
+- Preprint: https://doi.org/10.5281/zenodo.25098683
+- Datos, prerregistros, código y verificador: https://doi.org/10.5281/zenodo.25098685
+- Código del sitio nuevo: [`sitio_v2/`](sitio_v2/) (Worker de Cloudflare + estáticos, sin dependencias). El estudio México anterior sigue en el sitio, en `/mexico/`.
+- Licencias: código MIT ([`LICENSE`](LICENSE)); textos y figuras CC BY 4.0 ([`LICENSE-TEXTO.md`](LICENSE-TEXTO.md)); datos de OpenAlex CC0 ([`LICENSE-DATOS.md`](LICENSE-DATOS.md)).
+
+---
+
+## Estudio anterior (México)
+
+### Azarografía: las citas de la economía de México
 
 [![DOI artículo](https://zenodo.org/badge/DOI/10.5281/zenodo.24880514.svg)](https://doi.org/10.5281/zenodo.24880514) [![DOI código y datos](https://zenodo.org/badge/DOI/10.5281/zenodo.24880516.svg)](https://doi.org/10.5281/zenodo.24880516)
 

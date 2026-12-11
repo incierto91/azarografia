@@ -1,0 +1,387 @@
+{
+ "actualizado": "2026-12-11T10:23:10-06:00",
+ "fuente": "OpenAlex",
+ "ejemplos": [
+  {
+   "id": "W4292887282",
+   "doi": "10.1126/science.159.3810.56",
+   "titulo": "The Matthew Effect in Science",
+   "anio": 1968,
+   "citas": 9982,
+   "revista": "Science",
+   "campo": "Business, Management and Accounting",
+   "dominio": "Social Sciences",
+   "tipo": "article",
+   "por_anio": {
+    "2026": 1027,
+    "2025": 634,
+    "2024": 616,
+    "2023": 476,
+    "2022": 535,
+    "2021": 559,
+    "2020": 589,
+    "2019": 526,
+    "2018": 483,
+    "2017": 498,
+    "2016": 440,
+    "2015": 464,
+    "2014": 409,
+    "2013": 336,
+    "2012": 315
+   },
+   "etiqueta": {
+    "es": "Merton: el efecto Mateo",
+    "en": "Merton: the Matthew effect"
+   }
+  },
+  {
+   "id": "W2088209891",
+   "doi": "10.1126/science.149.3683.510",
+   "titulo": "Networks of Scientific Papers",
+   "anio": 1965,
+   "citas": 4034,
+   "revista": "Science",
+   "campo": "Social Sciences",
+   "dominio": "Social Sciences",
+   "tipo": "article",
+   "por_anio": {
+    "2026": 213,
+    "2025": 166,
+    "2024": 188,
+    "2023": 195,
+    "2022": 207,
+    "2021": 201,
+    "2020": 196,
+    "2019": 173,
+    "2018": 224,
+    "2017": 177,
+    "2016": 177,
+    "2015": 163,
+    "2014": 175,
+    "2013": 151,
+    "2012": 150
+   },
+   "etiqueta": {
+    "es": "Price: redes de artículos",
+    "en": "Price: networks of papers"
+   }
+  },
+  {
+   "id": "W2008620264",
+   "doi": "10.1126/science.286.5439.509",
+   "titulo": "Emergence of Scaling in Random Networks",
+   "anio": 1999,
+   "citas": 41785,
+   "revista": "Science",
+   "campo": "Physics and Astronomy",
+   "dominio": "Physical Sciences",
+   "tipo": "article",
+   "por_anio": {
+    "2026": 2326,
+    "2025": 2047,
+    "2024": 1776,
+    "2023": 1755,
+    "2022": 1832,
+    "2021": 1977,
+    "2020": 1937,
+    "2019": 2124,
+    "2018": 2137,
+    "2017": 2170,
+    "2016": 2151,
+    "2015": 2206,
+    "2014": 2201,
+    "2013": 2085,
+    "2012": 1981
+   },
+   "etiqueta": {
+    "es": "Barabási y Albert: redes de escala",
+    "en": "Barabási & Albert: scaling networks"
+   }
+  },
+  {
+   "id": "W2124689612",
+   "doi": "10.1126/science.1237825",
+   "titulo": "Quantifying Long-Term Scientific Impact",
+   "anio": 2013,
+   "citas": 1060,
+   "revista": "Science",
+   "campo": "Social Sciences",
+   "dominio": "Social Sciences",
+   "tipo": "article",
+   "por_anio": {
+    "2026": 138,
+    "2025": 96,
+    "2024": 95,
+    "2023": 67,
+    "2022": 56,
+    "2021": 90,
+    "2020": 78,
+    "2019": 83,
+    "2018": 93,
+    "2017": 74,
+    "2016": 70,
+    "2015": 55,
+    "2014": 56,
+    "2013": 5
+   },
+   "etiqueta": {
+    "es": "Wang, Song y Barabási: impacto a largo plazo",
+    "en": "Wang, Song & Barabási: long-term impact"
+   }
+  },
+  {
+   "id": "W2128438887",
+   "doi": "10.1073/pnas.0507655102",
+   "titulo": "An index to quantify an individual's scientific research output",
+   "anio": 2005,
+   "citas": 13901,
+   "revista": "Proceedings of the National Academy of Sciences",
+   "campo": "Social Sciences",
+   "dominio": "Social Sciences",
+   "tipo": "article",
+   "por_anio": {
+    "2026": 1009,
+    "2025": 1077,
+    "2024": 1007,
+    "2023": 1043,
+    "2022": 948,
+    "2021": 1010,
+    "2020": 913,
+    "2019": 766,
+    "2018": 739,
+    "2017": 650,
+    "2016": 636,
+    "2015": 577,
+    "2014": 605,
+    "2013": 607,
+    "2012": 511
+   },
+   "etiqueta": {
+    "es": "Hirsch: el índice h",
+    "en": "Hirsch: the h-index"
+   }
+  },
+  {
+   "id": "W2194775991",
+   "doi": "10.1109/cvpr.2016.90",
+   "titulo": "Deep Residual Learning for Image Recognition",
+   "anio": 2016,
+   "citas": 293403,
+   "revista": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
+   "campo": "Computer Science",
+   "dominio": "Physical Sciences",
+   "tipo": "conference-paper",
+   "por_anio": {
+    "2026": 42868,
+    "2025": 45046,
+    "2024": 43504,
+    "2023": 41082,
+    "2022": 36264,
+    "2021": 31680,
+    "2020": 23028,
+    "2019": 16922,
+    "2018": 9013,
+    "2017": 3351,
+    "2016": 492,
+    "2015": 10,
+    "2014": 11,
+    "2013": 4,
+    "2012": 13
+   },
+   "etiqueta": {
+    "es": "He et al.: redes residuales",
+    "en": "He et al.: residual networks"
+   }
+  },
+  {
+   "id": "W2045435533",
+   "doi": "10.1126/science.1225829",
+   "titulo": "A Programmable Dual-RNA–Guided DNA Endonuclease in Adaptive Bacterial Immunity",
+   "anio": 2012,
+   "citas": 20221,
+   "revista": "Science",
+   "campo": "Biochemistry, Genetics and Molecular Biology",
+   "dominio": "Life Sciences",
+   "tipo": "article",
+   "por_anio": {
+    "2026": 1767,
+    "2025": 1867,
+    "2024": 1857,
+    "2023": 1840,
+    "2022": 1969,
+    "2021": 1955,
+    "2020": 1778,
+    "2019": 1615,
+    "2018": 1489,
+    "2017": 1378,
+    "2016": 1172,
+    "2015": 742,
+    "2014": 500,
+    "2013": 232,
+    "2012": 28
+   },
+   "etiqueta": {
+    "es": "Jinek et al.: CRISPR-Cas9",
+    "en": "Jinek et al.: CRISPR-Cas9"
+   }
+  },
+  {
+   "id": "W2252795400",
+   "doi": "10.1103/physrevlett.116.061102",
+   "titulo": "Observation of Gravitational Waves from a Binary Black Hole Merger",
+   "anio": 2016,
+   "citas": 19649,
+   "revista": "Physical Review Letters",
+   "campo": "Physics and Astronomy",
+   "dominio": "Physical Sciences",
+   "tipo": "article",
+   "por_anio": {
+    "2026": 2687,
+    "2025": 2285,
+    "2024": 1877,
+    "2023": 1700,
+    "2022": 1557,
+    "2021": 1695,
+    "2020": 1531,
+    "2019": 1619,
+    "2018": 1721,
+    "2017": 1700,
+    "2016": 1193,
+    "2015": 10,
+    "2014": 4,
+    "2013": 2,
+    "2012": 3
+   },
+   "etiqueta": {
+    "es": "LIGO: ondas gravitacionales",
+    "en": "LIGO: gravitational waves"
+   }
+  },
+  {
+   "id": "W4294215472",
+   "doi": "10.1371/journal.pmed.1000097",
+   "titulo": "Preferred Reporting Items for Systematic Reviews and Meta-Analyses: The PRISMA Statement",
+   "anio": 2009,
+   "citas": 79553,
+   "revista": "PLoS Medicine",
+   "campo": "Decision Sciences",
+   "dominio": "Social Sciences",
+   "tipo": "review",
+   "por_anio": {
+    "2026": 6220,
+    "2025": 7573,
+    "2024": 6431,
+    "2023": 6901,
+    "2022": 9299,
+    "2021": 12357,
+    "2020": 9103,
+    "2019": 6427,
+    "2018": 4746,
+    "2017": 3313,
+    "2016": 2312,
+    "2015": 1664,
+    "2014": 1291,
+    "2013": 918,
+    "2012": 515
+   },
+   "etiqueta": {
+    "es": "PRISMA: revisiones sistemáticas",
+    "en": "PRISMA: systematic reviews"
+   }
+  },
+  {
+   "id": "W2135046866",
+   "doi": "10.1111/j.2517-6161.1996.tb02080.x",
+   "titulo": "Regression Shrinkage and Selection Via the Lasso",
+   "anio": 1996,
+   "citas": 61709,
+   "revista": "Journal of the Royal Statistical Society Series B (Statistical Methodology)",
+   "campo": "Mathematics",
+   "dominio": "Physical Sciences",
+   "tipo": "article",
+   "por_anio": {
+    "2026": 6597,
+    "2025": 5594,
+    "2024": 4807,
+    "2023": 4531,
+    "2022": 4408,
+    "2021": 4677,
+    "2020": 4271,
+    "2019": 4002,
+    "2018": 3573,
+    "2017": 3158,
+    "2016": 2712,
+    "2015": 2631,
+    "2014": 2367,
+    "2013": 1908,
+    "2012": 1656
+   },
+   "etiqueta": {
+    "es": "Tibshirani: el lasso",
+    "en": "Tibshirani: the lasso"
+   }
+  },
+  {
+   "id": "W3113269512",
+   "doi": "10.1016/j.jeconom.2020.12.001",
+   "titulo": "Difference-in-Differences with multiple time periods",
+   "anio": 2020,
+   "citas": 12395,
+   "revista": "Journal of Econometrics",
+   "campo": "Mathematics",
+   "dominio": "Physical Sciences",
+   "tipo": "article",
+   "por_anio": {
+    "2026": 4809,
+    "2025": 2906,
+    "2024": 2052,
+    "2023": 1336,
+    "2022": 794,
+    "2021": 291,
+    "2020": 93,
+    "2019": 35,
+    "2018": 10,
+    "2017": 7,
+    "2016": 4,
+    "2015": 4,
+    "2014": 1
+   },
+   "etiqueta": {
+    "es": "Callaway y Sant'Anna: diferencias en diferencias",
+    "en": "Callaway & Sant'Anna: difference-in-differences"
+   }
+  },
+  {
+   "id": "W2889646458",
+   "doi": "10.3322/caac.21492",
+   "titulo": "Global cancer statistics 2018: GLOBOCAN estimates of incidence and mortality worldwide for 36 cancers in 185 countries",
+   "anio": 2018,
+   "citas": 91887,
+   "revista": "CA A Cancer Journal for Clinicians",
+   "campo": "Medicine",
+   "dominio": "Health Sciences",
+   "tipo": "article",
+   "por_anio": {
+    "2026": 3715,
+    "2025": 6808,
+    "2024": 8272,
+    "2023": 10472,
+    "2022": 14219,
+    "2021": 20712,
+    "2020": 18943,
+    "2019": 8300,
+    "2018": 348,
+    "2017": 13,
+    "2016": 10,
+    "2015": 9,
+    "2014": 7,
+    "2013": 6,
+    "2012": 4
+   },
+   "etiqueta": {
+    "es": "GLOBOCAN 2018: cáncer en el mundo",
+    "en": "GLOBOCAN 2018: global cancer"
+   }
+  }
+ ]
+}

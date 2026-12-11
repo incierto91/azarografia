@@ -1,0 +1,34 @@
+{
+ "sello": "541fba49aad82245eaf79d87ceecaba926d04d1cd2800362c14aa3ba88dd29b7",
+ "archivo": "prediccion_H2.csv.gz",
+ "sha_archivo": "2411bfaf5cec36579f328a787774732ff4c5f73defa90d970a984c30e4c96df3",
+ "commit": "7cbe4ad",
+ "sellado": "2026-12-10T21:45:45-06:00",
+ "n_obras": 86949,
+ "paises": [
+  "MX",
+  "CL",
+  "AR",
+  "CO"
+ ],
+ "cohortes": [
+  2010,
+  2015
+ ],
+ "celdas": 180,
+ "beta_estrella": 1.03,
+ "criterio": {
+  "intervalo": [
+   0.98,
+   1.08
+  ],
+  "rivales": [
+   1.25,
+   0.85
+  ]
+ },
+ "evaluacion": "2027-03-01T00:00:00-06:00",
+ "segunda_evaluacion": "2028-03-01T00:00:00-06:00",
+ "estado": "pendiente",
+ "resultado": null
+}

@@ -1,0 +1,141 @@
+{
+ "disciplinas_2015": [
+  {
+   "beta": 0.98,
+   "ic": [
+    0.967,
+    0.996
+   ],
+   "n_obs": 36852,
+   "n_obras": 5973,
+   "campo": "Medicine",
+   "es": "Medicina",
+   "en": "Medicine",
+   "cohorte": 2015
+  },
+  {
+   "beta": 0.995,
+   "ic": [
+    0.964,
+    1.022
+   ],
+   "n_obs": 45220,
+   "n_obras": 6618,
+   "campo": "Physics and Astronomy",
+   "es": "Física y astronomía",
+   "en": "Physics & astronomy",
+   "cohorte": 2015
+  },
+  {
+   "beta": 1.068,
+   "ic": [
+    1.047,
+    1.093
+   ],
+   "n_obs": 31716,
+   "n_obras": 5766,
+   "campo": "Economics",
+   "es": "Economía, econometría y finanzas",
+   "en": "Economics, econometrics & finance",
+   "cohorte": 2015
+  },
+  {
+   "beta": 1.078,
+   "ic": [
+    1.073,
+    1.119
+   ],
+   "n_obs": 35492,
+   "n_obras": 6295,
+   "campo": "Mathematics",
+   "es": "Matemáticas",
+   "en": "Mathematics",
+   "cohorte": 2015
+  },
+  {
+   "beta": 1.087,
+   "ic": [
+    1.078,
+    1.093
+   ],
+   "n_obs": 46224,
+   "n_obras": 6624,
+   "campo": "Biochemistry, Genetics and Molecular Biology",
+   "es": "Bioquímica, genética y biología molecular",
+   "en": "Biochemistry, genetics & molecular biology",
+   "cohorte": 2015
+  },
+  {
+   "beta": 1.131,
+   "ic": [
+    1.095,
+    1.165
+   ],
+   "n_obs": 35728,
+   "n_obras": 5996,
+   "campo": "Computer Science",
+   "es": "Computación",
+   "en": "Computer science",
+   "cohorte": 2015
+  }
+ ],
+ "Q": 191,
+ "p": "< 10⁻³⁸",
+ "n_obras_2015": 37272,
+ "dominios_2014": [
+  {
+   "dominio": "Health Sciences",
+   "es": "Ciencias de la salud",
+   "en": "Health sciences",
+   "beta": 1.021,
+   "ic": [
+    0.996,
+    1.046
+   ],
+   "n_obs": 44040,
+   "n_obras": 7119,
+   "cohorte": 2014
+  },
+  {
+   "dominio": "Life Sciences",
+   "es": "Ciencias de la vida",
+   "en": "Life sciences",
+   "beta": 1.063,
+   "ic": [
+    1.044,
+    1.078
+   ],
+   "n_obs": 31023,
+   "n_obras": 4771,
+   "cohorte": 2014
+  },
+  {
+   "dominio": "Physical Sciences",
+   "es": "Ciencias físicas",
+   "en": "Physical sciences",
+   "beta": 1.065,
+   "ic": [
+    1.041,
+    1.087
+   ],
+   "n_obs": 65169,
+   "n_obras": 10734,
+   "cohorte": 2014
+  },
+  {
+   "dominio": "Social Sciences",
+   "es": "Ciencias sociales",
+   "en": "Social sciences",
+   "beta": 1.126,
+   "ic": [
+    1.082,
+    1.149
+   ],
+   "n_obs": 33268,
+   "n_obras": 8196,
+   "cohorte": 2014
+  }
+ ],
+ "nota_es": "Seis disciplinas, 12 países grandes, cohorte 2015. Dominios: muestra aleatoria mundial 2014.",
+ "nota_en": "Six fields, 12 large countries, 2015 cohort. Domains: 2014 world random sample."
+}
